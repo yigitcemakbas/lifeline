@@ -61,8 +61,8 @@
    ]
   }
  },
- "interpret:C-2": {
-  "hash": "2e620c1c1915284a",
+ "interpret:C-2+M-1": {
+  "hash": "0cafa9f5732a7a26",
   "model": "openai/gpt-oss-20b",
   "output": {
    "items": [
@@ -72,7 +72,7 @@
      "confidence": 0.9,
      "facts": [
       {
-       "claim": "old man collapsed at central pharmacy",
+       "claim": "old man collapsed",
        "evidence": [
         {
          "quote": "An old man collapsed at the central pharmacy",
@@ -83,7 +83,7 @@
        "status": "reported"
       },
       {
-       "claim": "he is not breathing well",
+       "claim": "not breathing well",
        "evidence": [
         {
          "quote": "he is not breathing well",
@@ -108,15 +108,73 @@
      "interpreter": "openai/gpt-oss-20b",
      "life_threat": "yes",
      "location_text": "central pharmacy",
-     "missing_info": [],
+     "missing_info": [
+      "exact location within pharmacy",
+      "number of responders needed"
+     ],
      "needs_mentioned": [],
      "operations_affected": [],
      "people_max": null,
      "people_min": null,
-     "purpose": "request emergency medical assistance",
-     "summary": "An old man collapsed at the central pharmacy and is not breathing well, ambulance line busy.",
-     "who": "",
+     "purpose": "request medical assistance",
+     "summary": "An old man collapsed at the central pharmacy and is not breathing well.",
+     "who": "old man at central pharmacy",
      "zone_id": "Z-CENTRE"
+    },
+    {
+     "category": "population",
+     "comm_id": "M-1",
+     "confidence": 0.8,
+     "facts": [
+      {
+       "claim": "people at East beach concerned about tsunami sirens",
+       "evidence": [
+        {
+         "quote": "East beach: people are saying the tsunami sirens will go off",
+         "source_id": "M-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "many want to leave now",
+       "evidence": [
+        {
+         "quote": "many want to leave now",
+         "source_id": "M-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "need official information",
+       "evidence": [
+        {
+         "quote": "We need official information",
+         "source_id": "M-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "unknown",
+     "location_text": "East beach",
+     "missing_info": [
+      "status of tsunami sirens",
+      "official guidance"
+     ],
+     "needs_mentioned": [],
+     "operations_affected": [],
+     "people_max": null,
+     "people_min": null,
+     "purpose": "request official information about tsunami sirens",
+     "summary": "People at East beach are concerned about tsunami sirens and want official information.",
+     "who": "citizens at East beach",
+     "zone_id": "Z-EAST"
     }
    ]
   }
@@ -509,17 +567,17 @@
   }
  },
  "interpret:F-1": {
-  "hash": "ce966e1b7fa4c487",
+  "hash": "7f823d8b2c9cf878",
   "model": "openai/gpt-oss-20b",
   "output": {
    "items": [
     {
-     "category": "emergency_operation",
+     "category": "critical_facility",
      "comm_id": "F-1",
      "confidence": 0.9,
      "facts": [
       {
-       "claim": "Ferry Selin Star is holding outside the harbour with about 300 passengers",
+       "claim": "Ferry Selin Star is holding outside the harbour",
        "evidence": [
         {
          "quote": "ferry Selin Star with about 300 passengers is holding outside the harbour",
@@ -530,10 +588,21 @@
        "status": "reported"
       },
       {
-       "claim": "Data and phone lines are down, VHF works but cannot coordinate berthing with coast guard",
+       "claim": "Data and phone lines are down",
        "evidence": [
         {
-         "quote": "We cannot coordinate berthing with the coast guard: VHF works but our data and phone lines are down",
+         "quote": "our data and phone lines are down",
+         "source_id": "F-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "VHF works but cannot coordinate berthing with coast guard",
+       "evidence": [
+        {
+         "quote": "VHF works but our data and phone lines are down",
          "source_id": "F-1"
         }
        ],
@@ -543,8 +612,10 @@
      ],
      "interpreter": "openai/gpt-oss-20b",
      "life_threat": "unknown",
-     "location_text": "Port & Ferry Terminal",
-     "missing_info": [],
+     "location_text": null,
+     "missing_info": [
+      "status of coast guard response"
+     ],
      "needs_mentioned": [],
      "operations_affected": [
       "berthing coordination"
@@ -552,7 +623,7 @@
      "people_max": 300,
      "people_min": 300,
      "purpose": "coordinate berthing",
-     "summary": "Port control reports ferry Selin Star with 300 passengers stranded outside harbour and loss of data and phone lines.",
+     "summary": "Port control reports that the ferry Selin Star is holding outside the harbour and that data and phone lines are down, preventing berthing coordination with the coast guard.",
      "who": "Port control",
      "zone_id": "Z-PORT"
     }
@@ -689,68 +760,6 @@
    ]
   }
  },
- "interpret:M-1": {
-  "hash": "6fb9c3545826369f",
-  "model": "openai/gpt-oss-20b",
-  "output": {
-   "items": [
-    {
-     "category": "population",
-     "comm_id": "M-1",
-     "confidence": 0.9,
-     "facts": [
-      {
-       "claim": "Tsunami sirens will go off at East Beach",
-       "evidence": [
-        {
-         "quote": "East beach: people are saying the tsunami sirens will go off",
-         "source_id": "M-1"
-        }
-       ],
-       "flagged": null,
-       "status": "reported"
-      },
-      {
-       "claim": "Many people want to leave East Beach",
-       "evidence": [
-        {
-         "quote": "many want to leave now",
-         "source_id": "M-1"
-        }
-       ],
-       "flagged": null,
-       "status": "reported"
-      },
-      {
-       "claim": "Citizen requests official information",
-       "evidence": [
-        {
-         "quote": "We need official information",
-         "source_id": "M-1"
-        }
-       ],
-       "flagged": null,
-       "status": "reported"
-      }
-     ],
-     "interpreter": "openai/gpt-oss-20b",
-     "life_threat": "unknown",
-     "location_text": "East beach",
-     "missing_info": [
-      "Official tsunami siren schedule and evacuation instructions"
-     ],
-     "needs_mentioned": [],
-     "operations_affected": [],
-     "people_max": null,
-     "people_min": null,
-     "purpose": "request official information",
-     "summary": "Citizen at East Beach reports tsunami sirens will sound and requests official information.",
-     "who": "citizen at East Beach",
-     "zone_id": "Z-EAST"
-    }
-   ]
-  }
- },
  "interpret:R-1": {
   "hash": "9d70a9b0d6b9b3f5",
   "model": "openai/gpt-oss-20b",
@@ -805,18 +814,30 @@
   }
  },
  "synth:1": {
-  "hash": "ab1f84fd30276b1e",
+  "hash": "246c66904bae8885",
   "model": "openai/gpt-oss-120b",
   "output": {
    "changes": [
     {
      "caused_by": [
-      "F-1",
-      "TM-1",
-      "TM-2"
+      "F-2"
      ],
-     "summary": "Added incident INC-1 for stranded ferry and communications outage; added dependency DEP-1 linking fibre loss to outage.",
-     "t": 2.0
+     "summary": "Added incident INC-1 describing shelter communication loss and occupant details.",
+     "t": 4.0
+    },
+    {
+     "caused_by": [
+      "TM-1"
+     ],
+     "summary": "Added dependency DEP-1 linking fibre trunk outage to shelter communications.",
+     "t": 4.0
+    },
+    {
+     "caused_by": [
+      "F-2"
+     ],
+     "summary": "Identified gaps GAP-1 and GAP-2 regarding medical supply and alternative comms.",
+     "t": 4.0
     }
    ],
    "closed_item_ids": [],
@@ -827,7 +848,7 @@
      "status": "verified",
      "steps": [
       {
-       "description": "FT-1 coastal fibre trunk loss of light eliminates data path.",
+       "description": "FT-1 coastal fibre trunk loss of light",
        "evidence": [
         {
          "quote": "FT-1 coastal fibre trunk: loss of light. Towers P1-P5 behind AGG-1 are powered but have no path to the core",
@@ -836,63 +857,54 @@
        ]
       },
       {
-       "description": "AGG-1 grid failure forces sites onto batteries, further degrading services.",
+       "description": "No path to core prevents phone/internet connectivity for Z-SHELTER shelter",
        "evidence": [
         {
-         "quote": "Grid failure across Port Selin: all sites running on batteries",
-         "source_id": "TM-2"
-        }
-       ]
-      },
-      {
-       "description": "Resulting loss of data and phone lines prevents berthing coordination for the ferry.",
-       "evidence": [
-        {
-         "quote": "We cannot coordinate berthing with the coast guard: VHF works but our data and phone lines are down.",
-         "source_id": "F-1"
+         "quote": "We have no phone or internet to reach the health directorate.",
+         "source_id": "F-2"
         }
        ]
       }
      ],
-     "title": "Coastal fibre trunk loss causes communications outage at Port control"
+     "title": "Coastal fibre trunk outage impacts shelter communications"
     }
    ],
    "gaps": [
     {
      "id": "GAP-1",
-     "question": "Is there an immediate life threat to the passengers on the ferry?",
-     "why_it_matters": "Determines urgency of rescue operations."
+     "question": "Is insulin available for the 3 diabetics in the shelter?",
+     "why_it_matters": "Lack of insulin could become a life\u2011threatening condition."
     },
     {
      "id": "GAP-2",
-     "question": "Exact position of ferry Selin Star relative to harbour entrance.",
-     "why_it_matters": "Affects navigation and rescue planning."
+     "question": "Are there any alternative communication methods (e.g., satellite, radio) available to the shelter?",
+     "why_it_matters": "Alternative channels could enable urgent health coordination."
     }
    ],
    "incidents": [
     {
      "comm_ids": [
-      "F-1"
+      "F-2"
      ],
-     "confidence": 0.8,
+     "confidence": 0.9,
      "facts": [
       {
-       "claim": "Ferry Selin Star is holding outside the harbour with about 300 passengers.",
+       "claim": "about 800 people registered here, including 40 children whose parents are not yet located and 3 diabetics who need insulin",
        "evidence": [
         {
-         "quote": "Port control: ferry Selin Star with about 300 passengers is holding outside the harbour.",
-         "source_id": "F-1"
+         "quote": "School shelter coordinator: about 800 people registered here, including 40 children whose parents are not yet located and 3 diabetics who need insulin.",
+         "source_id": "F-2"
         }
        ],
        "flagged": null,
        "status": "reported"
       },
       {
-       "claim": "Data and phone lines are down, preventing berthing coordination.",
+       "claim": "We have no phone or internet to reach the health directorate",
        "evidence": [
         {
-         "quote": "We cannot coordinate berthing with the coast guard: VHF works but our data and phone lines are down.",
-         "source_id": "F-1"
+         "quote": "We have no phone or internet to reach the health directorate.",
+         "source_id": "F-2"
         }
        ],
        "flagged": null,
@@ -901,18 +913,24 @@
      ],
      "id": "INC-1",
      "life_threat": "unknown",
-     "people_max": 300,
-     "people_min": 300,
-     "related": [],
-     "title": "Ferry Selin Star stranded with passengers, communications outage",
-     "zone_id": "Z-PORT"
+     "people_max": 800,
+     "people_min": 800,
+     "related": [
+      {
+       "incident_id": "DEP-1",
+       "note": "Fiber trunk loss cuts backhaul for shelter communications",
+       "relation": "caused_by"
+      }
+     ],
+     "title": "Shelter communication loss",
+     "zone_id": "Z-SHELTER"
     }
    ],
-   "summary": "Port control reports ferry Selin Star with ~300 passengers stranded outside harbour; data and phone communications are down due to coastal fibre loss and grid failure."
+   "summary": "School shelter in Z-SHELTER reports 800 occupants, including vulnerable individuals, and lacks phone/internet connectivity due to a coastal fibre trunk outage, hindering contact with the health directorate."
   }
  },
  "synth:10": {
-  "hash": "486142b6c2cb810c",
+  "hash": "a148442f6ad4a0ce",
   "model": "openai/gpt-oss-120b",
   "output": {
    "changes": [
@@ -920,7 +938,7 @@
      "caused_by": [
       "C-3"
      ],
-     "summary": "Added citizen report of network outage affecting ferry passengers to INC-1.",
+     "summary": "Added citizen report C-3 confirming full network outage at port and merged into existing ferry berthing incident.",
      "t": 70.0
     }
    ],
@@ -935,10 +953,32 @@
       "R-1",
       "C-3"
      ],
-     "confidence": 0.8,
+     "confidence": 0.9,
      "facts": [
       {
-       "claim": "Network is down at the port, preventing many passengers from calling their families.",
+       "claim": "Port data and phone lines are down, preventing coordination with coast guard.",
+       "evidence": [
+        {
+         "quote": "Port control: ferry Selin Star with about 300 passengers is holding outside the harbour. We cannot coordinate berthing with the coast guard: VHF works but our data and phone lines are down.",
+         "source_id": "F-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Coast Guard cannot receive passenger manifest due to lack of data connection at port.",
+       "evidence": [
+        {
+         "quote": "Coast Guard Unit 1 to control. We can talk on Tetra but we cannot receive the port's passenger manifest. We need a data connection at the port. Over.",
+         "source_id": "R-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Network is completely down at the port, preventing hundreds of passengers from calling families.",
        "evidence": [
         {
          "quote": "I'm at the port. The ferry passengers are coming off slowly. There are hundreds of people trying to call their families and the network does not work at all here.",
@@ -949,95 +989,43 @@
        "status": "reported"
       }
      ],
-     "id": "INC-1",
+     "id": "INC-5",
      "life_threat": "unknown",
-     "people_max": null,
-     "people_min": null,
+     "people_max": 300,
+     "people_min": 300,
      "related": [],
-     "title": "Ferry Selin Star stranded with passengers, communications outage",
+     "title": "Ferry Selin Star unable to berth",
      "zone_id": "Z-PORT"
     }
    ],
-   "summary": "Port communications remain down, now confirmed by a citizen that passengers cannot call families; this adds to the ferry Selin Star incident. No other incidents changed."
+   "summary": "Port communications are confirmed down, preventing passengers from contacting families and hindering ferry berthing coordination. New citizen report (C-3) adds evidence of complete network outage at the port."
   }
  },
  "synth:2": {
-  "hash": "4dd0757c4be79a1e",
+  "hash": "bbffacdf500a1686",
   "model": "openai/gpt-oss-120b",
   "output": {
    "changes": [
     {
      "caused_by": [
-      "F-2"
+      "C-4"
      ],
-     "summary": "Added incident INC-2 describing shelter occupancy and communication outage.",
-     "t": 4.0
-    }
-   ],
-   "closed_item_ids": [],
-   "contradictions": [],
-   "dependencies": [],
-   "gaps": [
+     "summary": "Added incident INC-2 for town centre power outage based on C-4.",
+     "t": 5.0
+    },
     {
-     "id": "GAP-3",
-     "question": "Can medical assistance (e.g., insulin) be delivered to the 3 diabetics at the shelter?",
-     "why_it_matters": ""
-    }
-   ],
-   "incidents": [
-    {
-     "comm_ids": [
-      "F-2"
+     "caused_by": [
+      "C-5"
      ],
-     "confidence": 0.8,
-     "facts": [
-      {
-       "claim": "Approximately 800 people are registered at the school shelter, including 40 children with missing parents and 3 diabetics needing insulin.",
-       "evidence": [
-        {
-         "quote": "School shelter coordinator: about 800 people registered here, including 40 children whose parents are not yet located and 3 diabetics who need insulin.",
-         "source_id": "F-2"
-        }
-       ],
-       "flagged": null,
-       "status": "reported"
-      },
-      {
-       "claim": "The shelter has no phone or internet connectivity to reach the health directorate.",
-       "evidence": [
-        {
-         "quote": "We have no phone or internet to reach the health directorate.",
-         "source_id": "F-2"
-        }
-       ],
-       "flagged": null,
-       "status": "reported"
-      }
-     ],
-     "id": "INC-2",
-     "life_threat": "unknown",
-     "people_max": 800,
-     "people_min": 800,
-     "related": [],
-     "title": "School shelter communication outage affecting 800 occupants",
-     "zone_id": "Z-SHELTER"
-    }
-   ],
-   "summary": "A school shelter in the Z-SHELTER zone is housing about 800 people, including vulnerable individuals, and lacks phone or internet connectivity to contact the health directorate."
-  }
- },
- "synth:3": {
-  "hash": "da3048c1fa43e717",
-  "model": "openai/gpt-oss-120b",
-  "output": {
-   "changes": [
+     "summary": "Added incident INC-3 for obstetric emergency with hospital line failure based on C-5.",
+     "t": 8.0
+    },
     {
      "caused_by": [
       "C-4",
-      "C-5",
-      "M-1"
+      "C-5"
      ],
-     "summary": "Added three new incidents: power outage in town centre (INC-3), woman in labor on Harbor Road (INC-4), and tsunami siren rumors at East Beach (INC-5).",
+     "summary": "Added gaps GAP-3 and GAP-4 to capture unknown communication alternatives and outage extent.",
      "t": 8.0
     }
    ],
@@ -1046,14 +1034,14 @@
    "dependencies": [],
    "gaps": [
     {
-     "id": "GAP-4",
-     "question": "What is the exact location of the woman in labor on Harbor Road?",
-     "why_it_matters": "Needed to dispatch emergency medical assistance."
+     "id": "GAP-3",
+     "question": "Is there an alternative method to contact emergency medical services for the laboring woman?",
+     "why_it_matters": ""
     },
     {
-     "id": "GAP-5",
-     "question": "Is there an official tsunami warning for the East Beach area?",
-     "why_it_matters": "Determines whether evacuation orders are required."
+     "id": "GAP-4",
+     "question": "What is the extent of the power outage (e.g., entire town vs. specific districts)?",
+     "why_it_matters": ""
     }
    ],
    "incidents": [
@@ -1064,7 +1052,7 @@
      "confidence": 0.8,
      "facts": [
       {
-       "claim": "Lights are out everywhere in the town centre",
+       "claim": "Lights are out everywhere in the town centre.",
        "evidence": [
         {
          "quote": "Hi, love. The lights are out everywhere, but we're fine. I'm going over to Aunt Selma's with the kids. Don't come into town. The roads are a mess.",
@@ -1075,10 +1063,10 @@
        "status": "reported"
       },
       {
-       "claim": "Residents report they are fine despite outage",
+       "claim": "Roads are hazardous and travel is discouraged.",
        "evidence": [
         {
-         "quote": "Hi, love. The lights are out everywhere, but we're fine.",
+         "quote": "The roads are a mess.",
          "source_id": "C-4"
         }
        ],
@@ -1086,8 +1074,8 @@
        "status": "reported"
       }
      ],
-     "id": "INC-3",
-     "life_threat": "no",
+     "id": "INC-2",
+     "life_threat": "unknown",
      "people_max": null,
      "people_min": null,
      "related": [],
@@ -1101,10 +1089,10 @@
      "confidence": 0.9,
      "facts": [
       {
-       "claim": "A woman is in labor on Harbor Road",
+       "claim": "A woman in labor is located on Harbor Road.",
        "evidence": [
         {
-         "quote": "There is a woman in labor in our building on Harbor Road. The contractions are three minutes apart and the hospital line does not answer. What do we do?",
+         "quote": "There is a woman in labor in our building on Harbor Road.",
          "source_id": "C-5"
         }
        ],
@@ -1112,10 +1100,21 @@
        "status": "reported"
       },
       {
-       "claim": "Hospital line is not answering",
+       "claim": "Hospital phone line is not answering.",
        "evidence": [
         {
-         "quote": "the hospital line does not answer",
+         "quote": "the hospital line does not answer.",
+         "source_id": "C-5"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Contractions are three minutes apart, indicating imminent delivery.",
+       "evidence": [
+        {
+         "quote": "The contractions are three minutes apart",
          "source_id": "C-5"
         }
        ],
@@ -1123,46 +1122,20 @@
        "status": "reported"
       }
      ],
-     "id": "INC-4",
+     "id": "INC-3",
      "life_threat": "yes",
      "people_max": null,
      "people_min": null,
      "related": [],
-     "title": "Woman in labor unable to contact hospital",
+     "title": "Obstetric emergency, hospital line down",
      "zone_id": "Z-CENTRE"
-    },
-    {
-     "comm_ids": [
-      "M-1"
-     ],
-     "confidence": 0.7,
-     "facts": [
-      {
-       "claim": "People are saying tsunami sirens will go off",
-       "evidence": [
-        {
-         "quote": "East beach: people are saying the tsunami sirens will go off, many want to leave now. We need official information.",
-         "source_id": "M-1"
-        }
-       ],
-       "flagged": null,
-       "status": "reported"
-      }
-     ],
-     "id": "INC-5",
-     "life_threat": "unknown",
-     "people_max": null,
-     "people_min": null,
-     "related": [],
-     "title": "Tsunami siren rumors at East Beach",
-     "zone_id": "Z-EAST"
     }
    ],
-   "summary": "A power outage has left the town centre without electricity but residents report they are safe; a woman in labor on Harbor Road cannot reach the hospital line, posing an immediate life threat; citizens at East Beach are hearing rumors of tsunami sirens and seek official information."
+   "summary": "In Z-CENTRE, citizens report a widespread power outage and hazardous road conditions, and a woman in labor cannot reach the hospital due to an unanswered line."
   }
  },
- "synth:4": {
-  "hash": "f99be2e81ad1b7f3",
+ "synth:3": {
+  "hash": "5e4a149da209bc5b",
   "model": "openai/gpt-oss-120b",
   "output": {
    "changes": [
@@ -1170,39 +1143,80 @@
      "caused_by": [
       "C-1"
      ],
-     "summary": "Added incident for tsunami warning inquiry (INC-6).",
+     "summary": "Added incident for tsunami warning uncertainty in Z-EAST (C-1).",
      "t": 9.0
     },
     {
      "caused_by": [
-      "C-6"
+      "F-1"
      ],
-     "summary": "Added incident for restaurant generator request (INC-7).",
-     "t": 12.0
+     "summary": "Added incident for ferry Selin Star berthing issue in Z-PORT (F-1).",
+     "t": 10.0
     },
     {
      "caused_by": [
-      "C-2"
+      "F-1"
      ],
-     "summary": "Added incident for collapsed elderly man at pharmacy (INC-8).",
-     "t": 15.0
+     "summary": "Created dependency linking port communication outage to ferry delay.",
+     "t": 10.0
     },
     {
      "caused_by": [
-      "C-1"
+      "C-1",
+      "F-1"
      ],
-     "summary": "Retained gap about official tsunami warning (GAP-5) as unresolved.",
+     "summary": "Added gaps regarding official tsunami advisory and alternative port communications.",
      "t": 9.0
     }
    ],
    "closed_item_ids": [],
    "contradictions": [],
-   "dependencies": [],
+   "dependencies": [
+    {
+     "id": "DEP-2",
+     "status": "reported",
+     "steps": [
+      {
+       "description": "Data and phone lines at Port Control are down",
+       "evidence": [
+        {
+         "quote": "our data and phone lines are down",
+         "source_id": "F-1"
+        }
+       ]
+      },
+      {
+       "description": "Berthing coordination with coast guard cannot be performed",
+       "evidence": [
+        {
+         "quote": "We cannot coordinate berthing with the coast guard",
+         "source_id": "F-1"
+        }
+       ]
+      },
+      {
+       "description": "Ferry Selin Star remains offshore with ~300 passengers",
+       "evidence": [
+        {
+         "quote": "ferry Selin Star with about 300 passengers is holding outside the harbour",
+         "source_id": "F-1"
+        }
+       ]
+      }
+     ],
+     "title": "Port communication outage blocks ferry berthing"
+    }
+   ],
    "gaps": [
     {
      "id": "GAP-5",
-     "question": "Is there an official tsunami warning for the East Beach area?",
-     "why_it_matters": ""
+     "question": "Is there an official tsunami advisory from regional authorities?",
+     "why_it_matters": "Clarifies whether evacuation orders are warranted."
+    },
+    {
+     "id": "GAP-6",
+     "question": "Can alternative communication (e.g., satellite radio) be deployed to restore port coordination?",
+     "why_it_matters": "Would enable ferry berthing and reduce passenger risk."
     }
    ],
    "incidents": [
@@ -1213,10 +1227,21 @@
      "confidence": 0.8,
      "facts": [
       {
-       "claim": "Police at East Beach say there is no tsunami warning, but civilians are evacuating.",
+       "claim": "Police say there is no tsunami warning",
        "evidence": [
         {
-         "quote": "Is there a tsunami warning or not? The police at the East Beach told us there is no warning, but people are running up the hill. My children are still on the sand.",
+         "quote": "The police at the East Beach told us there is no warning",
+         "source_id": "C-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "People are fleeing up the hill",
+       "evidence": [
+        {
+         "quote": "people are running up the hill",
          "source_id": "C-1"
         }
        ],
@@ -1224,28 +1249,135 @@
        "status": "reported"
       }
      ],
-     "id": "INC-6",
+     "id": "INC-4",
      "life_threat": "unknown",
      "people_max": null,
      "people_min": null,
-     "related": [
-      {
-       "incident_id": "INC-5",
-       "note": "Continues rumor thread from earlier tsunami siren report.",
-       "relation": "same_area"
-      }
-     ],
-     "title": "Tsunami warning uncertainty at East Beach",
+     "related": [],
+     "title": "Tsunami warning uncertainty",
      "zone_id": "Z-EAST"
     },
     {
      "comm_ids": [
-      "C-6"
+      "F-1"
      ],
-     "confidence": 0.7,
+     "confidence": 0.85,
      "facts": [
       {
-       "claim": "Freezers will spoil without power; requester seeks generator rental.",
+       "claim": "Ferry Selin Star with about 300 passengers is holding outside the harbour",
+       "evidence": [
+        {
+         "quote": "ferry Selin Star with about 300 passengers is holding outside the harbour",
+         "source_id": "F-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Data and phone lines are down, preventing berthing coordination with the coast guard",
+       "evidence": [
+        {
+         "quote": "our data and phone lines are down",
+         "source_id": "F-1"
+        },
+        {
+         "quote": "We cannot coordinate berthing with the coast guard: VHF works but our data and phone lines are down",
+         "source_id": "F-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-5",
+     "life_threat": "unknown",
+     "people_max": 300,
+     "people_min": 300,
+     "related": [],
+     "title": "Ferry Selin Star unable to berth",
+     "zone_id": "Z-PORT"
+    }
+   ],
+   "summary": "In Z-EAST, residents are uncertain about a tsunami warning as police deny it while crowds flee. In Z-PORT, the ferry Selin Star with ~300 passengers is stuck offshore because data and phone lines are down, halting berthing coordination with the coast guard."
+  }
+ },
+ "synth:4": {
+  "hash": "e5b9119aa233b9e0",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [
+      "C-6",
+      "C-2",
+      "M-1",
+      "C-1"
+     ],
+     "summary": "Added three new incidents (restaurant power loss, elderly collapse, tsunami info demand) and a contradiction about tsunami warning.",
+     "t": 15.0
+    },
+    {
+     "caused_by": [
+      "C-1"
+     ],
+     "summary": "Closed GAP-5 as the new sessions confirm no official tsunami advisory has been received yet.",
+     "t": 15.0
+    }
+   ],
+   "closed_item_ids": [
+    "GAP-5"
+   ],
+   "contradictions": [
+    {
+     "description": "Police state there is no tsunami warning while residents report sirens and fear of an imminent tsunami.",
+     "evidence": [
+      {
+       "quote": "The police at the East Beach told us there is no warning",
+       "source_id": "C-1"
+      },
+      {
+       "quote": "East beach: people are saying the tsunami sirens will go off, many want to leave now.",
+       "source_id": "M-1"
+      }
+     ],
+     "id": "CON-1",
+     "suggested_verification": "Obtain official advisory from regional authorities or monitor tsunami alert systems."
+    }
+   ],
+   "dependencies": [],
+   "gaps": [
+    {
+     "id": "GAP-7",
+     "question": "Is there any functional backup power (e.g., generators) available for the restaurant in Z\u2011EAST?",
+     "why_it_matters": "Food spoilage could affect community nutrition and economic stability."
+    },
+    {
+     "id": "GAP-8",
+     "question": "What is the response time for emergency medical services to the central pharmacy after the ambulance line is busy?",
+     "why_it_matters": "Critical for the outcome of the elderly collapse."
+    }
+   ],
+   "incidents": [
+    {
+     "comm_ids": [
+      "C-6"
+     ],
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Freezers are at risk of spoiling food due to loss of power.",
+       "evidence": [
+        {
+         "quote": "Hello, I'm calling about the restaurant. The freezers will spoil without power. Who do I call about renting a generator?",
+         "source_id": "C-6"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "The restaurant is seeking a generator rental.",
        "evidence": [
         {
          "quote": "Hello, I'm calling about the restaurant. The freezers will spoil without power. Who do I call about renting a generator?",
@@ -1256,22 +1388,33 @@
        "status": "reported"
       }
      ],
-     "id": "INC-7",
+     "id": "INC-6",
      "life_threat": "unknown",
      "people_max": null,
      "people_min": null,
      "related": [],
-     "title": "Restaurant freezer spoilage risk, generator request",
+     "title": "Restaurant freezer power loss",
      "zone_id": "Z-EAST"
     },
     {
      "comm_ids": [
       "C-2"
      ],
-     "confidence": 0.9,
+     "confidence": 0.95,
      "facts": [
       {
-       "claim": "An old man collapsed at the central pharmacy, not breathing well, ambulance line busy.",
+       "claim": "An old man collapsed at the central pharmacy and is not breathing well.",
+       "evidence": [
+        {
+         "quote": "An old man collapsed at the central pharmacy, he is not breathing well and the ambulance line is busy.",
+         "source_id": "C-2"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Ambulance line is busy, delaying medical response.",
        "evidence": [
         {
          "quote": "An old man collapsed at the central pharmacy, he is not breathing well and the ambulance line is busy.",
@@ -1282,26 +1425,74 @@
        "status": "reported"
       }
      ],
-     "id": "INC-8",
+     "id": "INC-7",
      "life_threat": "yes",
+     "people_max": 1,
+     "people_min": 1,
+     "related": [
+      {
+       "incident_id": "INC-2",
+       "note": "Both incidents occur in Z\u2011CENTRE during town\u2011wide power outage.",
+       "relation": "same_area"
+      }
+     ],
+     "title": "Elderly collapse at central pharmacy",
+     "zone_id": "Z-CENTRE"
+    },
+    {
+     "comm_ids": [
+      "M-1",
+      "C-1"
+     ],
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Residents at East Beach are seeking official confirmation about a tsunami warning.",
+       "evidence": [
+        {
+         "quote": "East beach: people are saying the tsunami sirens will go off, many want to leave now. We need official information.",
+         "source_id": "M-1"
+        },
+        {
+         "quote": "Is there a tsunami warning or not? The police at the East Beach told us there is no warning, but people are running up the hill. My children are still on the sand.",
+         "source_id": "C-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Police at East Beach claim there is no tsunami warning, conflicting with public concern.",
+       "evidence": [
+        {
+         "quote": "The police at the East Beach told us there is no warning",
+         "source_id": "C-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-8",
+     "life_threat": "unknown",
      "people_max": null,
      "people_min": null,
      "related": [
       {
-       "incident_id": "INC-3",
-       "note": "Occurs within town centre power outage zone.",
+       "incident_id": "INC-4",
+       "note": "Both relate to tsunami warning uncertainty in Z\u2011EAST.",
        "relation": "same_area"
       }
      ],
-     "title": "Elderly man collapsed at central pharmacy, ambulance line busy",
-     "zone_id": "Z-CENTRE"
+     "title": "Tsunami information demand at East Beach",
+     "zone_id": "Z-EAST"
     }
    ],
-   "summary": "New reports indicate uncertainty about a tsunami warning at East Beach, a restaurant requesting generator support, and an elderly man collapsing at the central pharmacy requiring emergency care."
+   "summary": "New life\u2011safety reports include an elderly man collapsing at the central pharmacy in Z\u2011CENTRE and ongoing concerns at East Beach about a possible tsunami. A restaurant in Z\u2011EAST reports imminent freezer spoilage due to power loss and seeks generator assistance."
   }
  },
  "synth:5": {
-  "hash": "a32a85aefbb5efa0",
+  "hash": "822951c49588d94f",
   "model": "openai/gpt-oss-120b",
   "output": {
    "changes": [
@@ -1309,7 +1500,7 @@
      "caused_by": [
       "R-1"
      ],
-     "summary": "Added reported fact about manifest data loss to INC-1.",
+     "summary": "Added Coast Guard report of missing data link to ferry berthing incident.",
      "t": 20.0
     }
    ],
@@ -1323,10 +1514,21 @@
       "F-1",
       "R-1"
      ],
-     "confidence": 0.8,
+     "confidence": 0.9,
      "facts": [
       {
-       "claim": "Coast Guard Unit 1 cannot receive the port's passenger manifest due to lack of data connection.",
+       "claim": "Port control cannot coordinate berthing because data and phone lines are down.",
+       "evidence": [
+        {
+         "quote": "Port control: ferry Selin Star with about 300 passengers is holding outside the harbour. We cannot coordinate berthing with the coast guard: VHF works but our data and phone lines are down.",
+         "source_id": "F-1"
+        }
+       ],
+       "flagged": null,
+       "status": "verified"
+      },
+      {
+       "claim": "Coast Guard cannot receive the passenger manifest due to lack of data connection.",
        "evidence": [
         {
          "quote": "Coast Guard Unit 1 to control. We can talk on Tetra but we cannot receive the port's passenger manifest. We need a data connection at the port. Over.",
@@ -1337,53 +1539,62 @@
        "status": "reported"
       }
      ],
-     "id": "INC-1",
+     "id": "INC-5",
      "life_threat": "unknown",
      "people_max": 300,
      "people_min": 300,
-     "related": [],
-     "title": "Ferry Selin Star stranded with passengers, communications outage",
+     "related": [
+      {
+       "incident_id": "DEP-2",
+       "note": "Port communication outage blocks ferry berthing",
+       "relation": "caused_by"
+      }
+     ],
+     "title": "Ferry Selin Star unable to berth",
      "zone_id": "Z-PORT"
     }
    ],
-   "summary": "Additional confirmation that the Coast Guard cannot receive the ferry Selin Star passenger manifest due to data link failure at Port Control, reinforcing the communications outage affecting the ferry. No new incidents identified."
+   "summary": "Coast Guard Unit 1 reports inability to receive the port's passenger manifest due to missing data connection, extending the ferry berthing issue at Z-PORT. The incident INC-5 now includes this additional communication failure."
   }
  },
  "synth:6": {
-  "hash": "28f898597be63b13",
+  "hash": "3df7c1639eb8626d",
   "model": "openai/gpt-oss-120b",
   "output": {
    "changes": [
     {
-     "caused_by": [
-      "C-8"
-     ],
-     "summary": "Added incident INC-9 for dialysis request; added GAP-6 about dialysis availability.",
+     "caused_by": [],
+     "summary": "Added incident INC-9 for dialysis patient need (C-8).",
      "t": 22.0
     }
    ],
    "closed_item_ids": [],
    "contradictions": [],
    "dependencies": [],
-   "gaps": [
-    {
-     "id": "GAP-6",
-     "question": "Is there an operational dialysis facility or alternative treatment available for the patient in the central zone?",
-     "why_it_matters": ""
-    }
-   ],
+   "gaps": [],
    "incidents": [
     {
      "comm_ids": [
       "C-8"
      ],
-     "confidence": 0.8,
+     "confidence": 0.6,
      "facts": [
       {
-       "claim": "Father requires dialysis today; clinic is closed; patient is dizzy and has swollen ankles",
+       "claim": "Father requires dialysis today but the clinic is closed.",
        "evidence": [
         {
          "quote": "My father's dialysis is due today and the clinic is closed. He is dizzy and his ankles are swollen. Where can we take him?",
+         "source_id": "C-8"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Patient is experiencing dizziness and swollen ankles.",
+       "evidence": [
+        {
+         "quote": "He is dizzy and his ankles are swollen.",
          "source_id": "C-8"
         }
        ],
@@ -1396,28 +1607,70 @@
      "people_max": null,
      "people_min": null,
      "related": [],
-     "title": "Dialysis need unmet due to clinic closure",
-     "zone_id": "Z-CENTRE"
+     "title": "Dialysis patient unable to access clinic",
+     "zone_id": null
     }
    ],
-   "summary": "A new critical facility request has been reported: a citizen's father requires dialysis today but the clinic is closed, indicating a potential medical service gap in the central zone."
+   "summary": "A dialysis patient needs urgent care as the clinic is closed (C-8). Existing ferry berthing communication issue remains unchanged."
   }
  },
  "synth:7": {
-  "hash": "1f6f8b3a9db598b2",
+  "hash": "24af2335c384370f",
   "model": "openai/gpt-oss-120b",
   "output": {
-   "changes": [],
+   "changes": [
+    {
+     "caused_by": [
+      "TM-4"
+     ],
+     "summary": "Added telemetry battery status to shelter communication loss incident.",
+     "t": 32.0
+    },
+    {
+     "caused_by": [
+      "C-9"
+     ],
+     "summary": "Recorded a non\u2011critical population check\u2011in call confirming safety.",
+     "t": 32.0
+    }
+   ],
    "closed_item_ids": [],
    "contradictions": [],
    "dependencies": [],
    "gaps": [],
-   "incidents": [],
-   "summary": "No new incidents reported; the recent citizen check\u2011in call (C\u20119) provided no additional operational impact."
+   "incidents": [
+    {
+     "comm_ids": [
+      "F-2"
+     ],
+     "confidence": 0.7,
+     "facts": [
+      {
+       "claim": "Shelter battery at 52% and still isolated from core network",
+       "evidence": [
+        {
+         "quote": "P2 Shelter: battery 52%, still isolated from the core",
+         "source_id": "TM-4"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-1",
+     "life_threat": "unknown",
+     "people_max": 800,
+     "people_min": 800,
+     "related": [],
+     "title": "Shelter communication loss",
+     "zone_id": "Z-SHELTER"
+    }
+   ],
+   "summary": "A citizen check\u2011in call (C-9) confirms a household is safe. Telemetry shows the shelter battery at 52% and still isolated from the core network."
   }
  },
  "synth:8": {
-  "hash": "b780d9cff5eb3ee1",
+  "hash": "40d89db9ec79d4b8",
   "model": "openai/gpt-oss-120b",
   "output": {
    "changes": [
@@ -1425,20 +1678,14 @@
      "caused_by": [
       "F-3"
      ],
-     "summary": "Added two reported facts about insulin patients' stability and urgent need to contact health directorate.",
+     "summary": "Added two reported facts to INC-1 about insulin patient stability and urgent need to contact health directorate.",
      "t": 45.0
     }
    ],
    "closed_item_ids": [],
    "contradictions": [],
    "dependencies": [],
-   "gaps": [
-    {
-     "id": "GAP-3",
-     "question": "Can medical assistance (e.g., insulin) be delivered to the 3 diabetics at the shelter?",
-     "why_it_matters": ""
-    }
-   ],
+   "gaps": [],
    "incidents": [
     {
      "comm_ids": [
@@ -1448,7 +1695,7 @@
      "confidence": 0.8,
      "facts": [
       {
-       "claim": "Three insulin\u2011dependent patients are stable for now",
+       "claim": "insulin patients stable for now",
        "evidence": [
         {
          "quote": "Shelter update: insulin patients stable for now, but we must reach the health directorate within 2 hours.",
@@ -1459,7 +1706,7 @@
        "status": "reported"
       },
       {
-       "claim": "Shelter must contact the health directorate within two hours",
+       "claim": "must reach the health directorate within 2 hours",
        "evidence": [
         {
          "quote": "Shelter update: insulin patients stable for now, but we must reach the health directorate within 2 hours.",
@@ -1470,35 +1717,26 @@
        "status": "reported"
       }
      ],
-     "id": "INC-2",
+     "id": "INC-1",
      "life_threat": "unknown",
      "people_max": 800,
      "people_min": 800,
      "related": [],
-     "title": "School shelter communication outage affecting 800 occupants",
+     "title": "Shelter communication loss",
      "zone_id": "Z-SHELTER"
     }
    ],
-   "summary": "Shelter staff report that the three insulin\u2011dependent patients are currently stable but require contact with the health directorate within two hours."
+   "summary": "Shelter communication remains lost; insulin patients are currently stable but the shelter must contact the health directorate within two hours."
   }
  },
  "synth:9": {
-  "hash": "451c5b43bc1d80ae",
+  "hash": "db460d6bfeb80e61",
   "model": "openai/gpt-oss-120b",
   "output": {
    "changes": [
     {
-     "caused_by": [
-      "TM-5"
-     ],
-     "summary": "Added inferred dependency DEP-2 linking P7 battery issue to potential communications loss in East\u2011Beach zone.",
-     "t": 0.0
-    },
-    {
-     "caused_by": [
-      "TM-5"
-     ],
-     "summary": "Added new gap GAP-7 regarding impact of P7 loss on tsunami warning verification.",
+     "caused_by": [],
+     "summary": "Added incident INC-10 for East\u2011Beach battery issue and dependency DEP-3 linking it to communications loss.",
      "t": 0.0
     }
    ],
@@ -1506,35 +1744,64 @@
    "contradictions": [],
    "dependencies": [
     {
-     "id": "DEP-2",
+     "id": "DEP-3",
      "status": "inferred",
      "steps": [
       {
-       "description": "P7 battery low, site expected off\u2011air within 15 minutes",
+       "description": "P7 battery low \u2192 site goes off\u2011air \u2192 loss of radio/satellite link for East\u2011Beach assets",
        "evidence": [
         {
          "quote": "P7 East-B: battery low, site expected off air within 15 minutes",
          "source_id": "TM-5"
         }
        ]
-      },
-      {
-       "description": "Loss of P7 would reduce telemetry/communication coverage for incidents in zone Z\u2011EAST",
-       "evidence": []
       }
      ],
-     "title": "East\u2011Beach site P7 battery depletion may cause communications loss"
+     "title": "East\u2011Beach battery depletion impacts communications"
     }
    ],
    "gaps": [
     {
-     "id": "GAP-7",
-     "question": "Will the loss of P7 affect the ability to verify the tsunami warning status for East Beach?",
-     "why_it_matters": ""
+     "id": "GAP-9",
+     "question": "Is there a backup power source or replacement battery for asset P7 to prevent loss of communications?",
+     "why_it_matters": "Maintaining communications is critical for shelter coordination and emergency response in Z\u2011EAST."
     }
    ],
-   "incidents": [],
-   "summary": "Telemetry shows East\u2011Beach site P7 battery is low and may go off\u2011air within 15 minutes, potentially impacting communications for East\u2011Beach incidents."
+   "incidents": [
+    {
+     "comm_ids": [
+      "TM-5"
+     ],
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Asset P7 (East\u2011B) battery is low and expected to go off\u2011air within 15 minutes",
+       "evidence": [
+        {
+         "quote": "P7 East-B: battery low, site expected off air within 15 minutes",
+         "source_id": "TM-5"
+        }
+       ],
+       "flagged": null,
+       "status": "verified"
+      }
+     ],
+     "id": "INC-10",
+     "life_threat": "unknown",
+     "people_max": null,
+     "people_min": null,
+     "related": [
+      {
+       "incident_id": "INC-1",
+       "note": "Loss of P7 may further degrade shelter communications",
+       "relation": "caused_by"
+      }
+     ],
+     "title": "East\u2011Beach communication node battery depletion",
+     "zone_id": "Z-EAST"
+    }
+   ],
+   "summary": "Telemetry shows the East-B asset (P7) battery is low and will go off\u2011air within 15 minutes, threatening communications in the East Beach area."
   }
  },
  "transcribe:C-1": {

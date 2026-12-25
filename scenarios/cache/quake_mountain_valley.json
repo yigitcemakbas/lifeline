@@ -63,7 +63,7 @@
   }
  },
  "interpret:C-10": {
-  "hash": "bc74155e199a0135",
+  "hash": "364e0f6e01d98e9b",
   "model": "openai/gpt-oss-20b",
   "output": {
    "items": [
@@ -73,10 +73,10 @@
      "confidence": 0.9,
      "facts": [
       {
-       "claim": "Grandma injured",
+       "claim": "Grandma's house collapsed",
        "evidence": [
         {
-         "quote": "ridge hamlets: grandma's house fell in, she is hurt and bleeding from the head",
+         "quote": "ridge hamlets: grandma's house fell in",
          "source_id": "C-10"
         }
        ],
@@ -84,7 +84,18 @@
        "status": "reported"
       },
       {
-       "claim": "Road to town blocked",
+       "claim": "Grandma is hurt and bleeding from the head",
+       "evidence": [
+        {
+         "quote": "she is hurt and bleeding from the head",
+         "source_id": "C-10"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Road down to town is gone, no one can get up here",
        "evidence": [
         {
          "quote": "road down to town is gone, no one can get up here",
@@ -97,20 +108,18 @@
      ],
      "interpreter": "openai/gpt-oss-20b",
      "life_threat": "yes",
-     "location_text": "ridge hamlets",
+     "location_text": "ridge hamlets: grandma's house fell in",
      "missing_info": [
-      "medical assistance details",
-      "number of injured"
+      "exact location of grandma",
+      "current status of road"
      ],
      "needs_mentioned": [],
-     "operations_affected": [
-      "road access to town"
-     ],
-     "people_max": null,
-     "people_min": null,
-     "purpose": "medical assistance",
-     "summary": "Grandma at Ridge Hamlets house fell in, injured and bleeding from the head; road to town is blocked.",
-     "who": "grandma",
+     "operations_affected": [],
+     "people_max": 1,
+     "people_min": 1,
+     "purpose": "request emergency assistance",
+     "summary": "Grandma in Ridge Hamlets reports her house collapsed, she is injured and bleeding, and the road to town is blocked.",
+     "who": "grandma in Ridge Hamlets",
      "zone_id": "Z-RIDGE"
     }
    ]
@@ -445,55 +454,6 @@
    ]
   }
  },
- "interpret:C-8": {
-  "hash": "448654085e3e672d",
-  "model": "openai/gpt-oss-20b",
-  "output": {
-   "items": [
-    {
-     "category": "population",
-     "comm_id": "C-8",
-     "confidence": 0.95,
-     "facts": [
-      {
-       "claim": "Caller is stuck in traffic",
-       "evidence": [
-        {
-         "quote": "Mum, I'm stuck in traffic on the way out of town.",
-         "source_id": "C-8"
-        }
-       ],
-       "flagged": null,
-       "status": "reported"
-      },
-      {
-       "claim": "Caller is fine",
-       "evidence": [
-        {
-         "quote": "I'm fine.",
-         "source_id": "C-8"
-        }
-       ],
-       "flagged": null,
-       "status": "reported"
-      }
-     ],
-     "interpreter": "openai/gpt-oss-20b",
-     "life_threat": "unknown",
-     "location_text": null,
-     "missing_info": [],
-     "needs_mentioned": [],
-     "operations_affected": [],
-     "people_max": null,
-     "people_min": null,
-     "purpose": "Update family",
-     "summary": "Caller reports being stuck in traffic but is fine.",
-     "who": "Caller",
-     "zone_id": "Z-TOWN"
-    }
-   ]
-  }
- },
  "interpret:C-9": {
   "hash": "f6f3c6b89334ba6c",
   "model": "openai/gpt-oss-20b",
@@ -557,8 +517,8 @@
    ]
   }
  },
- "interpret:M-1": {
-  "hash": "dad493264828db9c",
+ "interpret:M-1+C-8": {
+  "hash": "df79269ede6fe43d",
   "model": "openai/gpt-oss-20b",
   "output": {
    "items": [
@@ -590,7 +550,7 @@
        "status": "reported"
       },
       {
-       "claim": "Need blankets due to cold tonight",
+       "claim": "Need blankets for cold night",
        "evidence": [
         {
          "quote": "it will be cold tonight, we need blankets",
@@ -602,27 +562,75 @@
       }
      ],
      "interpreter": "openai/gpt-oss-20b",
-     "life_threat": "no",
-     "location_text": null,
-     "missing_info": [
-      "Number of missing elderly"
-     ],
-     "needs_mentioned": [
-      "blankets"
-     ],
+     "life_threat": "unknown",
+     "location_text": "Yaylakoy School yard",
+     "missing_info": [],
+     "needs_mentioned": [],
      "operations_affected": [],
      "people_max": 70,
      "people_min": 60,
      "purpose": "request blankets and report missing elderly",
-     "summary": "School teacher reports 60-70 people gathered in Yaylakoy school yard, requests blankets and notes some elderly missing.",
+     "summary": "School teacher reports 60-70 people gathered in school yard, elderly missing, needs blankets for cold night.",
      "who": "school teacher in Yaylakoy",
      "zone_id": "Z-UPPER"
+    },
+    {
+     "category": "population",
+     "comm_id": "C-8",
+     "confidence": 0.8,
+     "facts": [
+      {
+       "claim": "Citizen is stuck in traffic on way out of town",
+       "evidence": [
+        {
+         "quote": "Mum, I'm stuck in traffic on the way out of town",
+         "source_id": "C-8"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Citizen is fine",
+       "evidence": [
+        {
+         "quote": "I'm fine",
+         "source_id": "C-8"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Will call later when reaching Aunt Layla's",
+       "evidence": [
+        {
+         "quote": "I'll call you when I get to Aunt Layla's",
+         "source_id": "C-8"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "no",
+     "location_text": "outside town",
+     "missing_info": [],
+     "needs_mentioned": [],
+     "operations_affected": [],
+     "people_max": null,
+     "people_min": null,
+     "purpose": "inform family of status",
+     "summary": "Citizen stuck in traffic, says fine, will call later.",
+     "who": "citizen stuck in traffic",
+     "zone_id": "Z-TOWN"
     }
    ]
   }
  },
- "interpret:R-1": {
-  "hash": "71f39d01f903d880",
+ "interpret:R-1+R-2": {
+  "hash": "239449fad64c74b7",
   "model": "openai/gpt-oss-20b",
   "output": {
    "items": [
@@ -632,10 +640,10 @@
      "confidence": 0.95,
      "facts": [
       {
-       "claim": "Landslide has covered the road at Kilometer 14 on the pass road.",
+       "claim": "Landslide covered the road at Kilometer 14",
        "evidence": [
         {
-         "quote": "Landslide covered the road.",
+         "quote": "Landslide covered the road",
          "source_id": "R-1"
         }
        ],
@@ -643,10 +651,10 @@
        "status": "reported"
       },
       {
-       "claim": "At least one car is buried.",
+       "claim": "At least one car buried",
        "evidence": [
         {
-         "quote": "At least one car buried.",
+         "quote": "At least one car buried",
          "source_id": "R-1"
         }
        ],
@@ -654,10 +662,10 @@
        "status": "reported"
       },
       {
-       "claim": "Radio contact is lost beyond the bend.",
+       "claim": "Radio contact lost beyond the bend",
        "evidence": [
         {
-         "quote": "We lose radio contact beyond the bend.",
+         "quote": "We lose radio contact beyond the bend",
          "source_id": "R-1"
         }
        ],
@@ -669,31 +677,22 @@
      "life_threat": "unknown",
      "location_text": "Kilometer 14 on the pass road",
      "missing_info": [
-      "Exact number of vehicles buried",
-      "Current status of the buried vehicle",
-      "Whether any persons are trapped"
+      "number of people trapped",
+      "status of other vehicles"
      ],
      "needs_mentioned": [],
      "operations_affected": [
-      "Relay needed for continued communication"
+      "communication"
      ],
      "people_max": null,
      "people_min": null,
-     "purpose": "Request relay to restore communication beyond the landslide",
+     "purpose": "to obtain a relay for continued communication",
      "summary": "Mountain Rescue Unit 2 reports a landslide on the pass road, burying at least one car and losing radio contact beyond the bend, requesting a relay.",
-     "who": "",
+     "who": "Mountain Rescue Unit 2",
      "zone_id": "Z-PASS"
-    }
-   ]
-  }
- },
- "interpret:R-2": {
-  "hash": "b246b0c55e5a57fa",
-  "model": "openai/gpt-oss-20b",
-  "output": {
-   "items": [
+    },
     {
-     "category": "life_safety",
+     "category": "emergency_operation",
      "comm_id": "R-2",
      "confidence": 0.9,
      "facts": [
@@ -720,7 +719,7 @@
        "status": "reported"
       },
       {
-       "claim": "A second vehicle may be under the debris",
+       "claim": "Second vehicle may be under debris",
        "evidence": [
         {
          "quote": "A second vehicle may be under the debris",
@@ -732,20 +731,22 @@
       }
      ],
      "interpreter": "openai/gpt-oss-20b",
-     "life_threat": "yes",
-     "location_text": null,
+     "life_threat": "unknown",
+     "location_text": "Kilometer 14 on the pass road",
      "missing_info": [
-      "Confirmation of second vehicle presence",
-      "Current condition of extracted person"
+      "confirmation of second vehicle",
+      "condition of extracted person"
      ],
      "needs_mentioned": [],
-     "operations_affected": [],
+     "operations_affected": [
+      "communication"
+     ],
      "people_max": 1,
      "people_min": 1,
-     "purpose": "Extraction and assessment of trapped individual",
-     "summary": "Responder reports one person extracted from a buried car, hypothermic but alive, and possible second vehicle under debris.",
-     "who": "Responder Unit 2",
-     "zone_id": null
+     "purpose": "to update status of rescue operations",
+     "summary": "Unit 2 reports one person extracted from a buried car, hypothermic but alive, and a possible second vehicle under debris.",
+     "who": "Mountain Rescue Unit 2",
+     "zone_id": "Z-PASS"
     }
    ]
   }
@@ -985,98 +986,15 @@
   }
  },
  "synth:2": {
-  "hash": "4ad9ff5c2fd882a4",
-  "model": "openai/gpt-oss-20b",
+  "hash": "a43a8fb9d3d00418",
+  "model": "openai/gpt-oss-120b",
   "output": {
    "changes": [
     {
-     "caused_by": [],
-     "summary": "Added new incident INC-2 for Mountain Pass landslide based on R-1.",
-     "t": 5.0
-    }
-   ],
-   "closed_item_ids": [],
-   "contradictions": [],
-   "dependencies": [],
-   "gaps": [
-    {
-     "id": "GAP-1",
-     "question": "Status of road beyond the landslide",
-     "why_it_matters": "Determines accessibility for rescue and evacuation."
-    }
-   ],
-   "incidents": [
-    {
-     "comm_ids": [
-      "R-1"
+     "caused_by": [
+      "C-4"
      ],
-     "confidence": 1.0,
-     "facts": [
-      {
-       "claim": "Landslide covered the road at Kilometer 14 on the pass road.",
-       "evidence": [
-        {
-         "quote": "Landslide covered the road.",
-         "source_id": "R-1"
-        }
-       ],
-       "flagged": null,
-       "status": "reported"
-      },
-      {
-       "claim": "At least one car is buried.",
-       "evidence": [
-        {
-         "quote": "At least one car buried.",
-         "source_id": "R-1"
-        }
-       ],
-       "flagged": null,
-       "status": "reported"
-      },
-      {
-       "claim": "Radio contact is lost beyond the bend.",
-       "evidence": [
-        {
-         "quote": "We lose radio contact beyond the bend.",
-         "source_id": "R-1"
-        }
-       ],
-       "flagged": null,
-       "status": "reported"
-      },
-      {
-       "claim": "A relay is needed for continued communication.",
-       "evidence": [
-        {
-         "quote": "We need a relay.",
-         "source_id": "R-1"
-        }
-       ],
-       "flagged": null,
-       "status": "reported"
-      }
-     ],
-     "id": "INC-2",
-     "life_threat": "unknown",
-     "people_max": null,
-     "people_min": null,
-     "related": [],
-     "title": "Mountain Pass Landslide",
-     "zone_id": "Z-PASS"
-    }
-   ],
-   "summary": "Mountain Rescue Unit 2 reports a landslide on the Mountain Pass Road (Z-PASS) that has buried at least one car and cut radio contact beyond the bend, requiring a relay. No new casualty counts are reported. The incident is new and unrelated to the previously reported clinic incident."
-  }
- },
- "synth:3": {
-  "hash": "4270b624a10690c6",
-  "model": "openai/gpt-oss-20b",
-  "output": {
-   "changes": [
-    {
-     "caused_by": [],
-     "summary": "Added two new incidents: school gathering and father injury; no resolution to road gap.",
+     "summary": "Added new incident INC-2 for father injury in Z-TOWN",
      "t": 7.0
     }
    ],
@@ -1087,69 +1005,32 @@
     {
      "id": "GAP-1",
      "question": "Status of road beyond the landslide",
-     "why_it_matters": "Determines ability to reach Valley Town and deliver aid"
+     "why_it_matters": ""
     }
    ],
    "incidents": [
     {
      "comm_ids": [
-      "M-1"
+      "C-4"
      ],
      "confidence": 0.8,
      "facts": [
       {
-       "claim": "60-70 people gathered in Yaylakoy school yard",
+       "claim": "Father fell from ladder, leg broken and bleeding heavily",
        "evidence": [
         {
-         "quote": "This is the school teacher in Yaylakoy. Families gathered in the school yard, 60-70 people",
-         "source_id": "M-1"
+         "quote": "My father fell from the ladder when it started. His leg has bent the wrong way and he is bleeding a lot.",
+         "source_id": "C-4"
         }
        ],
        "flagged": null,
        "status": "reported"
       },
       {
-       "claim": "Some elderly missing",
+       "claim": "Location: main road next to the bakery in Valley Town",
        "evidence": [
         {
-         "quote": "Some elderly are not accounted for",
-         "source_id": "M-1"
-        }
-       ],
-       "flagged": null,
-       "status": "reported"
-      },
-      {
-       "claim": "Need blankets",
-       "evidence": [
-        {
-         "quote": "we need blankets",
-         "source_id": "M-1"
-        }
-       ],
-       "flagged": null,
-       "status": "reported"
-      }
-     ],
-     "id": "INC-3",
-     "life_threat": "no",
-     "people_max": 70,
-     "people_min": 60,
-     "related": [],
-     "title": "Yaylakoy School Gathering",
-     "zone_id": "Z-UPPER"
-    },
-    {
-     "comm_ids": [
-      "C-4"
-     ],
-     "confidence": 0.9,
-     "facts": [
-      {
-       "claim": "Father fell from ladder and is bleeding",
-       "evidence": [
-        {
-         "quote": "My father fell from the ladder when it started. His leg has bent the wrong way and he is bleeding a lot",
+         "quote": "We are on the main road next to the bakery.",
          "source_id": "C-4"
         }
        ],
@@ -1160,7 +1041,7 @@
        "claim": "Request for ambulance",
        "evidence": [
         {
-         "quote": "Please send an ambulance",
+         "quote": "Please send an ambulance.",
          "source_id": "C-4"
         }
        ],
@@ -1168,26 +1049,28 @@
        "status": "reported"
       }
      ],
-     "id": "INC-4",
+     "id": "INC-2",
      "life_threat": "yes",
      "people_max": null,
      "people_min": null,
      "related": [],
-     "title": "Father Injury on Main Road",
+     "title": "Father injured on main road near bakery",
      "zone_id": "Z-TOWN"
     }
    ],
-   "summary": "A school teacher reports 60\u201170 people gathered at Yaylakoy school, requesting blankets and noting missing elderly. A citizen reports a father injured on the main road in Valley Town, requesting an ambulance. No new information resolves the road\u2011beyond\u2011landslide gap."
+   "summary": "A new life safety incident reported in Valley Town: a father suffered a severe leg injury with heavy bleeding on the main road near the bakery, and an ambulance has been requested."
   }
  },
- "synth:4": {
-  "hash": "c585f12ea77e737e",
-  "model": "openai/gpt-oss-20b",
+ "synth:3": {
+  "hash": "d014e8b33ab57320",
+  "model": "openai/gpt-oss-120b",
   "output": {
    "changes": [
     {
-     "caused_by": [],
-     "summary": "Added new incident INC-5 for missing sister in Ridge Hamlets.",
+     "caused_by": [
+      "C-1"
+     ],
+     "summary": "Added new incident INC-3 for missing sister in Ridge Hamlets",
      "t": 8.0
     }
    ],
@@ -1196,9 +1079,9 @@
    "dependencies": [],
    "gaps": [
     {
-     "id": "GAP-1",
-     "question": "Status of road beyond the landslide",
-     "why_it_matters": "Determines ability to reach Ridge Hamlets and other downstream sites"
+     "id": "GAP-2",
+     "question": "Exact location of the sister within Ridge Hamlets",
+     "why_it_matters": "Needed to direct search and rescue resources"
     }
    ],
    "incidents": [
@@ -1206,10 +1089,10 @@
      "comm_ids": [
       "C-1"
      ],
-     "confidence": 0.5,
+     "confidence": 0.7,
      "facts": [
       {
-       "claim": "Caller reports sister missing in Ridge Hamlets after shaking and no phone response.",
+       "claim": "Sister is missing after shaking and no phone response",
        "evidence": [
         {
          "quote": "My sister lives in the rich hamlets. I have not heard from her since the shaking. Nobody up there answers their phone. Is anyone going up there?",
@@ -1220,177 +1103,28 @@
        "status": "reported"
       }
      ],
-     "id": "INC-5",
+     "id": "INC-3",
      "life_threat": "unknown",
      "people_max": null,
      "people_min": null,
      "related": [],
-     "title": "Missing Person in Ridge Hamlets",
+     "title": "Sister missing after shaking in Ridge Hamlets",
      "zone_id": "Z-RIDGE"
     }
    ],
-   "summary": "A new incident in Ridge Hamlets reports a missing sister after shaking, with no phone response. No new information resolves the road\u2011beyond\u2011landslide gap. No contradictions or dependencies have been identified."
+   "summary": "A new life safety incident reported in Ridge Hamlets: a sister is missing after shaking and no phone response. The previous Valley Town father injury incident remains unchanged."
   }
  },
- "synth:5": {
-  "hash": "78c33afcb14f3bc0",
-  "model": "openai/gpt-oss-20b",
+ "synth:4": {
+  "hash": "1047270e43c65486",
+  "model": "openai/gpt-oss-120b",
   "output": {
    "changes": [
     {
-     "caused_by": [],
-     "summary": "Added new incident INC-6 for grandma injury and road block; added dependency DEP-1; closed GAP-1.",
-     "t": 11.0
-    }
-   ],
-   "closed_item_ids": [
-    "GAP-1"
-   ],
-   "contradictions": [],
-   "dependencies": [
-    {
-     "id": "DEP-1",
-     "status": "reported",
-     "steps": [
-      {
-       "description": "Road down to town is blocked, preventing access to Ridge Hamlets.",
-       "evidence": [
-        {
-         "quote": "road down to town is gone, no one can get up here",
-         "source_id": "C-10"
-        }
-       ]
-      }
+     "caused_by": [
+      "C-7"
      ],
-     "title": "Road Block to Town from Ridge Hamlets"
-    }
-   ],
-   "gaps": [
-    {
-     "id": "GAP-1",
-     "question": "Status of road beyond the landslide",
-     "why_it_matters": "Determines ability to reach Ridge Hamlets from the city"
-    }
-   ],
-   "incidents": [
-    {
-     "comm_ids": [
-      "C-10"
-     ],
-     "confidence": 1.0,
-     "facts": [
-      {
-       "claim": "Grandma at Ridge Hamlets house fell in, injured and bleeding from the head; road to town is blocked.",
-       "evidence": [
-        {
-         "quote": "ridge hamlets: grandma's house fell in, she is hurt and bleeding from the head. road down to town is gone, no one can get up here",
-         "source_id": "C-10"
-        }
-       ],
-       "flagged": null,
-       "status": "reported"
-      }
-     ],
-     "id": "INC-6",
-     "life_threat": "yes",
-     "people_max": null,
-     "people_min": null,
-     "related": [],
-     "title": "Grandma Injury and Road Block in Ridge Hamlets",
-     "zone_id": "Z-RIDGE"
-    }
-   ],
-   "summary": "A new life\u2011safety incident in Ridge Hamlets reports a grandma injured after a house collapse and the road to town blocked. The road\u2011beyond\u2011landslide gap is now closed. No new contradictions have emerged."
-  }
- },
- "synth:6": {
-  "hash": "eb692510bb39245a",
-  "model": "openai/gpt-oss-20b",
-  "output": {
-   "changes": [
-    {
-     "caused_by": [],
-     "summary": "Added new life\u2011safety incident R-2 with confirmed survivor extraction and possible second vehicle.",
-     "t": 12.0
-    }
-   ],
-   "closed_item_ids": [],
-   "contradictions": [],
-   "dependencies": [
-    {
-     "id": "DEP-1",
-     "status": "verified",
-     "steps": [
-      {
-       "description": "Landslide on Mountain Pass Road blocks road to town",
-       "evidence": [
-        {
-         "quote": "Landslide covered the road",
-         "source_id": "R-1"
-        }
-       ]
-      }
-     ],
-     "title": "Road Block to Town from Ridge Hamlets"
-    }
-   ],
-   "gaps": [
-    {
-     "id": "GAP-1",
-     "question": "Is there a second vehicle under the debris?",
-     "why_it_matters": "Determines additional rescue resources needed"
-    }
-   ],
-   "incidents": [
-    {
-     "comm_ids": [
-      "R-2"
-     ],
-     "confidence": 1.0,
-     "facts": [
-      {
-       "claim": "One person extracted from a buried car, hypothermic but alive",
-       "evidence": [
-        {
-         "quote": "One person extracted from the buried car. Hypothermic but alive",
-         "source_id": "R-2"
-        }
-       ],
-       "flagged": null,
-       "status": "verified"
-      },
-      {
-       "claim": "A second vehicle may be under the debris",
-       "evidence": [
-        {
-         "quote": "A second vehicle may be under the debris",
-         "source_id": "R-2"
-        }
-       ],
-       "flagged": null,
-       "status": "reported"
-      }
-     ],
-     "id": "INC-7",
-     "life_threat": "yes",
-     "people_max": 1,
-     "people_min": 1,
-     "related": [],
-     "title": "Rescue from Buried Vehicle on Mountain Pass",
-     "zone_id": "Z-PASS"
-    }
-   ],
-   "summary": "A new life\u2011safety incident on the Mountain Pass Road reports a single survivor extracted from a buried vehicle, with a possible second vehicle under debris. The incident adds a confirmed life\u2011threat situation to the existing road\u2011block dependency. No new contradictions or gaps are resolved."
-  }
- },
- "synth:7": {
-  "hash": "0377009bf63f5aa8",
-  "model": "openai/gpt-oss-20b",
-  "output": {
-   "changes": [
-    {
-     "caused_by": [],
-     "summary": "Added dependency DEP-2 based on dispatcher report C-7.",
+     "summary": "Added fire station radio console failure incident (INC-4) with related facts and inferred dependency on mountain rescue coordination.",
      "t": 13.0
     }
    ],
@@ -1398,52 +1132,129 @@
    "contradictions": [],
    "dependencies": [
     {
-     "id": "DEP-2",
-     "status": "reported",
+     "id": "DEP-1",
+     "status": "inferred",
      "steps": [
       {
-       "description": "Fire station dispatcher reports radio console down",
+       "description": "Radio console failure prevents fire station from coordinating mountain rescue operations",
        "evidence": [
         {
-         "quote": "This is the fire station dispatcher on a mobile phone. Our radio console is down. I need to reach the mountain rescue coordinator about the pass road operation.",
+         "quote": "Our radio console is down. I need to reach the mountain rescue coordinator about the pass road operation.",
          "source_id": "C-7"
+        }
+       ]
+      },
+      {
+       "description": "Lack of coordination may delay assessment of Mountain Pass Road status",
+       "evidence": [
+        {
+         "quote": "is the pass road open? need to get to the city tonight",
+         "source_id": "C-5"
         }
        ]
       }
      ],
-     "title": "Fire station radio failure impacts mountain rescue operation"
+     "title": "Radio console failure hampers mountain rescue coordination"
     }
    ],
-   "gaps": [],
-   "incidents": [],
-   "summary": "The fire station dispatcher reports its radio console is down, hindering communication with the mountain rescue coordinator for the Mountain Pass Road operation. This introduces a new dependency linking the fire station\u2019s radio failure to the mountain rescue operation\u2019s effectiveness. No new incidents or contradictions are identified."
+   "gaps": [
+    {
+     "id": "GAP-1",
+     "question": "Status of road beyond the landslide",
+     "why_it_matters": "Determines safe travel for residents and rescue teams"
+    },
+    {
+     "id": "GAP-2",
+     "question": "Exact location of the sister within Ridge Hamlets",
+     "why_it_matters": "Needed for search and rescue planning"
+    }
+   ],
+   "incidents": [
+    {
+     "comm_ids": [
+      "C-7"
+     ],
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Fire station radio console is down",
+       "evidence": [
+        {
+         "quote": "Our radio console is down. I need to reach the mountain rescue coordinator about the pass road operation.",
+         "source_id": "C-7"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Fire station seeks contact with mountain rescue coordinator",
+       "evidence": [
+        {
+         "quote": "I need to reach the mountain rescue coordinator about the pass road operation.",
+         "source_id": "C-7"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-4",
+     "life_threat": "unknown",
+     "people_max": null,
+     "people_min": null,
+     "related": [
+      {
+       "incident_id": "INC-3",
+       "note": "Both incidents involve Ridge Hamlets/Mountain Pass area",
+       "relation": "same_area"
+      }
+     ],
+     "title": "Fire station radio console failure",
+     "zone_id": "Z-TOWN"
+    }
+   ],
+   "summary": "A fire station radio console failure has been reported in Valley Town, hindering coordination with mountain rescue for the Mountain Pass Road. Citizens continue to inquire about road access and local services. No new life\u2011safety casualties reported."
   }
  },
- "synth:8": {
-  "hash": "9a8366e95c99c0c0",
-  "model": "openai/gpt-oss-20b",
+ "synth:5": {
+  "hash": "7b3058d4ddae0de4",
+  "model": "openai/gpt-oss-120b",
   "output": {
    "changes": [
     {
-     "caused_by": [],
-     "summary": "Added S-2 to INC-1 and recorded new fact about patient deterioration",
+     "caused_by": [
+      "S-2"
+     ],
+     "summary": "Added reported fact about patient deterioration and doctor request to INC-1.",
      "t": 14.0
     }
    ],
    "closed_item_ids": [],
    "contradictions": [],
    "dependencies": [],
-   "gaps": [],
+   "gaps": [
+    {
+     "id": "GAP-1",
+     "question": "Status of road beyond the landslide",
+     "why_it_matters": ""
+    },
+    {
+     "id": "GAP-2",
+     "question": "Exact location of the sister within Ridge Hamlets",
+     "why_it_matters": ""
+    }
+   ],
    "incidents": [
     {
      "comm_ids": [
       "S-1",
       "S-2"
      ],
-     "confidence": 0.5,
+     "confidence": 0.8,
      "facts": [
       {
-       "claim": "Patient with crushed leg is deteriorating and requires medical guidance",
+       "claim": "crushed leg patient deteriorating, request for doctor guidance",
        "evidence": [
         {
          "quote": "Yaylakoy clinic: crushed leg patient deteriorating. We need a doctor on the line for guidance, the satellite messenger only allows short texts.",
@@ -1463,49 +1274,356 @@
      "zone_id": "Z-UPPER"
     }
    ],
-   "summary": "The Yaylakoy Clinic incident (INC-1) now includes a new communication (S-2) reporting a deteriorating patient with a crushed leg and a request for a doctor. No new incidents, dependencies, contradictions, or gaps have been identified."
+   "summary": "The patient with a crushed leg at Yaylakoy Clinic is now deteriorating and the clinic has requested a doctor for remote guidance."
   }
  },
- "synth:9": {
-  "hash": "bbb4192273eb8d9f",
-  "model": "openai/gpt-oss-20b",
+ "synth:6": {
+  "hash": "f7b814609dc0e4f6",
+  "model": "openai/gpt-oss-120b",
   "output": {
    "changes": [
     {
-     "caused_by": [],
-     "summary": "Added evidence of radio console failure to DEP-2 and introduced GAP-2 regarding F.Y. Lachoy's status.",
-     "t": 24.0
+     "caused_by": [
+      "M-1",
+      "C-9"
+     ],
+     "summary": "Added incident for school gathering (INC-5) and diabetic neighbor (INC-6); added gaps regarding missing elders and insulin availability.",
+     "t": 17.0
+    }
+   ],
+   "closed_item_ids": [],
+   "contradictions": [],
+   "dependencies": [],
+   "gaps": [
+    {
+     "id": "GAP-3",
+     "question": "Are the missing elderly accounted for or in need of rescue?",
+     "why_it_matters": ""
+    },
+    {
+     "id": "GAP-4",
+     "question": "Is there any insulin available nearby for the diabetic neighbor?",
+     "why_it_matters": ""
+    }
+   ],
+   "incidents": [
+    {
+     "comm_ids": [
+      "M-1"
+     ],
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "60-70 people gathered in the school yard",
+       "evidence": [
+        {
+         "quote": "This is the school teacher in Yaylakoy. Families gathered in the school yard, 60-70 people, it will be cold tonight, we need blankets. Some elderly are not accounted for.",
+         "source_id": "M-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Elderly missing from the gathering",
+       "evidence": [
+        {
+         "quote": "Some elderly are not accounted for.",
+         "source_id": "M-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Need blankets for cold night",
+       "evidence": [
+        {
+         "quote": "it will be cold tonight, we need blankets.",
+         "source_id": "M-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-5",
+     "life_threat": "unknown",
+     "people_max": 70,
+     "people_min": 60,
+     "related": [],
+     "title": "School gathering awaiting blankets, missing elders",
+     "zone_id": "Z-UPPER"
+    },
+    {
+     "comm_ids": [
+      "C-9"
+     ],
+     "confidence": 0.8,
+     "facts": [
+      {
+       "claim": "Neighbor ran out of insulin and is weak",
+       "evidence": [
+        {
+         "quote": "My neighbor is diabetic and she ran out of insulin this morning. Now she is confused and very weak.",
+         "source_id": "C-9"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Location near Moscon Station Road",
+       "evidence": [
+        {
+         "quote": "We are near the Moscon Station Road.",
+         "source_id": "C-9"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-6",
+     "life_threat": "unknown",
+     "people_max": null,
+     "people_min": null,
+     "related": [],
+     "title": "Diabetic neighbor lacking insulin, weak",
+     "zone_id": "Z-TOWN"
+    }
+   ],
+   "summary": "A school gathering of 60\u201170 people in Yaylakoy is awaiting blankets and missing elders, and a diabetic neighbor near Moscon Station Road is weak from lack of insulin."
+  }
+ },
+ "synth:7": {
+  "hash": "4a40448d11374128",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [
+      "C-10"
+     ],
+     "summary": "Added incident for grandma house collapse and road blockage in Ridge Hamlets.",
+     "t": 36.0
+    },
+    {
+     "caused_by": [
+      "C-10"
+     ],
+     "summary": "Closed GAP-1 as road status is now known (road down to town is gone).",
+     "t": 36.0
+    }
+   ],
+   "closed_item_ids": [
+    "GAP-1"
+   ],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "DEP-2",
+     "status": "inferred",
+     "steps": [
+      {
+       "description": "House collapse blocks the road to town, preventing travel and rescue access.",
+       "evidence": [
+        {
+         "quote": "road down to town is gone, no one can get up here",
+         "source_id": "C-10"
+        }
+       ]
+      }
+     ],
+     "title": "Road blockage isolates Ridge Hamlets"
+    }
+   ],
+   "gaps": [
+    {
+     "id": "GAP-5",
+     "question": "Is there any medical assistance available for the injured grandmother?",
+     "why_it_matters": "Immediate care is needed for head injury and bleeding."
+    }
+   ],
+   "incidents": [
+    {
+     "comm_ids": [
+      "C-10"
+     ],
+     "confidence": 0.8,
+     "facts": [
+      {
+       "claim": "Grandma's house collapsed in Ridge Hamlets, she is injured and bleeding from the head.",
+       "evidence": [
+        {
+         "quote": "ridge hamlets: grandma's house fell in, she is hurt and bleeding from the head.",
+         "source_id": "C-10"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Road down to town is gone, no one can get up here.",
+       "evidence": [
+        {
+         "quote": "road down to town is gone, no one can get up here",
+         "source_id": "C-10"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-7",
+     "life_threat": "yes",
+     "people_max": 1,
+     "people_min": 1,
+     "related": [],
+     "title": "Grandma house collapse and road blockage",
+     "zone_id": "Z-RIDGE"
+    }
+   ],
+   "summary": "A grandmother's house in Ridge Hamlets collapsed, injuring her and blocking the road to town, preventing access."
+  }
+ },
+ "synth:8": {
+  "hash": "6d287c92aedb2ce7",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [
+      "R-1",
+      "R-2"
+     ],
+     "summary": "Added new incident INC-8 for landslide on pass road with associated facts and comm IDs R-1, R-2.",
+     "t": 48.0
+    },
+    {
+     "caused_by": [
+      "R-1"
+     ],
+     "summary": "Added dependency DEP-3 linking landslide to road blockage and communication loss.",
+     "t": 48.0
+    },
+    {
+     "caused_by": [
+      "R-1",
+      "R-2"
+     ],
+     "summary": "Identified new gap GAP-6 regarding precise landslide location.",
+     "t": 48.0
     }
    ],
    "closed_item_ids": [],
    "contradictions": [],
    "dependencies": [
     {
-     "id": "DEP-2",
-     "status": "verified",
+     "id": "DEP-3",
+     "status": "reported",
      "steps": [
       {
-       "description": "Fire station dispatcher reports radio console down",
+       "description": "Landslide covers road, burying vehicles",
        "evidence": [
         {
-         "quote": "This is the fire station dispatcher on a mobile phone. Our radio console is down. I need to reach the mountain rescue coordinator about the pass road operation.",
-         "source_id": "C-7"
+         "quote": "Landslide covered the road. At least one car buried.",
+         "source_id": "R-1"
+        }
+       ]
+      },
+      {
+       "description": "Radio contact lost beyond bend, requiring relay",
+       "evidence": [
+        {
+         "quote": "We lose radio contact beyond the bend. We need a relay.",
+         "source_id": "R-1"
+        }
+       ]
+      },
+      {
+       "description": "Road blockage isolates Z-PASS area, affecting rescue access",
+       "evidence": [
+        {
+         "quote": "Landslide covered the road.",
+         "source_id": "R-1"
         }
        ]
       }
      ],
-     "title": "Fire station radio failure impacts mountain rescue operation"
+     "title": "Landslide blocks Mountain Pass Road and disrupts communications"
     }
    ],
    "gaps": [
     {
-     "id": "GAP-2",
-     "question": "Has F.Y. Lachoy been reached by any responder?",
-     "why_it_matters": "Determines if additional resources are needed to assist F.Y. Lachoy and coordinate rescue efforts."
+     "id": "GAP-6",
+     "question": "Exact coordinates or landmark of the landslide site on Mountain Pass Road",
+     "why_it_matters": "Precise location needed for dispatching additional rescue resources and establishing a relay point."
     }
    ],
-   "incidents": [],
-   "summary": "The fire station dispatcher reports its radio console is down, confirming the existing dependency on radio failure for mountain rescue coordination. A new gap is identified regarding whether F.Y. Lachoy has been reached by any responder. No new incidents or contradictions have emerged."
+   "incidents": [
+    {
+     "comm_ids": [
+      "R-1",
+      "R-2"
+     ],
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Landslide covered the road and buried at least one car",
+       "evidence": [
+        {
+         "quote": "Landslide covered the road. At least one car buried.",
+         "source_id": "R-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Radio contact lost beyond the bend, relay requested",
+       "evidence": [
+        {
+         "quote": "We lose radio contact beyond the bend. We need a relay.",
+         "source_id": "R-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "One person extracted, hypothermic but alive",
+       "evidence": [
+        {
+         "quote": "One person extracted from the buried car. Hypothermic but alive.",
+         "source_id": "R-2"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Possible second vehicle under debris (unconfirmed)",
+       "evidence": [
+        {
+         "quote": "A second vehicle may be under the debris. Unconfirmed.",
+         "source_id": "R-2"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-8",
+     "life_threat": "unknown",
+     "people_max": 1,
+     "people_min": 1,
+     "related": [],
+     "title": "Landslide on Mountain Pass Road",
+     "zone_id": "Z-PASS"
+    }
+   ],
+   "summary": "A landslide on Mountain Pass Road (Z-PASS) has buried at least one vehicle, caused radio loss, and required a relay; one hypothermic survivor was rescued."
   }
  },
  "transcribe:C-1": {

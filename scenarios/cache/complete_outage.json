@@ -1,0 +1,2070 @@
+{
+ "interpret:F-1": {
+  "hash": "00c52dca82e4f1ff",
+  "model": "openai/gpt-oss-20b",
+  "output": {
+   "items": [
+    {
+     "category": "critical_facility",
+     "comm_id": "F-1",
+     "confidence": 0.95,
+     "facts": [
+      {
+       "claim": "Fenmouth Hospital has no phone or data link since blackout",
+       "evidence": [
+        {
+         "quote": "Fenmouth Hospital: running on generators, no phone or data link since the blackout.",
+         "source_id": "F-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Hospital cannot receive ambulance alerts",
+       "evidence": [
+        {
+         "quote": "We cannot receive ambulance alerts or call in off\u2011duty staff.",
+         "source_id": "F-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Hospital has 120 inpatients",
+       "evidence": [
+        {
+         "quote": "120 inpatients.",
+         "source_id": "F-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "unknown",
+     "location_text": "Fenmouth Hospital",
+     "missing_info": [],
+     "needs_mentioned": [],
+     "operations_affected": [
+      "ambulance alert reception",
+      "staff call\u2011in"
+     ],
+     "people_max": 120,
+     "people_min": 120,
+     "purpose": "to inform network of loss of communication and operational impact",
+     "summary": "Fenmouth Hospital reports loss of phone and data link, relying on generators and unable to receive ambulance alerts or call in off\u2011duty staff.",
+     "who": "Fenmouth Hospital staff",
+     "zone_id": "Z-MILL"
+    }
+   ]
+  }
+ },
+ "interpret:F-2+P-7": {
+  "hash": "bb3f670f5bb18eaa",
+  "model": "openai/gpt-oss-20b",
+  "output": {
+   "items": [
+    {
+     "category": "critical_facility",
+     "comm_id": "F-2",
+     "confidence": 0.95,
+     "facts": [
+      {
+       "claim": "Heating is off",
+       "evidence": [
+        {
+         "quote": "heating is off",
+         "source_id": "F-2"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "38 residents are present",
+       "evidence": [
+        {
+         "quote": "38 residents",
+         "source_id": "F-2"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Nurse call system is down and doctor cannot be reached",
+       "evidence": [
+        {
+         "quote": "nurse call system is down and we cannot reach the on-call doctor",
+         "source_id": "F-2"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "unknown",
+     "location_text": "Dyke Road Care Home",
+     "missing_info": [],
+     "needs_mentioned": [],
+     "operations_affected": [
+      "nurse call system",
+      "doctor communication"
+     ],
+     "people_max": 38,
+     "people_min": 38,
+     "purpose": "to request emergency support for residents",
+     "summary": "Dyke Road Care Home reports loss of heating, nurse call system, and inability to contact on\u2011call doctor.",
+     "who": "Dyke Road Care Home staff",
+     "zone_id": "Z-FEN"
+    },
+    {
+     "category": "life_safety",
+     "comm_id": "P-7",
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Husband has chest pains",
+       "evidence": [
+        {
+         "quote": "my husband is having chest pains",
+         "source_id": "P-7"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Husband has had a heart attack before",
+       "evidence": [
+        {
+         "quote": "he has had a heart attack before",
+         "source_id": "P-7"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Location is flat 12 Heron Court",
+       "evidence": [
+        {
+         "quote": "flat 12 Heron Court",
+         "source_id": "P-7"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "yes",
+     "location_text": "flat 12 Heron Court",
+     "missing_info": [],
+     "needs_mentioned": [],
+     "operations_affected": [],
+     "people_max": null,
+     "people_min": null,
+     "purpose": "to seek medical assistance for potential heart attack",
+     "summary": "Caller reports husband experiencing chest pains and a prior heart attack, located in flat 12 Heron Court.",
+     "who": "Caller (husband's spouse)",
+     "zone_id": null
+    }
+   ]
+  }
+ },
+ "interpret:P-1+P-4+P-6": {
+  "hash": "71ecea9099578835",
+  "model": "openai/gpt-oss-20b",
+  "output": {
+   "items": [
+    {
+     "category": "life_safety",
+     "comm_id": "P-1",
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Mother fell down stairs and is not waking up",
+       "evidence": [
+        {
+         "quote": "mum fell down the stairs, shes not waking up",
+         "source_id": "P-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Location is 14 Quay Street",
+       "evidence": [
+        {
+         "quote": "14 Quay Street",
+         "source_id": "P-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Life is in danger",
+       "evidence": [
+        {
+         "quote": "someone's life is in danger",
+         "source_id": "P-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "yes",
+     "location_text": "14 Quay Street",
+     "missing_info": [
+      "time of fall",
+      "current condition of mother",
+      "whether emergency services have arrived"
+     ],
+     "needs_mentioned": [],
+     "operations_affected": [],
+     "people_max": null,
+     "people_min": null,
+     "purpose": "request emergency medical assistance",
+     "summary": "Caller reports a mother who fell down stairs and is unresponsive at 14 Quay Street.",
+     "who": "caller reporting mother",
+     "zone_id": "Z-HARB"
+    },
+    {
+     "category": "life_safety",
+     "comm_id": "P-4",
+     "confidence": 0.7,
+     "facts": [
+      {
+       "claim": "Life is in danger",
+       "evidence": [
+        {
+         "quote": "someone's life is in danger",
+         "source_id": "P-4"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "yes",
+     "location_text": null,
+     "missing_info": [
+      "identity of person",
+      "location",
+      "nature of danger"
+     ],
+     "needs_mentioned": [],
+     "operations_affected": [],
+     "people_max": null,
+     "people_min": null,
+     "purpose": "request emergency assistance",
+     "summary": "Caller indicates someone\u2019s life is in danger but provides no further details.",
+     "who": "caller",
+     "zone_id": "Z-HARB"
+    },
+    {
+     "category": "non_urgent",
+     "comm_id": "P-6",
+     "confidence": 0.8,
+     "facts": [
+      {
+       "claim": "Caller needs help but not urgent",
+       "evidence": [
+        {
+         "quote": "need help, not urgent",
+         "source_id": "P-6"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Caller asks when phones will be back",
+       "evidence": [
+        {
+         "quote": "how long until the phones are back?",
+         "source_id": "P-6"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "unknown",
+     "location_text": null,
+     "missing_info": [
+      "specific issue causing phone outage",
+      "expected restoration time"
+     ],
+     "needs_mentioned": [],
+     "operations_affected": [],
+     "people_max": null,
+     "people_min": null,
+     "purpose": "inquire about network restoration",
+     "summary": "Caller reports a non\u2011urgent need for help and asks about phone service restoration.",
+     "who": "caller",
+     "zone_id": "Z-HARB"
+    }
+   ]
+  }
+ },
+ "interpret:P-10+P-8+P-9": {
+  "hash": "eeb3e68c4046ac15",
+  "model": "openai/gpt-oss-20b",
+  "output": {
+   "items": [
+    {
+     "category": "life_safety",
+     "comm_id": "P-10",
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "fire in flat below",
+       "evidence": [
+        {
+         "quote": "fire in the flat below",
+         "source_id": "P-10"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "smoke on the stairs",
+       "evidence": [
+        {
+         "quote": "smoke on the stairs",
+         "source_id": "P-10"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "someone\u2019s life is in danger",
+       "evidence": [
+        {
+         "quote": "someone's life is in danger",
+         "source_id": "P-10"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "yes",
+     "location_text": "Heron Court",
+     "missing_info": [
+      "exact flat number",
+      "number of people trapped"
+     ],
+     "needs_mentioned": [],
+     "operations_affected": [],
+     "people_max": null,
+     "people_min": null,
+     "purpose": "request emergency assistance",
+     "summary": "Caller reports a fire in a flat below with smoke on the stairs and indicates someone\u2019s life is in danger.",
+     "who": "caller",
+     "zone_id": null
+    },
+    {
+     "category": "life_safety",
+     "comm_id": "P-8",
+     "confidence": 0.85,
+     "facts": [
+      {
+       "claim": "broken wrist",
+       "evidence": [
+        {
+         "quote": "broken wrist I think",
+         "source_id": "P-8"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "slipped on ice",
+       "evidence": [
+        {
+         "quote": "slipped on the ice",
+         "source_id": "P-8"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "injury or ill",
+       "evidence": [
+        {
+         "quote": "someone is injured or ill",
+         "source_id": "P-8"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "unknown",
+     "location_text": null,
+     "missing_info": [
+      "confirmation of injury severity",
+      "location of incident"
+     ],
+     "needs_mentioned": [],
+     "operations_affected": [],
+     "people_max": null,
+     "people_min": null,
+     "purpose": "report injury",
+     "summary": "Caller indicates a broken wrist and possible injury after slipping on ice.",
+     "who": "caller",
+     "zone_id": null
+    },
+    {
+     "category": "non_urgent",
+     "comm_id": "P-9",
+     "confidence": 0.8,
+     "facts": [
+      {
+       "claim": "wifi is down",
+       "evidence": [
+        {
+         "quote": "my wifi is down",
+         "source_id": "P-9"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "needs wifi for work tomorrow",
+       "evidence": [
+        {
+         "quote": "I need it for work tomorrow",
+         "source_id": "P-9"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "no immediate life danger",
+       "evidence": [
+        {
+         "quote": "Tapped 1: someone's life is in danger",
+         "source_id": "P-9"
+        }
+       ],
+       "flagged": null,
+       "status": "inferred"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "no",
+     "location_text": null,
+     "missing_info": [
+      "location of wifi outage",
+      "reason for urgency"
+     ],
+     "needs_mentioned": [],
+     "operations_affected": [],
+     "people_max": null,
+     "people_min": null,
+     "purpose": "request network restoration",
+     "summary": "Caller reports wifi down and needs it for work tomorrow, indicating a non-urgent issue.",
+     "who": "caller",
+     "zone_id": null
+    }
+   ]
+  }
+ },
+ "interpret:P-11": {
+  "hash": "c7273f89e48bd3d2",
+  "model": "openai/gpt-oss-20b",
+  "output": {
+   "items": [
+    {
+     "category": "life_safety",
+     "comm_id": "P-11",
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Smoke present in stairwell",
+       "evidence": [
+        {
+         "quote": "smoke in the stairwell at Heron Court",
+         "source_id": "P-11"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Approximately 20 people still upstairs",
+       "evidence": [
+        {
+         "quote": "about 20 people still upstairs",
+         "source_id": "P-11"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Location is Heron Court",
+       "evidence": [
+        {
+         "quote": "Heron Court",
+         "source_id": "P-11"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "yes",
+     "location_text": "Heron Court",
+     "missing_info": [
+      "Exact address of Heron Court",
+      "Confirmation that all 20 people are still inside",
+      "Evacuation status"
+     ],
+     "needs_mentioned": [],
+     "operations_affected": [],
+     "people_max": 20,
+     "people_min": 20,
+     "purpose": "report potential danger to occupants",
+     "summary": "Smoke in the stairwell at Heron Court, about 20 people still upstairs.",
+     "who": "citizen reporting smoke at Heron Court",
+     "zone_id": null
+    }
+   ]
+  }
+ },
+ "interpret:P-14": {
+  "hash": "366515830ddff94c",
+  "model": "openai/gpt-oss-20b",
+  "output": {
+   "items": [
+    {
+     "category": "population",
+     "comm_id": "P-14",
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "tapped option 3",
+       "evidence": [
+        {
+         "quote": "Tapped 3: need help, not urgent. need to tell my sister we are fine",
+         "source_id": "P-14"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "not urgent",
+       "evidence": [
+        {
+         "quote": "Tapped 3: need help, not urgent. need to tell my sister we are fine",
+         "source_id": "P-14"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "need help",
+       "evidence": [
+        {
+         "quote": "Tapped 3: need help, not urgent. need to tell my sister we are fine",
+         "source_id": "P-14"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "unknown",
+     "location_text": null,
+     "missing_info": [],
+     "needs_mentioned": [],
+     "operations_affected": [],
+     "people_max": null,
+     "people_min": null,
+     "purpose": "inform sister they are fine",
+     "summary": "Caller says they tapped option 3: need help, not urgent, and wants to tell sister they are fine.",
+     "who": "caller",
+     "zone_id": "Z-KILN"
+    }
+   ]
+  }
+ },
+ "interpret:P-2": {
+  "hash": "9955039250447fdb",
+  "model": "openai/gpt-oss-20b",
+  "output": {
+   "items": [
+    {
+     "category": "population",
+     "comm_id": "P-2",
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "3 adults and a baby present",
+       "evidence": [
+        {
+         "quote": "we are 3 adults and a baby",
+         "source_id": "P-2"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "boiler is off",
+       "evidence": [
+        {
+         "quote": "boiler is off",
+         "source_id": "P-2"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "freezing but ok for tonight",
+       "evidence": [
+        {
+         "quote": "freezing but we are ok for tonight",
+         "source_id": "P-2"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "no",
+     "location_text": null,
+     "missing_info": [],
+     "needs_mentioned": [],
+     "operations_affected": [],
+     "people_max": 4,
+     "people_min": 4,
+     "purpose": "reporting home conditions",
+     "summary": "Caller reports that they are a family of four with a cold boiler, but are currently fine for the night.",
+     "who": "family of four",
+     "zone_id": "Z-HARB"
+    }
+   ]
+  }
+ },
+ "interpret:P-22": {
+  "hash": "3e1f4e9eb69fa118",
+  "model": "openai/gpt-oss-20b",
+  "output": {
+   "items": [
+    {
+     "category": "life_safety",
+     "comm_id": "P-22",
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Barn roof collapsed",
+       "evidence": [
+        {
+         "quote": "the barn roof came down",
+         "source_id": "P-22"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Brother trapped under roof",
+       "evidence": [
+        {
+         "quote": "my brother is under it",
+         "source_id": "P-22"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Brother's leg is trapped",
+       "evidence": [
+        {
+         "quote": "his leg is trapped",
+         "source_id": "P-22"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "yes",
+     "location_text": "Croft Farm",
+     "missing_info": [
+      "Exact coordinates of Croft Farm",
+      "Current condition of the brother",
+      "Whether medical assistance is needed"
+     ],
+     "needs_mentioned": [],
+     "operations_affected": [],
+     "people_max": 1,
+     "people_min": 1,
+     "purpose": "Rescue and medical assistance",
+     "summary": "A caller reports a collapsed barn roof trapping a brother with a leg injury at Croft Farm.",
+     "who": "Brother trapped under collapsed barn roof",
+     "zone_id": null
+    }
+   ]
+  }
+ },
+ "interpret:P-23": {
+  "hash": "94dd991d2c2b546a",
+  "model": "openai/gpt-oss-20b",
+  "output": {
+   "items": [
+    {
+     "category": "population",
+     "comm_id": "P-23",
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Caller is snowed in",
+       "evidence": [
+        {
+         "quote": "snowed in",
+         "source_id": "P-23"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Generator nearly out of fuel",
+       "evidence": [
+        {
+         "quote": "generator nearly out of fuel",
+         "source_id": "P-23"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Two elderly parents present",
+       "evidence": [
+        {
+         "quote": "2 elderly parents here with us",
+         "source_id": "P-23"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "unknown",
+     "location_text": null,
+     "missing_info": [
+      "exact location of caller"
+     ],
+     "needs_mentioned": [],
+     "operations_affected": [],
+     "people_max": 2,
+     "people_min": 2,
+     "purpose": "reporting personal welfare",
+     "summary": "Caller reports being snowed in with two elderly parents and generator nearly out of fuel.",
+     "who": "caller with elderly parents",
+     "zone_id": null
+    }
+   ]
+  }
+ },
+ "interpret:P-5": {
+  "hash": "36cb4c7fb8989bfa",
+  "model": "openai/gpt-oss-20b",
+  "output": {
+   "items": [
+    {
+     "category": "life_safety",
+     "comm_id": "P-5",
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "CO alarm is active",
+       "evidence": [
+        {
+         "quote": "carbon monoxide alarm going off",
+         "source_id": "P-5"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "two people are feeling sick and dizzy",
+       "evidence": [
+        {
+         "quote": "two of us feel sick and dizzy",
+         "source_id": "P-5"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "location is 3 Net Loft Lane",
+       "evidence": [
+        {
+         "quote": "3 Net Loft Lane",
+         "source_id": "P-5"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "yes",
+     "location_text": "3 Net Loft Lane",
+     "missing_info": [
+      "Whether CO levels have been measured",
+      "Whether the building has been evacuated",
+      "Whether emergency services have been called"
+     ],
+     "needs_mentioned": [],
+     "operations_affected": [],
+     "people_max": 2,
+     "people_min": 2,
+     "purpose": "report CO alarm and health symptoms",
+     "summary": "Caller reports a carbon monoxide alarm at 3 Net Loft Lane, with two people feeling sick and dizzy.",
+     "who": "caller and two others",
+     "zone_id": null
+    }
+   ]
+  }
+ },
+ "interpret:R-1": {
+  "hash": "7d921672e91af97e",
+  "model": "openai/gpt-oss-20b",
+  "output": {
+   "items": [
+    {
+     "category": "emergency_operation",
+     "comm_id": "R-1",
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Fire crew 2 are responding to a fire at a ground floor flat in Heron Court.",
+       "evidence": [
+        {
+         "quote": "Fire crew 2 at Kilnmore Estate. Ground floor flat well alight at Heron Court.",
+         "source_id": "R-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "The occupants of the flat are unknown and cannot be contacted.",
+       "evidence": [
+        {
+         "quote": "Nobody can phone us.",
+         "source_id": "R-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "The crew needs to know how many people are inside the flat.",
+       "evidence": [
+        {
+         "quote": "We need to know how many people are inside.",
+         "source_id": "R-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "yes",
+     "location_text": "Heron Court, Kilnmore Estate",
+     "missing_info": [
+      "Number of occupants inside the flat"
+     ],
+     "needs_mentioned": [],
+     "operations_affected": [
+      "Fire response"
+     ],
+     "people_max": null,
+     "people_min": null,
+     "purpose": "Obtain occupant count for evacuation",
+     "summary": "Fire crew at Kilnmore Estate report a ground floor flat on fire and request the number of occupants.",
+     "who": "Fire crew 2",
+     "zone_id": "Z-KILN"
+    }
+   ]
+  }
+ },
+ "interpret:R-2": {
+  "hash": "4e125c26d2e42cf8",
+  "model": "openai/gpt-oss-20b",
+  "output": {
+   "items": [
+    {
+     "category": "emergency_operation",
+     "comm_id": "R-2",
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Fire extinguished at Heron Court",
+       "evidence": [
+        {
+         "quote": "Fire is out at Heron Court",
+         "source_id": "R-2"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "19 people rescued",
+       "evidence": [
+        {
+         "quote": "19 people brought down",
+         "source_id": "R-2"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "2 people with smoke inhalation",
+       "evidence": [
+        {
+         "quote": "2 with smoke inhalation",
+         "source_id": "R-2"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Ambulance needed",
+       "evidence": [
+        {
+         "quote": "We need an ambulance",
+         "source_id": "R-2"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "interpreter": "openai/gpt-oss-20b",
+     "life_threat": "unknown",
+     "location_text": "Heron Court",
+     "missing_info": [
+      "Availability of ambulance"
+     ],
+     "needs_mentioned": [
+      "ambulance"
+     ],
+     "operations_affected": [
+      "ambulance transport"
+     ],
+     "people_max": 19,
+     "people_min": 19,
+     "purpose": "request ambulance for smoke inhalation patients",
+     "summary": "Fire crew reports fire extinguished at Heron Court, 19 people rescued, 2 with smoke inhalation, ambulance required.",
+     "who": "Fire crew 2",
+     "zone_id": null
+    }
+   ]
+  }
+ },
+ "synth:1": {
+  "hash": "8134a3964afd2fba",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [
+      "P-22"
+     ],
+     "summary": "Added new life safety incident INC-1 based on citizen report P-22.",
+     "t": 8.0
+    }
+   ],
+   "closed_item_ids": [],
+   "contradictions": [],
+   "dependencies": [],
+   "gaps": [],
+   "incidents": [
+    {
+     "comm_ids": [
+      "P-22"
+     ],
+     "confidence": 0.7,
+     "facts": [
+      {
+       "claim": "Barn roof collapsed, trapping a brother with a leg injury.",
+       "evidence": [
+        {
+         "quote": "the barn roof came down, my brother is under it, he is talking but his leg is trapped. Croft Farm",
+         "source_id": "P-22"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-1",
+     "life_threat": "yes",
+     "people_max": 1,
+     "people_min": 1,
+     "related": [],
+     "title": "Barn roof collapse at Croft Farm",
+     "zone_id": "Z-UP"
+    }
+   ],
+   "summary": "A life safety incident reported: a barn roof collapsed at Croft Farm, trapping a brother with a leg injury."
+  }
+ },
+ "synth:10": {
+  "hash": "15f80ae6c1f29cd2",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [
+      "R-2"
+     ],
+     "summary": "Added R-2 to INC-3, updated rescued count to 19, confirmed smoke\u2011inhalation cases.",
+     "t": 44.0
+    },
+    {
+     "caused_by": [
+      "R-2"
+     ],
+     "summary": "Closed GAP-2 with new occupant count from R-2.",
+     "t": 44.0
+    }
+   ],
+   "closed_item_ids": [
+    "GAP-2"
+   ],
+   "contradictions": [],
+   "dependencies": [],
+   "gaps": [
+    {
+     "id": "GAP-2",
+     "question": "How many occupants are present in the ground\u2011floor flat at Heron Court?",
+     "why_it_matters": "Determines scale of rescue and medical needs."
+    }
+   ],
+   "incidents": [
+    {
+     "comm_ids": [
+      "P-10",
+      "R-1",
+      "P-11",
+      "R-2"
+     ],
+     "confidence": 1.0,
+     "facts": [
+      {
+       "claim": "Fire extinguished and 19 people rescued, 2 with smoke inhalation requiring ambulance",
+       "evidence": [
+        {
+         "quote": "Control. Fire crew 2. Fire is out at Heron Court. 19 people brought down. 2 with smoke inhalation. We need an ambulance. Over.",
+         "source_id": "R-2"
+        }
+       ],
+       "flagged": null,
+       "status": "verified"
+      }
+     ],
+     "id": "INC-3",
+     "life_threat": "yes",
+     "people_max": 19,
+     "people_min": 19,
+     "related": [],
+     "title": "Fire in flat at Heron Court",
+     "zone_id": "Z-KILN"
+    }
+   ],
+   "summary": "Fire at Heron Court (Kilnmoor Estate) was extinguished; 19 occupants were rescued, two required ambulance care for smoke inhalation. This resolves the unknown occupant count for the ground\u2011floor flat."
+  }
+ },
+ "synth:11": {
+  "hash": "228a35b2fb7afa67",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [
+      "P-14"
+     ],
+     "summary": "Added new incident INC-9 for non\u2011urgent citizen check\u2011in call",
+     "t": 71.0
+    }
+   ],
+   "closed_item_ids": [],
+   "contradictions": [],
+   "dependencies": [],
+   "gaps": [
+    {
+     "id": "GAP-1",
+     "question": "Is the Dyke Road Care Home outage causing immediate life\u2011threatening conditions for residents?",
+     "why_it_matters": ""
+    }
+   ],
+   "incidents": [
+    {
+     "comm_ids": [
+      "P-14"
+     ],
+     "confidence": 0.8,
+     "facts": [
+      {
+       "claim": "Caller tapped option 3 indicating need help not urgent and wants to tell sister they are fine",
+       "evidence": [
+        {
+         "quote": "Tapped 3: need help, not urgent. need to tell my sister we are fine",
+         "source_id": "P-14"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-9",
+     "life_threat": "unknown",
+     "people_max": null,
+     "people_min": null,
+     "related": [],
+     "title": "Non\u2011urgent citizen check\u2011in call",
+     "zone_id": "Z-KILN"
+    }
+   ],
+   "summary": "A new non\u2011urgent check\u2011in call was received from a citizen in Kilnmoor Estate (zone Z-KILN) indicating they are okay and wish to inform a sibling."
+  }
+ },
+ "synth:12": {
+  "hash": "89b5a5bea0d94e7a",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [
+      "TM-6"
+     ],
+     "summary": "Added dependency indicating generator K3 restored power in Kilnmoor.",
+     "t": 82.0
+    }
+   ],
+   "closed_item_ids": [],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "DEP-1",
+     "status": "verified",
+     "steps": [
+      {
+       "description": "Generator K3 reconnected, providing power to Kilnmoor Estate.",
+       "evidence": [
+        {
+         "quote": "K3 Kilnmoor: generator connected, back on air",
+         "source_id": "TM-6"
+        }
+       ]
+      }
+     ],
+     "title": "Kilnmoor generator restoration"
+    }
+   ],
+   "gaps": [],
+   "incidents": [],
+   "summary": "Telemetry confirms generator K3 at Kilnmoor Estate is now connected and back on air, restoring power to the zone."
+  }
+ },
+ "synth:13": {
+  "hash": "21b640ccab54dd0c",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [
+      "TM-7"
+     ],
+     "summary": "Added dependency for Old Harbour power restoration based on telemetry TM-7",
+     "t": 95.0
+    }
+   ],
+   "closed_item_ids": [],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "DEP-2",
+     "status": "verified",
+     "steps": [
+      {
+       "description": "K1 generator at Old Harbour restored to mains power and back on air",
+       "evidence": [
+        {
+         "quote": "K1 Old Harbour: mains restored, back on air",
+         "source_id": "TM-7"
+        }
+       ]
+      }
+     ],
+     "title": "Old Harbour generator restoration"
+    }
+   ],
+   "gaps": [],
+   "incidents": [],
+   "summary": "Telemetry confirms generator K1 at Old Harbour is now connected and back on air, restoring power to the zone."
+  }
+ },
+ "synth:14": {
+  "hash": "8321cc8a435799f8",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [
+      "TM-8"
+     ],
+     "summary": "Added verified power restoration fact to INC-5 and created DEP-3 linking generator restoration to care home services.",
+     "t": 110.0
+    }
+   ],
+   "closed_item_ids": [],
+   "contradictions": [],
+   "dependencies": [
+    {
+     "id": "DEP-3",
+     "status": "verified",
+     "steps": [
+      {
+       "description": "K2 generator in Fenside restored to mains power and back on air",
+       "evidence": [
+        {
+         "quote": "K2 Fenside: mains restored, back on air",
+         "source_id": "TM-8"
+        }
+       ]
+      },
+      {
+       "description": "Restored power allows heating, nurse call system, and doctor communication to resume at Dyke Road Care Home",
+       "evidence": []
+      }
+     ],
+     "title": "Fenside generator restoration enables Dyke Road Care Home services"
+    }
+   ],
+   "gaps": [
+    {
+     "id": "GAP-1",
+     "question": "Is the Dyke Road Care Home outage causing immediate life\u2011threatening conditions for residents?",
+     "why_it_matters": "Determines urgency of medical response and resource allocation."
+    }
+   ],
+   "incidents": [
+    {
+     "comm_ids": [
+      "F-2"
+     ],
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Mains power restored to Fenside, back on air",
+       "evidence": [
+        {
+         "quote": "K2 Fenside: mains restored, back on air",
+         "source_id": "TM-8"
+        }
+       ],
+       "flagged": null,
+       "status": "verified"
+      }
+     ],
+     "id": "INC-5",
+     "life_threat": "unknown",
+     "people_max": 38,
+     "people_min": 38,
+     "related": [],
+     "title": "Dyke Road Care Home loss of heating, nurse call, and doctor communication",
+     "zone_id": "Z-FEN"
+    }
+   ],
+   "summary": "Telemetry confirms generator K2 at Fenside is now connected and back on air, likely restoring power to Dyke Road Care Home and mitigating its heating and communication outage."
+  }
+ },
+ "synth:15": {
+  "hash": "ccaddc5de9aa2e59",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [],
+     "summary": "Added new incident INC-10 for snowed\u2011in elderly parents at Upland Farms; updated INC-2 with verified mains restoration via K4.",
+     "t": 120.0
+    }
+   ],
+   "closed_item_ids": [],
+   "contradictions": [],
+   "dependencies": [],
+   "gaps": [
+    {
+     "id": "GAP-2",
+     "question": "Will the restored mains at Mill Quarter fully restore phone and data services at Fenmouth Hospital?",
+     "why_it_matters": ""
+    }
+   ],
+   "incidents": [
+    {
+     "comm_ids": [
+      "P-23"
+     ],
+     "confidence": 0.8,
+     "facts": [
+      {
+       "claim": "Two elderly parents are present with the caller.",
+       "evidence": [
+        {
+         "quote": "snowed in, generator nearly out of fuel, 2 elderly parents here with us",
+         "source_id": "P-23"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Generator is nearly out of fuel.",
+       "evidence": [
+        {
+         "quote": "generator nearly out of fuel",
+         "source_id": "P-23"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Location is Upland Farms.",
+       "evidence": [
+        {
+         "quote": "snowed in, generator nearly out of fuel, 2 elderly parents here with us",
+         "source_id": "P-23"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-10",
+     "life_threat": "unknown",
+     "people_max": 2,
+     "people_min": 2,
+     "related": [],
+     "title": "Elderly parents snowed in with low fuel generator",
+     "zone_id": "Z-UP"
+    },
+    {
+     "comm_ids": [
+      "F-1"
+     ],
+     "confidence": 0.7,
+     "facts": [
+      {
+       "claim": "Mains power restored at Mill Quarter via generator K4.",
+       "evidence": [
+        {
+         "quote": "K4 Mill Quarter: mains restored, back on air",
+         "source_id": "TM-9"
+        }
+       ],
+       "flagged": null,
+       "status": "verified"
+      }
+     ],
+     "id": "INC-2",
+     "life_threat": "unknown",
+     "people_max": 120,
+     "people_min": 120,
+     "related": [],
+     "title": "Fenmouth Hospital loss of phone and data link",
+     "zone_id": "Z-MILL"
+    }
+   ],
+   "summary": "Telemetry confirms generator K4 at Mill Quarter is back on air, likely restoring mains power to the area. A new population incident reports two elderly parents snowed in at Upland Farms with a generator nearing empty fuel."
+  }
+ },
+ "synth:16": {
+  "hash": "efaf63d95d7af51d",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [
+      "TM-10"
+     ],
+     "summary": "Added verified generator restoration fact to INC-10",
+     "t": 130.0
+    }
+   ],
+   "closed_item_ids": [],
+   "contradictions": [],
+   "dependencies": [],
+   "gaps": [],
+   "incidents": [
+    {
+     "comm_ids": [
+      "P-23"
+     ],
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Generator K5 at Upland Farms is back on air",
+       "evidence": [
+        {
+         "quote": "K5 Upland: generator flown in, back on air",
+         "source_id": "TM-10"
+        }
+       ],
+       "flagged": null,
+       "status": "verified"
+      }
+     ],
+     "id": "INC-10",
+     "life_threat": "unknown",
+     "people_max": 2,
+     "people_min": 2,
+     "related": [],
+     "title": "Elderly parents snowed in with low fuel generator",
+     "zone_id": "Z-UP"
+    }
+   ],
+   "summary": "Telemetry confirms generator K5 at Upland Farms is back on air, likely ending the low\u2011fuel condition for the elderly parents snowed\u2011in. No new incidents reported."
+  }
+ },
+ "synth:2": {
+  "hash": "8847ebdf7faaf9b7",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [
+      "F-1"
+     ],
+     "summary": "Added incident INC-2 for Fenmouth Hospital communications loss",
+     "t": 10.0
+    }
+   ],
+   "closed_item_ids": [],
+   "contradictions": [],
+   "dependencies": [],
+   "gaps": [],
+   "incidents": [
+    {
+     "comm_ids": [
+      "F-1"
+     ],
+     "confidence": 1.0,
+     "facts": [
+      {
+       "claim": "Fenmouth Hospital is running on generators",
+       "evidence": [
+        {
+         "quote": "Fenmouth Hospital: running on generators, no phone or data link since the blackout.",
+         "source_id": "F-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "No phone or data link since the blackout",
+       "evidence": [
+        {
+         "quote": "no phone or data link since the blackout.",
+         "source_id": "F-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Cannot receive ambulance alerts or call in off\u2011duty staff",
+       "evidence": [
+        {
+         "quote": "We cannot receive ambulance alerts or call in off-duty staff.",
+         "source_id": "F-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "120 inpatients present",
+       "evidence": [
+        {
+         "quote": "120 inpatients.",
+         "source_id": "F-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-2",
+     "life_threat": "unknown",
+     "people_max": 120,
+     "people_min": 120,
+     "related": [],
+     "title": "Fenmouth Hospital loss of phone and data link",
+     "zone_id": "Z-MILL"
+    }
+   ],
+   "summary": "Fenmouth Hospital in the Mill Quarter lost phone and data connectivity, operating on generators and unable to receive ambulance alerts or call in off\u2011duty staff; 120 inpatients remain on site."
+  }
+ },
+ "synth:3": {
+  "hash": "56f5717917dc8fd5",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [
+      "P-10",
+      "P-8"
+     ],
+     "summary": "Added fire incident (INC-3) and injury incident (INC-4) in Kilnmoor Estate based on new citizen calls.",
+     "t": 12.0
+    }
+   ],
+   "closed_item_ids": [],
+   "contradictions": [],
+   "dependencies": [],
+   "gaps": [],
+   "incidents": [
+    {
+     "comm_ids": [
+      "P-10"
+     ],
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Fire in a flat below with smoke on the stairs, life in danger",
+       "evidence": [
+        {
+         "quote": "Tapped 1: someone's life is in danger. fire in the flat below, smoke on the stairs, Heron Court, we cant get down",
+         "source_id": "P-10"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-3",
+     "life_threat": "yes",
+     "people_max": null,
+     "people_min": null,
+     "related": [],
+     "title": "Fire in flat at Heron Court",
+     "zone_id": "Z-KILN"
+    },
+    {
+     "comm_ids": [
+      "P-8"
+     ],
+     "confidence": 0.8,
+     "facts": [
+      {
+       "claim": "Citizen reports broken wrist after slipping on ice",
+       "evidence": [
+        {
+         "quote": "Tapped 2: someone is injured or ill. broken wrist I think, slipped on the ice",
+         "source_id": "P-8"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-4",
+     "life_threat": "unknown",
+     "people_max": null,
+     "people_min": null,
+     "related": [],
+     "title": "Broken wrist injury after slip on ice",
+     "zone_id": "Z-KILN"
+    }
+   ],
+   "summary": "A fire with smoke in a flat at Heron Court in Kilnmoor Estate (Z-KILN) was reported, posing an immediate life threat. Separately, a citizen reported a broken wrist after slipping on ice in the same zone."
+  }
+ },
+ "synth:4": {
+  "hash": "30c4b9bbb70ed1da",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [
+      "F-2"
+     ],
+     "summary": "Added incident INC-5 for Dyke Road Care Home outage",
+     "t": 15.0
+    },
+    {
+     "caused_by": [
+      "P-7"
+     ],
+     "summary": "Added incident INC-6 for chest pain emergency in Heron Court",
+     "t": 12.0
+    }
+   ],
+   "closed_item_ids": [],
+   "contradictions": [],
+   "dependencies": [],
+   "gaps": [
+    {
+     "id": "GAP-1",
+     "question": "Is the Dyke Road Care Home outage causing immediate life\u2011threatening conditions for residents?",
+     "why_it_matters": "Determines urgency of medical response and resource allocation."
+    }
+   ],
+   "incidents": [
+    {
+     "comm_ids": [
+      "F-2"
+     ],
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Heating is off",
+       "evidence": [
+        {
+         "quote": "heating is off",
+         "source_id": "F-2"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Nurse call system is down",
+       "evidence": [
+        {
+         "quote": "nurse call system is down",
+         "source_id": "F-2"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Cannot reach on\u2011call doctor",
+       "evidence": [
+        {
+         "quote": "we cannot reach the on-call doctor",
+         "source_id": "F-2"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "38 residents affected",
+       "evidence": [
+        {
+         "quote": "38 residents",
+         "source_id": "F-2"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-5",
+     "life_threat": "unknown",
+     "people_max": 38,
+     "people_min": 38,
+     "related": [],
+     "title": "Dyke Road Care Home loss of heating, nurse call, and doctor communication",
+     "zone_id": "Z-FEN"
+    },
+    {
+     "comm_ids": [
+      "P-7"
+     ],
+     "confidence": 0.95,
+     "facts": [
+      {
+       "claim": "Husband experiencing chest pains",
+       "evidence": [
+        {
+         "quote": "my husband is having chest pains",
+         "source_id": "P-7"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Prior heart attack history",
+       "evidence": [
+        {
+         "quote": "he has had a heart attack before",
+         "source_id": "P-7"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Location flat 12 Heron Court",
+       "evidence": [
+        {
+         "quote": "flat 12 Heron Court",
+         "source_id": "P-7"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-6",
+     "life_threat": "yes",
+     "people_max": null,
+     "people_min": null,
+     "related": [],
+     "title": "Chest pain emergency in flat 12 Heron Court",
+     "zone_id": "Z-KILN"
+    }
+   ],
+   "summary": "A critical facility outage at Dyke Road Care Home in Fenside (Z-FEN) has left heating, nurse call system, and doctor communication non\u2011functional for 38 residents. A separate life\u2011safety call reports a husband with chest pains and a prior heart attack in flat 12 Heron Court, Kilnmoor Estate (Z-KILN)."
+  }
+ },
+ "synth:5": {
+  "hash": "00cb0e7a8ab20d9c",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [
+      "R-1"
+     ],
+     "summary": "Added R-1 to INC-3 and recorded fire details.",
+     "t": 16.0
+    },
+    {
+     "caused_by": [
+      "R-1"
+     ],
+     "summary": "Added gap for unknown occupant count in the Heron Court flat fire.",
+     "t": 16.0
+    }
+   ],
+   "closed_item_ids": [],
+   "contradictions": [],
+   "dependencies": [],
+   "gaps": [
+    {
+     "id": "GAP-2",
+     "question": "How many occupants are present in the ground\u2011floor flat at Heron Court?",
+     "why_it_matters": "Determines rescue priority and resource allocation."
+    }
+   ],
+   "incidents": [
+    {
+     "comm_ids": [
+      "P-10",
+      "R-1"
+     ],
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Ground floor flat at Heron Court is on fire.",
+       "evidence": [
+        {
+         "quote": "Control. Fire crew 2 at Kilnmore Estate. Ground floor flat well alight at Heron Court. We need to know how many people are inside. Nobody can phone us. Over.",
+         "source_id": "R-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Fire crews cannot receive phone calls from the flat.",
+       "evidence": [
+        {
+         "quote": "Nobody can phone us.",
+         "source_id": "R-1"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-3",
+     "life_threat": "yes",
+     "people_max": null,
+     "people_min": null,
+     "related": [],
+     "title": "Fire in flat at Heron Court",
+     "zone_id": "Z-KILN"
+    }
+   ],
+   "summary": "A ground\u2011floor flat fire at Heron Court (Kilnmoor Estate, Z\u2011KILN) has been reported, with fire crews requesting occupant numbers; the incident is linked to the existing fire incident (INC\u20113). No new casualty figures are available."
+  }
+ },
+ "synth:6": {
+  "hash": "fb79713c5a957fd1",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [
+      "P-11"
+     ],
+     "summary": "Added P-11 report to INC-3, indicating smoke in stairwell and ~20 people upstairs.",
+     "t": 13.0
+    }
+   ],
+   "closed_item_ids": [],
+   "contradictions": [],
+   "dependencies": [],
+   "gaps": [
+    {
+     "id": "GAP-1",
+     "question": "Is the Dyke Road Care Home outage causing immediate life\u2011threatening conditions for residents?",
+     "why_it_matters": ""
+    },
+    {
+     "id": "GAP-2",
+     "question": "How many occupants are present in the ground\u2011floor flat at Heron Court?",
+     "why_it_matters": ""
+    }
+   ],
+   "incidents": [
+    {
+     "comm_ids": [
+      "P-10",
+      "R-1",
+      "P-11"
+     ],
+     "confidence": 0.8,
+     "facts": [
+      {
+       "claim": "Smoke in the stairwell with about 20 people still upstairs",
+       "evidence": [
+        {
+         "quote": "smoke in the stairwell at Heron Court, about 20 people still upstairs",
+         "source_id": "P-11"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-3",
+     "life_threat": "yes",
+     "people_max": null,
+     "people_min": 20,
+     "related": [],
+     "title": "Fire in flat at Heron Court",
+     "zone_id": "Z-KILN"
+    }
+   ],
+   "summary": "Smoke has been reported in the stairwell of Heron Court (Kilnmoor Estate, Z-KILN) with about 20 people still upstairs, confirming ongoing life\u2011safety concerns for the flat fire incident."
+  }
+ },
+ "synth:7": {
+  "hash": "5c93a6a7e7afa6ec",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [
+      "P-1",
+      "P-4"
+     ],
+     "summary": "Added new life\u2011safety incident INC-7 with reports from P-1 and P-4.",
+     "t": 29.0
+    },
+    {
+     "caused_by": [
+      "P-6"
+     ],
+     "summary": "Noted non\u2011urgent inquiry about phone service restoration (P-6) \u2013 no incident created.",
+     "t": 29.0
+    }
+   ],
+   "closed_item_ids": [],
+   "contradictions": [],
+   "dependencies": [],
+   "gaps": [],
+   "incidents": [
+    {
+     "comm_ids": [
+      "P-1",
+      "P-4"
+     ],
+     "confidence": 0.8,
+     "facts": [
+      {
+       "claim": "Mother fell down the stairs and is not waking up at 14 Quay Street",
+       "evidence": [
+        {
+         "quote": "Tapped 1: someone's life is in danger. mum fell down the stairs, shes not waking up, 14 Quay Street",
+         "source_id": "P-1"
+        },
+        {
+         "quote": "Tapped 1: someone's life is in danger.",
+         "source_id": "P-4"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-7",
+     "life_threat": "yes",
+     "people_max": null,
+     "people_min": null,
+     "related": [],
+     "title": "Unresponsive mother after fall at 14 Quay Street",
+     "zone_id": "Z-HARB"
+    }
+   ],
+   "summary": "A life\u2011safety incident has been reported at 14 Quay Street in Old Harbour where a mother has fallen down stairs and is unresponsive. Additionally, a citizen asked about the timeline for phone service restoration in the same zone."
+  }
+ },
+ "synth:8": {
+  "hash": "ad2e7c0335a0426e",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [],
+     "summary": "Added new carbon monoxide incident (INC-8) with two affected individuals in Old Harbour.",
+     "t": 29.0
+    }
+   ],
+   "closed_item_ids": [],
+   "contradictions": [],
+   "dependencies": [],
+   "gaps": [],
+   "incidents": [
+    {
+     "comm_ids": [
+      "P-5"
+     ],
+     "confidence": 0.9,
+     "facts": [
+      {
+       "claim": "Carbon monoxide alarm is active at 3 Net Loft Lane",
+       "evidence": [
+        {
+         "quote": "carbon monoxide alarm going off, two of us feel sick and dizzy, 3 Net Loft Lane",
+         "source_id": "P-5"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      },
+      {
+       "claim": "Two people are feeling sick and dizzy",
+       "evidence": [
+        {
+         "quote": "carbon monoxide alarm going off, two of us feel sick and dizzy, 3 Net Loft Lane",
+         "source_id": "P-5"
+        }
+       ],
+       "flagged": null,
+       "status": "reported"
+      }
+     ],
+     "id": "INC-8",
+     "life_threat": "yes",
+     "people_max": 2,
+     "people_min": 2,
+     "related": [],
+     "title": "Carbon monoxide alarm at 3 Net Loft Lane",
+     "zone_id": "Z-HARB"
+    }
+   ],
+   "summary": "A carbon monoxide alarm was reported at 3 Net Loft Lane with two individuals experiencing symptoms, indicating a new life\u2011safety incident in the Old Harbour area."
+  }
+ },
+ "synth:9": {
+  "hash": "8f2443ba2207ac37",
+  "model": "openai/gpt-oss-120b",
+  "output": {
+   "changes": [
+    {
+     "caused_by": [
+      "P-2"
+     ],
+     "summary": "Added population report for Old Harbour indicating four occupants with no immediate threat.",
+     "t": 29.0
+    }
+   ],
+   "closed_item_ids": [],
+   "contradictions": [],
+   "dependencies": [],
+   "gaps": [],
+   "incidents": [],
+   "summary": "A family of four in Old Harbour reported a cold boiler but no immediate danger, confirming no additional life\u2011threatening incident beyond the existing carbon monoxide alarm."
+  }
+ },
+ "transcribe:R-1": {
+  "hash": "1f3ed866cf942add",
+  "model": "whisper-large-v3-turbo",
+  "output": {
+   "avg_logprob": -0.145,
+   "duration_s": 10.5141248,
+   "model": "whisper-large-v3-turbo",
+   "no_speech_prob": 0.0,
+   "text": "Control. Fire crew 2 at Kilnmore Estate. Ground floor flat well alight at Heron Court. We need to know how many people are inside. Nobody can phone us. Over."
+  }
+ },
+ "transcribe:R-2": {
+  "hash": "bc77a3deaf395129",
+  "model": "whisper-large-v3-turbo",
+  "output": {
+   "avg_logprob": -0.179,
+   "duration_s": 9.620124672,
+   "model": "whisper-large-v3-turbo",
+   "no_speech_prob": 0.0,
+   "text": "Control. Fire crew 2. Fire is out at Heron Court. 19 people brought down. 2 with smoke inhalation. We need an ambulance. Over."
+  }
+ }
+}
