@@ -11,6 +11,7 @@ from typing import Any
 
 from lifeline.ingestion.adapters import KIND_SERVICE
 from lifeline.ingestion.pretriage import pretriage
+from lifeline.line.priority import Reading
 from lifeline.models import (
     Channel,
     Communication,
@@ -194,3 +195,32 @@ def make_comm(
         text=text,
         triage_floor=floor,
     )
+
+
+class KeywordAnswers:
+    """Stands in for the live model that reads answers in line. Fails its first `fail` requests."""
+
+    name = "keywords (test double)"
+    DANGER = ("not breathing", "unconscious", "choking", "fire")
+    HURT = ("wrist", "cut", "ladder")
+
+    def __init__(self, fail: int = 0) -> None:
+        self.fail = fail
+        self.requests: list[dict[str, str]] = []
+
+    def read(self, answers: dict[str, str]) -> dict[str, Reading]:
+        self.requests.append(answers)
+        if self.fail > 0:
+            self.fail -= 1
+            raise RuntimeError("provider unavailable")
+        out = {}
+        for i, w in answers.items():
+            danger = any(d in w for d in self.DANGER)
+            out[i] = Reading(
+                id=i,
+                life_at_risk="yes" if danger else "no",
+                injured_or_ill=danger or any(h in w for h in self.HURT),
+                quote=w,
+                summary=w[:40],
+            )
+        return out

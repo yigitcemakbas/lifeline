@@ -18,6 +18,9 @@ dependencies = [
   "python-dotenv>=1.0",
 ]
 
+[project.scripts]
+lifeline-gateway = "lifeline.gateway:main"
+
 [project.optional-dependencies]
 dev = ["ruff>=0.6", "mypy>=1.11", "pytest>=8", "build>=1.2"]
 

@@ -1,7 +1,7 @@
 PY ?= .venv/bin/python
 PIP ?= $(PY) -m pip
 
-.PHONY: install fmt lint typecheck test build check run record audio evaluate
+.PHONY: install fmt lint typecheck test build check run record audio evaluate gateway check-ai
 
 install:
 	$(PIP) install -e ".[dev]"
@@ -36,3 +36,9 @@ audio:
 
 evaluate:
 	$(PY) -m lifeline.evaluation
+
+gateway:
+	$(PY) -m lifeline.gateway $(ARGS)
+
+check-ai:
+	$(PY) scripts/check_ai.py
