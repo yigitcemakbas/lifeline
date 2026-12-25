@@ -2,8 +2,8 @@
 
 The network is a flow graph per network family, sharing one source:
 
-  cellular   source -> core -> backhaul -> access assets (towers, mobile base stations,
-             satellite access terminals) -> zone
+  cellular   source -> core -> backhaul -> access assets (towers, satellite
+             access terminals) -> zone
   tetra      source -> TETRA site -> zone
   mesh       source -> bridged mesh node -> zone
   satellite  source -> zone (handheld satellite messaging uses an external constellation)

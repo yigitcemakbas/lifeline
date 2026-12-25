@@ -71,7 +71,8 @@ PLEAS = frozenset({"help", "ambulance", "emergency", "police", "doctor", "sos"})
 
 def checked(r: Reading, words: str) -> Reading:
     """A judgement must rest on words the caller really wrote: every word of the quote has to be
-    theirs (models drop or join punctuation, which does not matter). A bare plea is never "nothing wrong"."""
+    theirs (models drop or join punctuation, which does not matter). A bare
+    plea for help never means that nothing is wrong."""
     said = _words(words)
     if len(said) <= 3 and said & PLEAS and r.life_at_risk == "no":
         return r.model_copy(update={"life_at_risk": "unclear"})

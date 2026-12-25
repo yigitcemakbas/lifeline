@@ -9,8 +9,7 @@ it.
 
 Travel times come from Dijkstra's algorithm with per-source start offsets, which lets one
 multi-source run answer "how long from the nearest hospital, clinic or rescue base" for every
-zone at once. Unreachable means no path in the graph after blocked roads are removed; the
-explanation names the blocked zones on the shortest path of the undamaged network.
+zone at once. Unreachable means no path in the graph after blocked roads are removed.
 """
 
 from __future__ import annotations
@@ -132,32 +131,6 @@ class RoadNetwork:
         access = {(r.a, r.b): r.access for r in self.roads}
         access |= {(b, a): v for (a, b), v in access.items()}
         return sum(1 for a, b in itertools.pairwise(path) if access[(a, b)] == RoadAccess.LIMITED)
-
-    def blocked_on_direct_route(self, src: str, dst: str) -> list[str]:
-        """Zones with blocked roads on the shortest route of the undamaged network."""
-        undamaged = RoadNetwork.build(
-            [z.model_copy(update={"road_access": RoadAccess.OPEN}) for z in self.zones.values()]
-        )
-        _, prev, _ = undamaged.dijkstra({src: (0.0, "")})
-        path = undamaged._path(prev, dst)
-        return [z for z in path if self.zones[z].road_access == RoadAccess.BLOCKED]
-
-    def route(
-        self, lat: float, lon: float, target_zone: str, label: str
-    ) -> tuple[Route | None, str]:
-        """Route from a point (e.g. a depot) to a zone. Returns (route, explanation)."""
-        start = self.nearest_zone(lat, lon)
-        entry = _minutes(distance_m(lat, lon, start.lat, start.lon), start.road_access)
-        if start.id == target_zone:
-            return Route(entry, (start.id,), label, 0), "already in the zone"
-        dist, prev, _ = self.dijkstra({start.id: (entry, label)})
-        if target_zone not in dist:
-            blocked = self.blocked_on_direct_route(start.id, target_zone)
-            names = ", ".join(self.zones[z].name for z in blocked) or "the target zone"
-            return None, f"no open road: blocked at {names}"
-        path = self._path(prev, target_zone)
-        r = Route(dist[target_zone], path, label, self._limited(path))
-        return r, r.describe({z.id: z.name for z in self.zones.values()})
 
     def help_routes(self, sites: list[Site]) -> HelpTable:
         """One multi-source Dijkstra from every help site."""

@@ -364,7 +364,7 @@ class Engine:
     def projected(self) -> list[Asset]:
         a = self.assets
         for p in self.pending:
-            a = apply(p.intervention, a, self.zones)
+            a = apply(p.intervention, a)
         return a
 
     def _plan(self) -> None:
@@ -471,7 +471,7 @@ class Engine:
             return snap, {n.id for n in needs if need_served(n, snap)}
 
         before, ok_before = routable(self.assets)
-        self.assets = apply(p.intervention, self.assets, self.zones)
+        self.assets = apply(p.intervention, self.assets)
         after, ok_after = routable(self.assets)
         if p in self.pending:
             self.pending.remove(p)

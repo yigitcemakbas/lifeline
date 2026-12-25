@@ -23,7 +23,7 @@ from lifeline.models import (
     ZoneState,
 )
 
-ACCESS_KINDS = {AssetKind.CELL_TOWER, AssetKind.MOBILE_BS}
+ACCESS_KINDS = {AssetKind.CELL_TOWER}
 URGENT_CATEGORIES = frozenset({"life_safety", "critical_facility", "emergency_operation"})
 
 

@@ -8,6 +8,8 @@ python3 -m venv .venv && make install   # editable install with dev tools
 cp .env.example .env                    # GROQ_API_KEY (free): the dashboard runs the AI live
 make run                                # Streamlit dashboard
 make check                              # ruff lint + format check, mypy, pytest
+make gateway ARGS="--next-hop IP:PORT" # run Lifeline in the path of real calls
+make check-ai                           # measure the live AI on realistic answers
 make evaluate                           # replay recordings; compare with FCFS and no gateway
 make record                             # re-record Whisper + Groq outputs (needs GROQ_API_KEY)
 make audio                              # regenerate scenario audio from scripts (macOS + ffmpeg)
@@ -20,7 +22,14 @@ Run `make check` before every commit. CI (`.github/workflows/ci.yml`) runs the s
 - Small, self-contained commits may go straight to `main`. For larger work, open a branch and a PR using the template; the PR title must be a Conventional Commit (enforced in CI) and the PR is squash-merged.
 - Update docs in the same change: README (usage), `docs/architecture.md` (design), `scenarios/README.md` (scenario schema).
 
-## Architecture invariants (do not break)
+## The gateway comes first
+`lifeline/gateway.py`, `line/` and `sip/` handle real calls; the simulator is secondary. In the gateway:
+- **Software only.** No app, no hardware, nothing that has to be sent anywhere.
+- **Only the order changes.** Calls are held and connected, never refused, never called back, never cut off.
+- **The AI reads words; rules set the order.** It never sees the option chosen, a phone number or the line. Doubt, silence and AI failure never put anyone behind everyday calls.
+- **Test with real calls.** Behaviour is proven over sockets with `tests/phones.py`, which must stay independent of `lifeline/sip`. Run `make check-ai` after touching the prompt.
+
+## Architecture invariants of the simulator (do not break)
 1. **Event-agnostic core.** Nothing under `lifeline/` may contain hazard-specific logic or words (`earthquake`, `quake`, `seismic`). This is enforced by `tests/test_scenarios.py`. Hazards and outages are described only in `scenarios/*.json`.
 2. **Scenarios are data.** You add a scenario by adding a JSON file, not code. Scenario files never contain expected recommendations.
 3. **AI vs deterministic separation.** The AI layer (`lifeline/ai/`) transcribes, interprets and synthesises: what a session is about, facts, incidents, dependencies, contradictions, gaps. It never ranks, admits, computes capacity, or decides feasibility. `lifeline/optimization/` contains no model calls.

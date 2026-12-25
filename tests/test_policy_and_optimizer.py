@@ -52,16 +52,6 @@ def test_ai_life_safety_without_any_keyword_is_t1() -> None:
     assert assign_tier(need, ConnState.CONGESTED, comms)[0] == 1
 
 
-def test_blocked_road_makes_mobile_bs_infeasible_with_reason(valley: Scenario) -> None:
-    e = run(valley)
-    blocked = [
-        r
-        for r in e.recommendation.rejected
-        if r.intervention.kind == "deploy_mobile_bs" and r.reason_kind == "infeasible"
-    ]
-    assert blocked and all("no open road" in r.detail for r in blocked)
-
-
 def test_scarce_resource_alternatives_are_explained(city: Scenario) -> None:
     e = run(city, auto_approve=True)
     used = {r for i in e.recommendation.plan for r in i.intervention.scarce}
@@ -76,7 +66,7 @@ def test_approval_changes_network_and_replans(valley: Scenario) -> None:
     before = [i.intervention.id for i in e.recommendation.plan]
     first = e.recommendation.plan[0].intervention
     e.approve(first.id)
-    for _ in range(int(first.eta_min) + 2):  # let the deployment arrive
+    for _ in range(int(first.eta_min) + 2):  # let it take effect
         e.step()
     assert first.id in {iv.id for iv in e.applied}
     assert [i.intervention.id for i in e.recommendation.plan] != before

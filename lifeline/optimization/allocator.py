@@ -2,7 +2,7 @@
 capacity at all. Every candidate plan is evaluated end to end: apply its simulated effects,
 re-run the network analysis, then route every open session in queue order through the capacity
 network (lifeline.optimization.flow) to see which sessions it could carry. Searches combinations
-of scarce resources (mobile base stations, satellite terminals, portable repeaters) and picks
+of scarce resources (satellite terminals) and picks
 the plan that carries the most T1 sessions, then T2, ..., T5 (lexicographic), preferring fewer
 scarce resources and then a shorter ETA. Non-scarce actions (traffic rebalancing, mesh bridging
 via existing gateways) are added where they help. Every candidate that is not chosen is
@@ -39,7 +39,7 @@ def _served(
 ) -> set[str]:
     a = assets
     for iv in plan:
-        a = apply(iv, a, zones)
+        a = apply(iv, a)
     snap = analyse(a, zones, demand_per_person)
     snap = with_allocation(snap, a, zones, [p.need for p in needs])
     return {p.need.id for p in needs if need_served(p.need, snap)}

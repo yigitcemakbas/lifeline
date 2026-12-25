@@ -39,19 +39,16 @@ def test_dijkstra_takes_the_open_detour_over_the_damaged_shortcut() -> None:
         _zone("C", 21.64),
     ]
     net = RoadNetwork.build(zones)
-    route, txt = net.route(47.5, 21.60, "C", "depot")
-    assert route is not None
+    dist, _, _ = net.dijkstra({"A": (0.0, "depot")})
     direct = next(r for r in net.roads if {r.a, r.b} == {"A", "C"})
     via_b = sum(r.minutes for r in net.roads if {r.a, r.b} in ({"A", "B"}, {"B", "C"}))
-    assert route.minutes == min(direct.minutes, via_b)
-    assert "min from depot" in txt
+    assert dist["C"] == min(direct.minutes, via_b)
 
 
-def test_blocked_zone_is_unreachable_and_named() -> None:
+def test_blocked_zone_is_unreachable() -> None:
     zones = [_zone("A", 21.60), _zone("B", 21.62), _zone("C", 21.64, RoadAccess.BLOCKED)]
-    route, txt = RoadNetwork.build(zones).route(47.5, 21.60, "C", "depot")
-    assert route is None
-    assert "blocked at C" in txt
+    dist, _, _ = RoadNetwork.build(zones).dijkstra({"A": (0.0, "depot")})
+    assert "B" in dist and "C" not in dist
 
 
 # ----------------------------------------------------------------------------- fusion

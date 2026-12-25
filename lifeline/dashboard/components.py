@@ -33,7 +33,7 @@ from lifeline.simulation.engine import Engine
 
 MAX_LOG_ITEMS = 12
 MAX_DONE = 12
-GATEWAY_KINDS = (AssetKind.CELL_TOWER, AssetKind.MOBILE_BS, AssetKind.SAT_TERMINAL)
+GATEWAY_KINDS = (AssetKind.CELL_TOWER, AssetKind.SAT_TERMINAL)
 LIFE_COLOR = {"yes": "#e5484d", "no": "#3dd68c", "unknown": "#8a94a3"}
 
 

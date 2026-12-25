@@ -416,44 +416,6 @@
    ]
   },
   {
-   "id": "MBS-A",
-   "name": "MBS-A Mobile base station",
-   "kind": "mobile_base_station",
-   "lat": 36.866,
-   "lon": 30.77,
-   "status": "standby",
-   "capacity": 60,
-   "mobile": true,
-   "depot": "East depot",
-   "links": [
-    "CORE"
-   ],
-   "serves": [
-    "voice",
-    "data",
-    "text"
-   ]
-  },
-  {
-   "id": "MBS-B",
-   "name": "MBS-B Mobile base station",
-   "kind": "mobile_base_station",
-   "lat": 36.868,
-   "lon": 30.772,
-   "status": "standby",
-   "capacity": 60,
-   "mobile": true,
-   "depot": "East depot",
-   "links": [
-    "CORE"
-   ],
-   "serves": [
-    "voice",
-    "data",
-    "text"
-   ]
-  },
-  {
    "id": "TS-C",
    "name": "TETRA site Coast",
    "kind": "tetra_site",

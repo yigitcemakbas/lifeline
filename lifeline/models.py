@@ -28,7 +28,7 @@ class Channel(StrEnum):
 class NetworkFamily(StrEnum):
     """The radio network a session uses; each has its own capacity."""
 
-    CELLULAR = "cellular"  # towers, mobile base stations, satellite access terminals
+    CELLULAR = "cellular"  # towers, satellite access terminals
     TETRA = "tetra"  # responder trunked radio
     MESH = "mesh"  # device-to-device mesh, bridged to the core
     SATELLITE = "satellite"  # handheld satellite messaging (external constellation)
@@ -58,7 +58,6 @@ class AssetKind(StrEnum):
     BACKHAUL_LINK = "backhaul_link"
     SAT_TERMINAL = "sat_terminal"
     MESH_NODE = "mesh_node"
-    MOBILE_BS = "mobile_base_station"
     TETRA_SITE = "tetra_site"
 
 

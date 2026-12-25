@@ -16,7 +16,6 @@ KIND_LABEL = {
     AssetKind.CELL_TOWER: "Cell tower",
     AssetKind.SAT_TERMINAL: "Satellite terminal",
     AssetKind.MESH_NODE: "Mesh node",
-    AssetKind.MOBILE_BS: "Mobile base station",
     AssetKind.TETRA_SITE: "TETRA site",
     AssetKind.BACKHAUL_LINK: "Backhaul",
     AssetKind.CORE: "Core",
@@ -68,7 +67,7 @@ def build_deck(engine: Engine) -> pdk.Deck:
                 "lon": a.lon,
                 "lat": a.lat,
                 "color": ASSET_RGB[state],
-                "size": 9 if a.kind in (AssetKind.CELL_TOWER, AssetKind.MOBILE_BS) else 6,
+                "size": 9 if a.kind == AssetKind.CELL_TOWER else 6,
                 "label": a.id,
                 "tip": f"<b>{a.name}</b><br/>{KIND_LABEL.get(a.kind, a.kind)} · {state}"
                 f"{('<br/>' + why) if why else ''}{batt}",

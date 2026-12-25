@@ -254,25 +254,6 @@
    ]
   },
   {
-   "id": "MBS-1",
-   "name": "MBS-1 Mobile base station",
-   "kind": "mobile_base_station",
-   "lat": 38.598,
-   "lon": 39.392,
-   "status": "standby",
-   "capacity": 60,
-   "mobile": true,
-   "depot": "Valley Town depot",
-   "links": [
-    "CORE"
-   ],
-   "serves": [
-    "voice",
-    "data",
-    "text"
-   ]
-  },
-  {
    "id": "TS-V",
    "name": "TETRA site Valley",
    "kind": "tetra_site",
@@ -282,21 +263,6 @@
    "coverage_zones": [
     "Z-TOWN"
    ],
-   "serves": [
-    "responder_radio"
-   ]
-  },
-  {
-   "id": "TR-1",
-   "name": "TR-1 Portable TETRA repeater",
-   "kind": "tetra_site",
-   "lat": 38.604,
-   "lon": 39.402,
-   "status": "standby",
-   "capacity": 10,
-   "mobile": true,
-   "power": "battery",
-   "battery_pct": 100,
    "serves": [
     "responder_radio"
    ]

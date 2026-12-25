@@ -158,43 +158,6 @@
    ]
   },
   {
-   "id": "SAT-N",
-   "name": "SAT-N Telco van terminal",
-   "kind": "sat_terminal",
-   "lat": 51.505,
-   "lon": -0.085,
-   "status": "standby",
-   "bandwidth": 25,
-   "mobile": true,
-   "coverage_zones": [
-    "Z-CARE"
-   ],
-   "serves": [
-    "voice",
-    "data",
-    "text"
-   ]
-  },
-  {
-   "id": "MBS-N",
-   "name": "MBS-N Cell on wheels",
-   "kind": "mobile_base_station",
-   "lat": 51.503,
-   "lon": -0.08,
-   "status": "standby",
-   "capacity": 60,
-   "mobile": true,
-   "depot": "Telco depot",
-   "links": [
-    "CORE"
-   ],
-   "serves": [
-    "voice",
-    "data",
-    "text"
-   ]
-  },
-  {
    "id": "TS-N",
    "name": "TETRA site Northgate",
    "kind": "tetra_site",

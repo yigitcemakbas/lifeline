@@ -367,25 +367,6 @@
    ]
   },
   {
-   "id": "MBS-1",
-   "name": "MBS-1 Mobile base station",
-   "kind": "mobile_base_station",
-   "lat": 37.848,
-   "lon": 32.53,
-   "status": "standby",
-   "capacity": 80,
-   "mobile": true,
-   "depot": "Logistics yard (Stadium)",
-   "links": [
-    "CORE"
-   ],
-   "serves": [
-    "voice",
-    "data",
-    "text"
-   ]
-  },
-  {
    "id": "TS-1",
    "name": "TETRA site Central",
    "kind": "tetra_site",

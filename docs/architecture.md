@@ -1,5 +1,32 @@
 # Lifeline architecture
 
+Two parts. **The gateway** (`lifeline/gateway.py`, `line/`, `sip/`) holds and orders real calls. **The simulator** (everything from "Pipeline" down) studies the ordering policy on synthetic disasters.
+
+## The gateway
+
+| Part | Module | What it owns |
+|---|---|---|
+| The line | `line/core.py` | Who waits, who connects, who is asked. Pure logic: no network, no clock |
+| Order | `line/priority.py` | Five levels, first match wins |
+| Reading | `line/reading.py`, `line/reader.py` | Words to meaning, on the live model; retries |
+| Calls | `sip/message.py`, `sip/server.py` | A stateful SIP proxy (RFC 3261) that carries out the line's decisions |
+| Places | `line/store.py` | Survive a restart (SQLite, owner-readable, expire after 30 minutes) |
+| Operator | `line/api.py` | Channels in, state of the line out |
+
+**A call's life.** `INVITE` → `100 Trying` → a free channel: forwarded at once. Otherwise `182 Queued`, repeated every minute so the phone and any proxy keep the call open. When the line decides, the same `INVITE` goes to the next hop with a `Record-Route`, so the `BYE` comes back through Lifeline and frees the channel. Failures, busy, cancel, ring timeout (3 minutes) and a longest-call limit (4 hours) free it too.
+
+**The question** is a SIP `MESSAGE`, which is how texts travel on 4G and 5G. It is only sent to people who have to wait, and never twice to someone who answered.
+
+**Order.** Each station keeps a heap of waiting calls keyed by level, whether danger was described in words, and the start of the caller's place. An answer or a reading pushes a new entry; stale ones are skipped, so thousands can wait.
+
+**What the AI may do.** It gets the words and a short reference: no number, no option chosen, no place. It returns whether a life is at risk, whether someone is hurt, a quote and a summary. A judgement whose quote is not made of the caller's own words becomes "unclear". It never sees or sets the order. The option is kept from it because models tend to agree with "1: a life is in danger" whatever the words say.
+
+**When things disagree.** Danger words found by rule but read as harmless, or an option the words contradict, are never dropped to the back: they go to level 3 or 4 with a note for the operator.
+
+**Trust.** Callers are identified by `P-Asserted-Identity` only with `--trust-identity` (behind the operator's proxy). Only the two ends of a call can end it. One caller can hold at most three calls. The HTTP interface binds to localhost unless a token is set.
+
+## The simulator
+
 When a base station is congested, the network admits whichever attempt reaches a free channel first. Lifeline sits in the path between callers and the radio network. It intercepts every new session, works out what it is about, and lets the network carry sessions in order of urgency. It gets ahead of the congestion instead of leaving the order to chance.
 
 The engine knows nothing about specific hazards. A disaster, a power failure and a fibre cut are all just scenario data.
@@ -77,7 +104,7 @@ Within a tier, sessions are ordered lexicographically by:
 - **Road routing** (`optimization/routing.py`): the road network is derived from zone geometry:
   - **Structure**: a Euclidean minimum spanning tree (Kruskal with union-find) plus each zone's three nearest neighbours.
   - **Edges**: each edge takes the worse road condition of its two zones. Blocked roads are removed, limited ones run at 15 km/h, open ones at 40 km/h.
-  - **Travel times**: one multi-source Dijkstra gives every zone its travel time to help. Single-source Dijkstra routes mobile base stations and repeaters from their depot, which sets their ETA.
+  - **Travel times**: one multi-source Dijkstra gives every zone its travel time to help.
 - **Evidence fusion** (`optimization/fusion.py`):
   - **Life threat**: a Bayesian update in log-odds. Each independent source adds evidence weighted by its role's likelihood ratio (responder 9, facility 6, operator 4, citizen 3), and repeats from one source count once. Where the AI and pre-triage disagree, the source is neutral and the session is flagged.
   - **People affected**: Marzullo's algorithm finds the people count most reports agree on and flags outliers.
@@ -87,7 +114,7 @@ Within a tier, sessions are ordered lexicographically by:
 `optimization/admission.py` runs once per simulated minute over the capacity network in `optimization/flow.py`:
 
 - **Capacity network**: one flow graph per network family, sharing a source.
-  - Cellular: core → backhaul → access assets (towers, mobile base stations, satellite access) → zone.
+  - Cellular: core → backhaul → access assets (towers, satellite access) → zone.
   - TETRA site → zone; bridged mesh node → zone; satellite messaging → zone.
   - Assets are node-split, so a backhaul link's capacity caps every tower behind it, and radio capacity is shared across the zones an asset covers.
 - **Lexicographic maximum flow**: classes are routed one at a time in queue order, each by augmenting paths (Edmonds–Karp) in the residual network. A path may reroute traffic that is already admitted, for example from one covering tower to another, but can never reduce it. So the head of the queue gets capacity first and nothing admitted earlier is displaced. Sessions are all-or-nothing; background traffic is fluid. Integer units keep it exact.
@@ -111,12 +138,9 @@ The gateway orders traffic; it cannot carry a session where there is no capacity
 
 - traffic rebalancing;
 - satellite activation;
-- satellite backhaul;
-- mesh bridging;
-- mobile base station deployment;
-- TETRA relay.
+- mesh bridging.
 
-Each candidate has explicit preconditions: an open road (Dijkstra), relocation range, power, bridge range. `optimization/allocator.py` searches combinations of scarce resources and simulates each plan end to end: effects, then network analysis, then routing every open session in queue order. The winning plan carries the most T1 sessions, then T2 and so on, preferring fewer scarce resources and then a shorter ETA. Rejected alternatives are reported as *infeasible* (naming the failed precondition) or *dominated* (naming the better use).
+Each candidate has explicit preconditions: power, coverage, bridge range. `optimization/allocator.py` searches combinations of scarce resources and simulates each plan end to end: effects, then network analysis, then routing every open session in queue order. The winning plan carries the most T1 sessions, then T2 and so on, preferring fewer scarce resources and then a shorter ETA. Rejected alternatives are reported as *infeasible* (naming the failed precondition) or *dominated* (naming the better use).
 
 ## Decisions and simulation
 

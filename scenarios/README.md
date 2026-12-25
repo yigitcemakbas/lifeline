@@ -5,7 +5,7 @@ Each `*.json` file is a complete, self-contained environment validated by `lifel
 | File | Category | What it exercises |
 |---|---|---|
 | `quake_dense_city.json` | exercise | 24 sessions on congested cells: duplicate reports of one collapse (with transcription errors), emergencies no keyword catches (chest pain, a gas smell), a hospital data link competing with routine calls |
-| `quake_mountain_valley.json` | exercise | A congested town cell, villages cut off (mobile base station infeasible on blocked roads), satellite messaging, a mesh island, a TETRA dead zone on the pass road |
+| `quake_mountain_valley.json` | exercise | A congested town cell, villages cut off by blocked roads, satellite messaging, a mesh island, a TETRA dead zone on the pass road |
 | `quake_coastal_blackout.json` | exercise | Towers powered but backhaul cut, batteries draining (a site going off air drops its calls), isolated port and shelter |
 | `fibre_cut_outage.json` | validation | A non-disaster outage: traffic from a dead business district congesting the neighbouring cell |
 
@@ -27,7 +27,7 @@ Each `*.json` file is a complete, self-contained environment validated by `lifel
   "sites": [{ "id", "name", "kind", "zone_id", "critical" }],
   "assets": [{
     "id", "name",
-    "kind": "core|backhaul_link|cell_tower|sat_terminal|mesh_node|mobile_base_station|tetra_site",
+    "kind": "core|backhaul_link|cell_tower|sat_terminal|mesh_node|tetra_site",
     "lat", "lon",
     "status": "up|degraded|down|standby",       // standby = available resource, not active
     "capacity", "bandwidth",                    // abstract capacity units (bandwidth for satellite)

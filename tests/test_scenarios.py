@@ -56,5 +56,5 @@ def test_lifeline_never_makes_urgent_sessions_wait_longer_than_fcfs(city) -> Non
 
 def test_non_disaster_outage_is_handled_by_same_engine() -> None:
     e = run(load_scenario(SCENARIO_DIR / "fibre_cut_outage.json"))
-    kinds = {i.intervention.kind for i in e.recommendation.plan}
-    assert kinds & {"activate_satellite", "deploy_mobile_bs", "satellite_backhaul"}
+    urgent = [s for s, t in e.tiers.items() if t == 1 and e.specs[s].zone_id == "Z-RES"]
+    assert urgent and all(e.gateway.wait(s, e.t) <= 1 for s in urgent)
