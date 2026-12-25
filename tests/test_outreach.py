@@ -280,6 +280,21 @@ def test_life_safety_is_called_back_before_first_come_first_served(outage: Scena
     assert all(d.heard_t is not None for d in e.outreach.devices.values()), "everyone is reached"
 
 
+def test_baselines_do_not_benefit_or_suffer_from_answers(outage: Scenario) -> None:
+    """A unit that moves because of answers moves for Lifeline only."""
+    e = engine(outage, auto_approve=True, compare=True, baseline_seeds=1)
+    e.step()
+    first = next(p.intervention for p in e.pending if p.intervention.kind == "deploy_mobile_bs")
+    assert first.target_zone != "Z-HARB"
+    c = make_comm("X", "my son is trapped and not breathing", kind=SessionKind.SMS)
+    e._intercept(c.model_copy(update={"zone_hint": "Z-HARB", "service": Service.VOICE}))
+    for _ in range(50):
+        e.step()
+    assert any(i.follows_answers and i.target_zone == "Z-HARB" for i in e.applied)
+    control = next(a for a in e.control_assets if a.id == first.asset_ids[0])
+    assert control.coverage_zones == [first.target_zone]
+
+
 def test_silent_lines_are_known_by_role_only(outage: Scenario) -> None:
     e = engine(outage)
     e.step()

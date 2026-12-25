@@ -254,6 +254,7 @@ def generate(
                         _pc("unit power", power_problem(u) is None, "generator on board"),
                     ],
                     effect=f"+{u.capacity:.0f} units cellular capacity in {z.name}.",
+                    follows_answers=redeploy or lost is not None,
                 )
             )
 

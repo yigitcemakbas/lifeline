@@ -15,8 +15,9 @@ The clock advances in one-minute ticks. Each tick:
 
 Interventions are approved by an operator (`approve` / `reject`) or, with `auto_approve`, by
 the engine in plan order. With `compare`, baseline gateways (first come first served, and no
-gateway at all) see exactly the same traffic and network, so every session's wait can be
-compared with what it would have been without Lifeline.
+gateway at all) see the same traffic and the same interventions, except that mobile base
+stations do not follow answers nobody would have had: in the baselines they stay on their
+first assignment.
 
 No Streamlit imports: the whole pipeline is unit-testable.
 """
@@ -126,6 +127,9 @@ class Engine:
                 AdmissionController("uncontrolled", seed=i) for i in range(self.baseline_seeds)
             ]
         self.last_admissions: list[AdmissionEvent] = []
+        # the network as it would be without anyone's answers: what the baselines run on
+        self.control_assets = [a.model_copy(deep=True) for a in self.assets]
+        self._control_pending: list[Pending] = []
         self._tier_view: dict[str, int] = {}
         self._ranked: list[PrioritizedNeed] = []
         # every session as it really happened, heard or not: what the baselines see
@@ -334,6 +338,9 @@ class Engine:
         dt = max(0.0, target - self.t)
         rate = self.scenario.dynamics.battery_drain_pct_per_min
         if rate and dt:
+            for a in self.control_assets:
+                if a.power == "battery" and a.battery_pct:
+                    a.battery_pct = max(0.0, a.battery_pct - rate * dt)
             for a in self.assets:
                 if a.power == "battery" and a.battery_pct is not None and a.battery_pct > 0:
                     a.battery_pct = max(0.0, a.battery_pct - rate * dt)
@@ -343,10 +350,17 @@ class Engine:
         for p in sorted(self.pending, key=lambda p: p.activate_t):
             if p.activate_t <= self.t:
                 self._activate(p)
+        for p in [p for p in self._control_pending if p.activate_t <= self.t]:
+            self.control_assets = apply(p.intervention, self.control_assets, self.zones)
+            self._control_pending.remove(p)
 
     def _apply_telemetry(self, ev: TelemetryEvent) -> None:
-        a = next(x for x in self.assets if x.id == ev.asset_id)
-        for k, v in ev.changes.items():
+        for assets in (self.assets, self.control_assets):
+            self._change(next(x for x in assets if x.id == ev.asset_id), ev.changes)
+
+    @staticmethod
+    def _change(a: Asset, changes: dict[str, object]) -> None:
+        for k, v in changes.items():
             if k == "status":
                 a.status = AssetStatus(str(v))
             elif k in ("battery_pct", "capacity", "load", "bandwidth") and isinstance(
@@ -498,8 +512,16 @@ class Engine:
         specs = list(self.specs.values())
         args = (ranked, tiers, self.assets, self.zones, self.snapshot, self.dpp)
         self.last_admissions = self.gateway.tick(self.t, specs, *args)
+        control = (
+            ranked,
+            tiers,
+            self.control_assets,
+            self.zones,
+            self.control_snapshot(),
+            self.dpp,
+        )
         for b in self.baselines:
-            b.tick(self.t, list(self.actual.values()), *args)
+            b.tick(self.t, list(self.actual.values()), *control)
         for ev in self.last_admissions:
             if ev.kind == "connected":
                 device = self.outreach.devices.get(ev.session_id)
@@ -520,6 +542,9 @@ class Engine:
                     "held again",
                     [ev.session_id],
                 )
+
+    def control_snapshot(self) -> NetworkSnapshot:
+        return analyse(self.control_assets, self.zones, self.dpp)
 
     def _queue_order(self, needs: list[CommNeed]) -> list[CommNeed]:
         """Connected sessions first (they keep their capacity), then held ones in rank order."""
@@ -743,6 +768,11 @@ class Engine:
         )
         p = Pending(iv, self.t, self.t + iv.eta_min)
         if iv.kind == "deploy_mobile_bs":
+            self._control_pending += [
+                x
+                for x in self.pending
+                if x.intervention.asset_ids == iv.asset_ids and not x.intervention.follows_answers
+            ]
             self.pending = [  # a redirected unit no longer goes where it was going
                 x for x in self.pending if x.intervention.asset_ids != iv.asset_ids
             ]
@@ -790,6 +820,8 @@ class Engine:
 
         before, ok_before = routable(self.assets)
         self.assets = apply(p.intervention, self.assets, self.zones)
+        if not p.intervention.follows_answers:
+            self.control_assets = apply(p.intervention, self.control_assets, self.zones)
         after, ok_after = routable(self.assets)
         if p in self.pending:
             self.pending.remove(p)

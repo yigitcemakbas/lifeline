@@ -254,7 +254,8 @@ class Outreach:
             return []
         strong = next((p for p in paths if p.kind in STRONG), None)
         out: list[OutreachEvent] = []
-        if strong and d.t_need <= t and not d.seen_calling:
+        safe = contact.popup is not None and contact.popup.choice == 4  # not trying to call
+        if strong and d.t_need <= t and not d.seen_calling and not safe:
             d.seen_calling = True  # their failed call is visible to a working path
             out.append(OutreachEvent("calling", did, t, strong.name))
         if d.status == "silent":

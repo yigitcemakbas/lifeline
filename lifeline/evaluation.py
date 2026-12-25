@@ -8,6 +8,9 @@ Three admission policies run on the same network with the same traffic (see
 * `uncontrolled`: no gateway, how a congested network behaves today (blocked callers retry and
   every waiting attempt has the same chance). Averaged over seeds.
 
+The baselines get every intervention Lifeline makes, except mobile base stations moving or
+turning around because of what people answered: without the answers those stay where first sent.
+
 Nobody is heard from an area without service until some path exists, under any policy. Waits
 count from the moment help was needed, not from when Lifeline learned of it.
 
@@ -16,7 +19,7 @@ Two experiments:
 1. Scenario replay. Each scenario runs with its recorded AI outputs (real Whisper and Groq
    output from `make record`) and automatic approval of capacity interventions; the baseline
    gateways see exactly the same sessions, network state and interventions. A session's wait
-   is the time from interception to its first connection; sessions never connected count with
+   is the time from needing help to its first connection; sessions never connected count with
    the time they waited until the end of the run.
 2. Load sweep. Seeded Monte Carlo on one congested cell: urgent and routine sessions arrive
    at random over 30 minutes while background traffic offers 1.2x to 2x the cell's capacity.
@@ -166,7 +169,7 @@ def evaluate_scenario(engine: Engine) -> ScenarioResult:
     service: dict[str, float] = {}
     while engine.t < engine.end_t:
         engine.step()
-        for z, s in engine.snapshot.zones.items():
+        for z, s in engine.control_snapshot().zones.items():
             if s.capacity > 0:
                 service.setdefault(z, engine.t)
     result = ScenarioResult(engine.scenario.meta.id, engine.scenario.meta.name)
@@ -273,7 +276,7 @@ def _cell(w: Waits) -> str:
 def report(results: list[ScenarioResult], sweep: dict[float, dict[str, Waits]]) -> str:
     head = "| | " + " | ".join(POLICY_TITLES[p] for p in POLICIES) + " |\n|---|---|---|---|"
     lines = [
-        "Scenario replay: mean wait from interception to connection "
+        "Scenario replay: mean wait from needing help to being connected "
         f"(share connected within {QUICK_MIN:.0f} min)",
         "",
         head,

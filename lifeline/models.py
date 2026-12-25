@@ -524,6 +524,7 @@ class Intervention(BaseModel):
     eta_min: float = 0.0
     preconditions: list[Precondition] = Field(default_factory=list)
     effect: str = ""
+    follows_answers: bool = False  # only possible because Lifeline learned what people need
 
     @property
     def feasible(self) -> bool:

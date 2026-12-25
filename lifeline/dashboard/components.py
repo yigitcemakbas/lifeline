@@ -223,7 +223,7 @@ def comparison(engine: Engine) -> None:
         rows += f"<span>{label} ({len(ids)})</span>{cells}"
     head = "".join(f'<span class="hdr">{POLICY_TITLES[p]}</span>' for p in POLICIES)
     html(
-        '<div class="ll-panel"><h4>Mean wait to connect, same traffic and network</h4>'
+        '<div class="ll-panel"><h4>Mean wait to be connected, same people</h4>'
         f'<div class="cmp"><span class="hdr"></span>{head}'
         f"{rows or '<span class=ll-small>No sessions yet.</span>'}</div></div>"
     )
