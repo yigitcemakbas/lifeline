@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "lifeline"
 version = "0.1.0"
-description = "Urgency-aware communications orchestration for degraded networks"
+description = "Holds calls in line when a phone network is overloaded and connects the most urgent first"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -17,6 +17,9 @@ dependencies = [
   "groq>=0.11",
   "python-dotenv>=1.0",
 ]
+
+[project.scripts]
+lifeline-gateway = "lifeline.gateway:main"
 
 [project.optional-dependencies]
 dev = ["ruff>=0.6", "mypy>=1.11", "pytest>=8", "build>=1.2"]

@@ -1,136 +1,159 @@
 # Lifeline
 
-**Urgency-aware communications orchestration for degraded networks.**
+**When a phone network is overloaded or half dead, Lifeline changes the order in which calls connect.**
 
-When cellular infrastructure is damaged, congested or cut off, whether by a disaster, a power failure or a fibre cut, the capacity that remains is handed out first come, first served. A trapped person's call competes on equal terms with routine traffic. Lifeline reads every incoming report across cellular, satellite, mesh, TETRA, citizen apps, facilities and network telemetry. It builds an evidence-backed picture of who needs connectivity and why, ranks those needs by urgency, and allocates and restores capacity in that order.
+Today a busy network refuses your call, and whoever redials at the right moment gets through. Someone with chest pain competes on equal terms with someone ordering a pizza. Lifeline holds every call in line instead of refusing it, asks each caller what is wrong, and connects the most urgent first.
 
-An LLM interprets the messages. Deterministic, tested algorithms make every decision: ranking, routing, bandwidth allocation and planning. Every result can be traced to the evidence and rule that produced it.
+It is software in the operator's call path: no app, no hardware.
 
-![Lifeline operator dashboard](docs/dashboard.png)
+## What happens to a call
 
-> All channel adapters and network actions are simulated. Lifeline controls no real network.
+1. **You press call.** If there is a free channel, your call connects at once and nobody asks you anything.
+2. **If there is not, you wait in line.** Your phone keeps calling. The call is not refused.
+3. **You get a text:** "What is wrong? 1: a life is in danger, 2: someone is injured or ill, 3: something else." If you do not answer, a second one follows that you can answer whenever you can.
+4. **The AI reads your words,** in any language, and fixed rules set your place.
+5. **When a channel frees up, the same call connects,** most urgent first. Calls already connected are never cut off.
 
-## Results
+If your phone is silent when your turn comes, the next person goes and you are back in your place as soon as it is heard again. If you hang up or your phone gives up, your place and your answer are kept for 30 minutes. Call again and you are back in it.
 
-`make evaluate` replays every scenario and allocates the same network state under three policies, using the same min-cost flow:
+| Order | Who |
+|---|---|
+| 1 | A life is at risk, or an emergency number was called |
+| 2 | A hospital, care home or rescue line the operator registered |
+| 3 | Someone is injured or ill |
+| 4 | Unclear: no answer yet, or the words do not match the option chosen |
+| 5 | Everyday calls |
 
-- **Lifeline**: reserved capacity for urgent needs, in urgency order.
-- **First come, first served**: reserved capacity for every need, in arrival order.
-- **Best effort**: no reservation; proportional sharing, as an urgency-unaware network behaves.
+Inside a level, whoever has waited longest goes first. Doubt, silence and AI failure never put anyone behind everyday calls.
+
+## It handles real calls
+
+4G, 5G and internet calls are set up with SIP. `lifeline-gateway` is a SIP server that sits between the phones and the operator's own SIP server:
+
+```
+phone ──INVITE──► Lifeline ──INVITE──► operator's network ──► the person being called
+          ◄── 182 Queued
+          ◄── text: what is wrong?
+          ──► answer ──► AI ──► place in line
+```
+
+```bash
+lifeline-gateway --listen 192.0.2.10:5060 --next-hop 192.0.2.20:5060 --station cell-17=60
+```
+
+- **Stations.** The phone's station is read from the header 4G and 5G phones already send. The operator sets how many calls each can carry, live: `PUT /stations/cell-17 {"channels": 0}` when it goes down, and a higher number when it returns.
+- **A station that is down** has zero channels. Calls that still reach Lifeline for it, through another station or by satellite, wait in line and connect in order when channels open.
+- **See the line** at `GET /line`: who is waiting, in what order, and why. Callers appear under a reference, never a phone number.
+- **Restarts lose nobody's place** with `--state <file>`.
+- **Everything else passes through:** registrations, texts to other people, and calls in progress. Voice never passes through Lifeline.
+
+### What has been tested
+
+**With phone software other people wrote.** `make check-phones` runs the real program with the live AI, and calls through it with [baresip](https://github.com/baresip/baresip) and [PJSIP](https://www.pjsip.org) phones. With one channel, the person who writes about chest pain calls third and connects first. A phone that dies in line costs the next person 2 seconds. A phone that dies during a call gives its channel back in under a minute. In a separate run, both kinds of phone waited in line for 4 minutes and then connected.
+
+**With many calls at once.** The test suite places real SIP calls over the network with its own phones, written separately from the server:
+
+- 300 calls into 20 channels: all 30 people in danger connect before the other 270, and never more than 20 calls run at once.
+- Every call completes on a network that loses a third of round trips.
+- Hanging up, busy, no answer, cancelling while it rings, and either side ending the call all free the channel.
+- Junk, forged hang-ups and header smuggling change nothing.
+- If the AI fails, callers keep the place their option gives them, and the words are read when it recovers.
+
+The live AI is measured on 48 answers people might type (`make check-ai`): misspelled, panicked, exaggerated, in six languages, and some written to trick it. The current model misses no danger and takes no ordinary call for danger. The set is small and was written for this project, so treat it as a check, not proof.
+
+### What it does not do yet
+
+- **It has not been tried with a mobile phone's own dialler or on an operator's network.** Only with the phone software above, on one computer.
+- **Both questions go out as ordinary texts.** A true on-screen pop-up (USSD) needs the operator's USSD service, which Lifeline does not connect to yet.
+- **The phone's request has to reach some station or satellite.** If nothing can hear the phone, no software can put it in line.
+- **Phones set their own limit on how long a call may keep trying.** The two tested wait at least 4 minutes; a mobile phone may not. That is why places are kept.
+- A channel is only taken back from a silent phone that has answered a check before. For others, the 4-hour limit on a call applies.
+- IPv4 over UDP only; one process; calls coming *into* an area are not queued.
+- The free AI plan reads about 40 answers a minute and 1,000 a day per model. Callers are placed by option and danger words until theirs is read.
+
+## Getting started
+
+Requires Python 3.12+ and a free [Groq](https://console.groq.com) API key.
+
+```bash
+python3 -m venv .venv
+make install
+cp .env.example .env   # add GROQ_API_KEY
+make gateway ARGS="--next-hop 127.0.0.1:5080"
+```
+
+Point any SIP phone at Lifeline as its outbound proxy, and `--next-hop` at any SIP server.
+
+## The policy simulator
+
+`make run` opens a dashboard that simulates whole disaster scenarios, to study the ordering policy on more than one station at a time: shared backhaul, neighbouring stations, rescue radio, mesh and satellite networks. It is a research tool and separate from the gateway. The network, the calls and their audio are synthetic; transcription and analysis run live.
+
+> **Known flaw:** the simulator still assumes it can hear what every caller says, even seven sessions from places with no working network. The gateway makes no such assumption. Read the results below as "if the words are known", not as what a network would achieve.
+
+![The policy simulator, city scenario](docs/dashboard.png)
 
 <!-- evaluation:start -->
-**Contention trials.** 500 seeded trials. In each, 8–20 needs (15% life-safety, 25% other urgent, 60% routine) arrive in random order at one congested cell. The table shows the share of life-safety needs that get their full bandwidth:
+**Scenario replay.** Mean wait until connected (share connected within 2 minutes; number of people in each group in brackets):
 
-| | Lifeline (urgency order) | First come, first served | Best effort |
+| | Lifeline | First come, first served | No gateway (today) |
 |---|---|---|---|
-| capacity 25% of demand | 95% | 24% | 0% |
-| capacity 50% of demand | 100% | 47% | 0% |
-| capacity 75% of demand | 100% | 68% | 0% |
+| Dense urban environment: life safety (10) | 0.4 min (90%) | 3.2 min (50%) | 7.8 min (50%) |
+| Dense urban environment: facility and operations (3) | 1.0 min (100%) | 17.7 min (0%) | 15.9 min (0%) |
+| Dense urban environment: routine (11) | 2.5 min (55%) | 2.6 min (45%) | 3.1 min (55%) |
+| Mountainous and isolated communities: life safety (8) | 14.1 min (62%) | 16.2 min (25%) | 16.1 min (25%) |
+| Mountainous and isolated communities: routine (7) | 7.0 min (0%) | 7.0 min (0%) | 6.5 min (0%) |
+| Coastal infrastructure blackout: life safety (2) | 0.0 min (100%) | 6.0 min (0%) | 17.6 min (0%) |
+| Coastal infrastructure blackout: facility and operations (5) | 13.2 min (60%) | 33.4 min (20%) | 31.4 min (20%) |
+| Coastal infrastructure blackout: routine (7) | 3.9 min (57%) | 3.9 min (57%) | 5.2 min (57%) |
+| Metro fibre cut (non-disaster): life safety (3) | 14.3 min (67%) | 16.0 min (33%) | 16.3 min (0%) |
+| Metro fibre cut (non-disaster): facility and operations (1) | 0.0 min (100%) | 0.0 min (100%) | 0.0 min (100%) |
+| Metro fibre cut (non-disaster): routine (6) | 2.0 min (67%) | 2.0 min (67%) | 1.6 min (50%) |
 
-**Scenario replay.** The share of time each open need had its full bandwidth, using the recorded AI outputs:
+**Load sweep.** 100 seeded trials per load on one congested cell. Life-safety mean wait / 90th percentile:
 
-| | Lifeline (urgency order) | First come, first served | Best effort |
+| | Lifeline | First come, first served | No gateway (today) |
 |---|---|---|---|
-| Dense urban environment: life-safety | 44% | 44% | 0% |
-| Dense urban environment: all urgent | 52% | 52% | 0% |
-| Mountainous and isolated communities: life-safety | 69% | 69% | 0% |
-| Mountainous and isolated communities: all urgent | 55% | 55% | 7% |
-| Coastal infrastructure blackout: life-safety | 95% | 95% | 26% |
-| Coastal infrastructure blackout: all urgent | 95% | 95% | 18% |
-| Metro fibre cut (non-disaster): life-safety | 51% | 51% | 51% |
-| Metro fibre cut (non-disaster): all urgent | 51% | 51% | 51% |
+| background 1.2x capacity | 0.0 / 0 min | 4.9 / 6 min | 4.4 / 12 min |
+| background 1.5x capacity | 0.0 / 0 min | 5.6 / 6 min | 6.7 / 18 min |
+| background 2.0x capacity | 0.0 / 0 min | 5.9 / 6 min | 10.4 / 27 min |
 
-Both kinds of reservation beat best effort by a wide margin. In the four scenarios, first come, first served ties with urgency order: few needs compete inside the same zone, so reserving capacity at all is what matters. The contention trials isolate the order itself. When routine traffic arrives first, first come, first served gives it the capacity, while urgency order still serves almost every life-safety need, even at 25% of demand. The fibre-cut scenario is identical across policies: its needs sit in zones with no coverage at all until restoration arrives, which no allocation policy can change.
+Some life-safety waits stay long under every policy because nothing can carry a call there until service returns; ordering cannot change that.
 <!-- evaluation:end -->
-
-## How it works
-
-```
-channel adapters ─► rule-based pre-triage ─► AI interpretation ─► AI synthesis (operational picture)
-   ─► network analysis ─► priority policy ─► min-cost flow allocation ─► plan search ─► approval ─► simulation
-```
-
-| Stage | What it does | Module |
-|---|---|---|
-| Ingestion | Normalises seven channel types into one message model | `lifeline/ingestion/` |
-| Pre-triage | Keyword and source-role rules set a life-safety floor instantly, before any AI call | `ingestion/pretriage.py` |
-| Interpretation | LLM extracts facts (verified / reported / inferred) with verbatim quotes, location, people count, life threat | `ai/interpreter.py` |
-| Synthesis | LLM updates a running operational picture: merged incidents, needs, dependency chains, contradictions, gaps | `ai/intelligence.py` |
-| Guards | Quotes must appear verbatim in the source; a single citizen cannot make a fact "verified"; nothing is dropped | `ai/intelligence.py` |
-| Network analysis | Graph of core, backhaul, towers, satellite and mesh; per-zone state with the cause traced through the graph | `optimization/network.py` |
-| Priority policy | Explicit tiers, then a lexicographic within-tier key; no weighted scores | `optimization/prioritizer.py` |
-| Allocation | Urgency-ordered min-cost flow over the network | `optimization/flow.py` |
-| Planning | Search over combinations of scarce resources, each plan simulated end to end | `optimization/allocator.py` |
 
 ### Algorithms
 
 | Problem | Approach |
 |---|---|
-| How far is help? | Road graph derived from zone geometry (Kruskal minimum spanning tree plus k-nearest neighbours); damaged roads slowed, blocked roads removed. One multi-source Dijkstra gives every zone its travel time from the nearest hospital or rescue base. People farther from help rank higher within a tier. |
-| Is the life threat real? | Bayesian update in log-odds space: each independent source adds evidence weighted by its reliability (rescuer > facility > citizen). Repeated messages from one phone count once. AI and rule disagreements are neutralised and flagged. |
+| Which held session gets the next free channel? | Lexicographic maximum flow over a node-split capacity graph (core → backhaul → towers → zones, plus TETRA, mesh and satellite networks). Sessions are inserted in queue order and each is routed by augmenting paths (Edmonds–Karp) in the residual network, which may reroute already-admitted traffic between towers but never reduces it. Large urgent sessions get freed capacity held back for them until they fit; connected calls are never pre-empted. |
+| Is the life threat real? | Bayesian update in log-odds: each independent source adds evidence weighted by its reliability (rescuer > facility > citizen). Repeated messages from one phone count once; disagreements between the AI and the rules are neutralised and flagged. |
 | How many people? | Marzullo's interval-intersection algorithm finds the count most reports agree on and flags outliers; ranking still uses the conservative maximum. |
-| Who gets bandwidth? | Min-cost flow (network simplex, integer units) from core through backhaul, towers and zones to per-need traffic classes. Penalties grow geometrically with queue position, so minimising cost is exactly lexicographic: the most urgent need is served as fully as the network allows before the next gets anything. |
-| Which actions? | Mobile base stations, satellite terminals, TETRA repeaters, mesh bridging, priority access and traffic rebalancing are generated from the scenario's assets, checked against explicit preconditions, and combined by exhaustive search (greedy above 4,000 combinations). A plan wins by serving the most T1 needs, then T2, and so on to T5, then on fewest scarce resources, then on shortest ETA. Every rejected alternative is reported as infeasible (naming the failed precondition) or dominated (naming the better use). |
-
-### Safety properties
-
-- **AI never decides.** The AI layer contains no ranking, capacity or feasibility logic, and the optimisation layer makes no LLM calls.
-- **Fail-safe floor.** A rule-based life-safety flag holds a need at the top tier until a person reviews it, whatever the AI says.
-- **Evidence or it didn't happen.** Facts without a verbatim source are downgraded to "inferred" and flagged.
-- **Nothing is dropped.** Every message stays attached to an incident or is listed as unlinked; lower-priority needs remain visible.
-- **Explicit decision authority.** Interventions are approved by an operator or, in automatic mode, by the engine in plan order; every decision is logged with its actor and reason.
-- **Event-agnostic core.** The engine contains no hazard-specific code (enforced by a test); hazards exist only as scenario data.
-
-## Scenarios
-
-| Scenario | What it exercises |
-|---|---|
-| Dense urban environment | Duplicate reports about one collapse with conflicting counts; a degraded hospital; a need that network telemetry alone does not reveal |
-| Mountainous and isolated communities | Roads blocked by landslides make the mobile base station infeasible; satellite, mesh and TETRA alternatives |
-| Coastal infrastructure blackout | Towers powered but backhaul cut; batteries draining over time; two mobile base stations competing |
-| Metro fibre cut (validation) | A routine, non-disaster outage handled by the same engine |
-
-Scenarios are plain JSON validated against the domain model ([format](scenarios/README.md)); adding one requires no code.
-
-## Getting started
-
-Requires Python 3.12+.
-
-```bash
-python3 -m venv .venv
-make install
-make run        # dashboard at http://localhost:8501
-```
-
-By default the dashboard replays **recorded AI outputs** (real `openai/gpt-oss-120b` responses via Groq, stored in `scenarios/cache/`), so it runs offline and reproducibly. A recording is used only if its input hash matches the current input. For live interpretation, put a free [Groq](https://console.groq.com) key in `.env` (see `.env.example`) and choose **Live AI**. **Rules only** shows what the system does with no AI at all.
-
-In the sidebar, choose **Automatic** approval to let the plan execute in order, or **Operator approval** to approve or reject each intervention yourself.
+| How far is help? | Road graph derived from zone geometry (Kruskal minimum spanning tree plus k-nearest neighbours), damaged roads slowed, blocked roads removed. One multi-source Dijkstra gives every zone its travel time from the nearest hospital or rescue base. |
+| Is "Lail Apartments" the same place as "Lale Apartments"? | Correlation hints by union-find over sessions close in space and time or naming the same place, matched through a consonant skeleton plus edit distance, because speech recognition misspells unfamiliar names. |
+| Free-tier rate limits | A client-side token bucket per model, synchronised from Groq's rate-limit headers; requests wait for budget instead of failing, and live mode batches whatever is pending once budget is available. |
 
 ## Development
 
 ```bash
-make check      # ruff lint + format check, mypy, pytest
-make evaluate   # policy evaluation (results above)
-make cache      # re-record AI outputs with Groq (needs GROQ_API_KEY)
-make fmt        # auto-format and autofix
+make check      # lint, format, types and tests, including real calls over the network
+make check-phones # real calls with baresip and PJSIP phones (needs both, and GROQ_API_KEY)
+make check-ai   # measure the live AI on real-looking answers (needs GROQ_API_KEY)
+make evaluate   # simulator: ordering policy against baselines
+make record     # simulator: re-record Whisper and Groq outputs
+make audio      # simulator: regenerate scenario audio (macOS + ffmpeg)
 ```
-
-CI runs lint, type checks, tests, the evaluation and a wheel build on Python 3.12 and 3.13. Conventions for contributors are in [AGENTS.md](AGENTS.md); design details are in [docs/architecture.md](docs/architecture.md).
 
 ```
 lifeline/
-  ingestion/      channel adapters, pre-triage
-  ai/             interpreters (Groq, recorded, rules), synthesis, guards, correlation hints
-  optimization/   network analysis, routing, evidence fusion, prioritisation, flow, planning
-  simulation/     scenario loading, engine (clock, dynamics, approvals)
-  dashboard/      Streamlit + PyDeck operator interface
-  evaluation.py   policy evaluation against baselines
-scenarios/        scenario data and recorded AI outputs
-tests/            unit and end-to-end tests (no network calls)
+  gateway.py      run Lifeline in the path of real calls
+  line/           the line: order, rules, AI reading, saved places, operator interface
+  sip/            SIP messages and the server calls pass through
+  ai/             Groq client, rate limits, model fallback; simulator transcription and analysis
+  optimization/   simulator: capacity network, routing, evidence fusion, policy
+  simulation/     simulator: scenarios and clock
+  dashboard/      simulator: Streamlit interface
+evaluation/       answers the live AI is measured on
+scenarios/        simulator data
+tests/            including phones that place real calls
 ```
 
-## Limitations
-
-- Integrations are simulated. Capacity is in abstract units (one voice session = 1), not radio-level throughput.
-- The road network is derived from zone geometry, not street data.
-- The scenarios and their messages are synthetic, written to exercise specific behaviours; the evaluation measures the allocation policy on them, not real-world outcomes.
+Conventions for contributors are in [AGENTS.md](AGENTS.md); design details are in [docs/architecture.md](docs/architecture.md).
