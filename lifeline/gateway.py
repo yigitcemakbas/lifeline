@@ -14,6 +14,7 @@ import contextlib
 import logging
 import os
 import signal
+import sqlite3
 import sys
 import time
 from dataclasses import dataclass, field
@@ -103,9 +104,12 @@ class Gateway:
         while self.store:
             await asyncio.sleep(5.0)
             now = time.time()
-            for c in list(self.line.callers):
-                self.store.save(self.line, c, now)
-            self.store.expire(self.line, now)
+            try:
+                for c in list(self.line.callers):
+                    self.store.save(self.line, c, now)
+                self.store.expire(self.line, now)
+            except sqlite3.Error:  # a full disk must not stop calls or later saves
+                log.exception("places not saved; trying again")
 
     def _save(self, caller: str) -> None:
         if self.store:
@@ -140,6 +144,7 @@ class Gateway:
                             "level_name": LEVELS[c.level],
                             "why": c.why,
                             "review": c.review,
+                            "phone_silent": c.silent_since is not None,
                             "emergency_number": c.emergency,
                             "waiting_s": round(now - c.placed, 1),
                             "in_line_since_s": round(now - line.callers[c.caller].since, 1),

@@ -47,6 +47,13 @@ class Endpoint(asyncio.DatagramProtocol):
     def close(self) -> None:
         self.t.close()
 
+    def lose_signal(self) -> None:
+        """Nothing gets in or out, and nobody is told: a flat battery or no coverage."""
+        self.usual_loss, self.loss = self.loss, 1.1
+
+    def regain_signal(self) -> None:
+        self.loss = self.usual_loss
+
     def send(self, text: str, to: tuple[str, int]) -> None:
         if self.rng.random() >= self.loss:
             self.t.sendto(text.encode(), to)
@@ -95,6 +102,8 @@ class Phone(Endpoint):
         self.asked = asyncio.Event()
         self.connected_at: float | None = None
         self.acks: set[str] = set()
+        self.answers_checks = True
+        self.checked = 0
 
     @property
     def uri(self) -> str:
@@ -194,6 +203,11 @@ class Phone(Endpoint):
                 if self.says is not None:
                     self.tell(self.says)
                     self.says = None
+            return
+        if msg.startswith("OPTIONS "):
+            self.checked += 1
+            if self.answers_checks:
+                self.send(self.reply(msg, "200 OK", "o"), addr)
             return
         if msg.startswith("BYE "):
             self.send(self.reply(msg, "200 OK"), addr)

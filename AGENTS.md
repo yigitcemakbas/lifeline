@@ -27,7 +27,7 @@ Run `make check` before every commit. CI (`.github/workflows/ci.yml`) runs the s
 - **Software only.** No app, no hardware, nothing that has to be sent anywhere.
 - **Only the order changes.** Calls are held and connected, never refused, never called back, never cut off.
 - **The AI reads words; rules set the order.** It never sees the option chosen, a phone number or the line. Doubt, silence and AI failure never put anyone behind everyday calls.
-- **Test with real calls.** Behaviour is proven over sockets with `tests/phones.py`, which must stay independent of `lifeline/sip`. Run `make check-ai` after touching the prompt.
+- **Test with real calls.** Behaviour is proven over sockets with `tests/phones.py`, which must stay independent of `lifeline/sip`. Run `make check-ai` after touching the prompt and `make check-phones` after touching `lifeline/sip`.
 
 ## Architecture invariants of the simulator (do not break)
 1. **Event-agnostic core.** Nothing under `lifeline/` may contain hazard-specific logic or words (`earthquake`, `quake`, `seismic`). This is enforced by `tests/test_scenarios.py`. Hazards and outages are described only in `scenarios/*.json`.

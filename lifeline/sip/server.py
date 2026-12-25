@@ -10,7 +10,8 @@ It sits between the phones' access network and the operator's next SIP server:
   phone that can receive a text can answer.
 * When the line decides, the same INVITE goes on to the next hop, and from there this is an
   ordinary proxied call. Voice never passes through Lifeline.
-* The channel is freed when the call ends, fails or is cancelled.
+* The channel is freed when the call ends, fails or is cancelled, or when the phone goes silent
+  (flat battery, no signal), which no message announces.
 
 Everything that is not a new call or an answer (registration, texts to others, calls already in
 progress) passes through untouched. Calls coming from the next hop towards a phone also pass
@@ -49,6 +50,12 @@ T2 = 4.0
 GIVE_UP = 64 * T1  # no answer at all from the other side
 RING_S = 180.0  # longest a call may ring (timer C)
 STILL_WAITING_S = 60.0  # repeat 182 so the phone and any proxy keep the call open
+TURN_CHECK_S = 2.0  # how long a phone has to respond when its turn comes
+CHECK_S = 20.0  # how often a phone in a call is checked
+CHECK_WAIT_S = 10.0  # how long it has to respond
+CHECKS_MISSED = 3  # in a row, before a call is taken to be over
+SILENT_CHECK_S = 5.0  # how often a phone that was silent on its turn is tried again
+UNREACHED = frozenset({0, 408, 504})  # nothing came back, or a proxy says so for the phone
 MAGIC = "z9hG4bK"
 OURS = MAGIC + "-ll-"
 EMERGENCY_NUMBERS = frozenset({"112", "911", "999"})
@@ -67,7 +74,11 @@ class Leg:
     branch: str  # ours, towards the next hop
     caller: str
     last: bytes = b""  # latest response sent to the phone
-    state: str = "waiting"  # waiting -> calling -> up | failed
+    last_said: int = 0  # its code, if it was ours
+    state: str = "waiting"  # waiting -> (checking ->) calling -> up | failed
+    responds: bool = False  # the phone has answered a request of ours, so silence means something
+    checked_t: float = 0.0
+    missed: int = 0  # checks in a row without a response
     heard: bool = False  # the next hop has responded
     cancelled: bool = False
     cancel_sent: bool = False
@@ -104,11 +115,12 @@ class Server(asyncio.DatagramProtocol):
         self.by_id: dict[str, Leg] = {}
         self.by_branch: dict[str, Leg] = {}
         self.by_call_id: dict[str, Leg] = {}
-        self.asking: dict[str, asyncio.Event] = {}  # our MESSAGE transactions
+        self.asking: dict[str, asyncio.Future[int]] = {}  # our requests to phones
         self.seen: dict[str, tuple[float, bytes]] = {}  # answers already acknowledged
         self.dropped = 0
         self.transport: asyncio.DatagramTransport | None = None
         self._tasks: set[asyncio.Task[Any]] = set()
+        self._kept = 0.0  # when waiting phones were last told they are still in line
 
     # ------------------------------------------------------------------ transport
 
@@ -152,26 +164,39 @@ class Server(asyncio.DatagramProtocol):
         return False
 
     async def run(self) -> None:
-        """Once a second: follow-up texts, keep-alives and clean-up."""
-        last_kept = 0.0
+        """Once a second: follow-up texts, keep-alives, checks and clean-up."""
         while True:
             await asyncio.sleep(1.0)
-            now = self.clock()
-            self.apply(self.line.tick(now))
-            if now - last_kept >= STILL_WAITING_S:
-                last_kept = now
-                for leg in self.by_id.values():
-                    if leg.state == "waiting":
-                        self._send(leg.last, leg.phone)
-            for leg in list(self.by_id.values()):
-                call = self.line.calls.get(leg.id)
-                if leg.state == "up" and call and call.connected is not None:
-                    if now - call.connected > self.max_call_s:
-                        log.warning("%s exceeded the longest call allowed; channel freed", leg.id)
-                        self._over(leg, completed=True)
-                elif leg.done_t is not None and now - leg.done_t > GIVE_UP:
-                    self._drop(leg)
-            self.seen = {k: v for k, v in self.seen.items() if now - v[0] < GIVE_UP}
+            try:
+                self._every_second(self.clock())
+            except Exception:  # one bad call must not stop this for everyone else
+                log.exception("routine work failed; trying again in a second")
+
+    def _every_second(self, now: float) -> None:
+        self.apply(self.line.tick(now))
+        if now - self._kept >= STILL_WAITING_S:
+            self._kept = now
+            for leg in self.by_id.values():
+                if leg.state == "waiting":
+                    self._send(leg.last, leg.phone)
+        for leg in list(self.by_id.values()):
+            call = self.line.calls.get(leg.id)
+            if leg.state == "waiting" and call and call.silent_since is not None:
+                if now - call.silent_since > self.line.place:
+                    self._fail(leg, 408, "Request Timeout")
+                elif now - leg.checked_t >= SILENT_CHECK_S:
+                    leg.checked_t = now
+                    self._spawn(self._try_again(leg), leg)
+            elif leg.state == "up" and call and call.connected is not None:
+                if now - call.connected > self.max_call_s:
+                    log.warning("%s exceeded the longest call allowed; channel freed", leg.id)
+                    self._over(leg, completed=True)
+                elif now - leg.checked_t >= CHECK_S:
+                    leg.checked_t = now
+                    self._spawn(self._check_call(leg), leg)
+            elif leg.done_t is not None and now - leg.done_t > GIVE_UP:
+                self._drop(leg)
+        self.seen = {k: v for k, v in self.seen.items() if now - v[0] < GIVE_UP}
 
     # ------------------------------------------------------------------ carrying out decisions
 
@@ -185,7 +210,11 @@ class Server(asyncio.DatagramProtocol):
             if leg is None:
                 continue
             if isinstance(d, Connect):
-                self._connect(leg)
+                if leg.last_said == 182 and leg.responds:
+                    leg.state = "checking"
+                    self._spawn(self._check_turn(leg), leg)
+                else:
+                    self._connect(leg)
             elif isinstance(d, Ask):
                 self._spawn(self._ask(leg, d.message))
 
@@ -207,27 +236,75 @@ class Server(asyncio.DatagramProtocol):
             self._cancel_onward(leg)
             self._fail(leg, 408, "Request Timeout")
 
+    async def _check_turn(self, leg: Leg) -> None:
+        """Do not spend a free channel on a phone that has gone: whoever is next needs it."""
+        there = await self._there(leg, TURN_CHECK_S)
+        if leg.state != "checking":
+            return  # hung up meanwhile
+        if there:
+            self._connect(leg)
+            return
+        log.info("%s: phone silent on its turn; place kept", leg.id)
+        leg.state = "waiting"
+        leg.checked_t = self.clock()
+        self.apply(self.line.silent(leg.id, leg.checked_t))
+
+    async def _try_again(self, leg: Leg) -> None:
+        if await self._there(leg, TURN_CHECK_S) and leg.state == "waiting":
+            self.apply(self.line.heard(leg.id, self.clock()))
+
+    async def _check_call(self, leg: Leg) -> None:
+        """A phone that dies in a call sends no BYE. Its channel must not be lost with it."""
+        leg.missed = 0 if await self._there(leg, CHECK_WAIT_S) else leg.missed + 1
+        leg.checked_t = self.clock() if not leg.missed else 0.0  # look again at once
+        if leg.missed >= CHECKS_MISSED and leg.responds and leg.state == "up":
+            log.info("%s: phone gone during the call; channel freed, place kept", leg.id)
+            self._over(leg, completed=False)
+
+    async def _there(self, leg: Leg, within: float) -> bool:
+        """Any response at all, even a refusal, proves that the phone is there."""
+        if await self._to_phone(leg, "OPTIONS", within=within) in UNREACHED:
+            return False
+        leg.responds = True
+        return True
+
     async def _ask(self, leg: Leg, text: str) -> None:
+        if await self._to_phone(leg, "MESSAGE", text) in UNREACHED:
+            log.info("%s: question not delivered", leg.id)
+        else:
+            leg.responds = True
+
+    async def _to_phone(
+        self, leg: Leg, method: str, text: str = "", within: float = GIVE_UP
+    ) -> int:
+        """Send the phone a request of our own. Returns its response code, or 0 for silence."""
         contact = leg.invite.get("contact")
         target = uri_in(contact) if contact else uri_in(leg.invite.get("from"))
         branch = OURS + secrets.token_hex(12)
         msg = Message(
-            f"MESSAGE {target} SIP/2.0",
+            f"{method} {target} SIP/2.0",
             [
                 ("Via", self._via(branch)),
                 ("Max-Forwards", "70"),
                 ("From", f'"Lifeline" <{self.me}>;tag={secrets.token_hex(6)}'),
                 ("To", f"<{uri_in(leg.invite.get('from'))}>"),
                 ("Call-ID", secrets.token_hex(16)),
-                ("CSeq", "1 MESSAGE"),
-                ("Content-Type", "text/plain;charset=UTF-8"),
+                ("CSeq", f"1 {method}"),
+                *([("Content-Type", "text/plain;charset=UTF-8")] if text else []),
             ],
             text.encode(),
         )
-        done = self.asking[branch] = asyncio.Event()
+        loop = asyncio.get_running_loop()
+        answer = self.asking[branch] = loop.create_future()
+        end, gap = loop.time() + within, T1
         try:
-            if not await self._resend(msg.encode(), leg.phone, done.is_set):
-                log.info("%s: question not delivered", leg.id)
+            while (left := end - loop.time()) > 0:
+                self._send(msg.encode(), leg.phone)
+                await asyncio.wait({answer}, timeout=min(gap, left))
+                if answer.done():
+                    return answer.result()
+                gap = min(2 * gap, T2)
+            return 0
         finally:
             del self.asking[branch]
 
@@ -289,7 +366,7 @@ class Server(asyncio.DatagramProtocol):
     def _cancel(self, leg: Leg, msg: Message, addr: Addr) -> None:
         """The caller hung up before being connected."""
         self._send(self._reply(msg, 200, "OK", leg.tag).encode(), addr)
-        if leg.state == "waiting":
+        if leg.state in ("waiting", "checking"):
             self._fail(leg, 487, "Request Terminated")
         elif leg.state == "calling" and not leg.cancelled:
             leg.cancelled = True
@@ -337,8 +414,8 @@ class Server(asyncio.DatagramProtocol):
     def _response(self, msg: Message) -> None:
         branch = param(msg.get("via"), "branch")
         if branch in self.asking:
-            if msg.status >= 200:
-                self.asking[branch].set()
+            if msg.status >= 200 and not self.asking[branch].done():
+                self.asking[branch].set_result(msg.status)
             return
         leg = self.by_branch.get(branch)
         if leg is None:
@@ -368,8 +445,8 @@ class Server(asyncio.DatagramProtocol):
         leg.last = msg.encode()
         if code < 300:
             self._send(leg.last, leg.phone)
-            if code >= 200:
-                leg.state = "up"
+            if code >= 200 and leg.state != "up":
+                leg.state, leg.checked_t = "up", self.clock()
             return
         self._finish(leg)
         leg.failed_to_phone = True
@@ -505,7 +582,7 @@ class Server(asyncio.DatagramProtocol):
 
     def _say(self, leg: Leg, code: int, reason: str) -> None:
         reply = self._reply(leg.invite, code, reason, leg.tag if code > 100 else "")
-        leg.last = reply.encode()
+        leg.last, leg.last_said = reply.encode(), code
         self._send(leg.last, leg.phone)
 
     def _to_via(self, msg: Message) -> None:

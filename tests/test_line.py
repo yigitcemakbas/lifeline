@@ -161,3 +161,31 @@ def test_thousands_can_wait() -> None:
         _say(line, f"P{i}", "1 not breathing", "yes", n + i)
     out = line.set_channels("s", n // 10, 2 * n)
     assert {d.call for d in out if isinstance(d, Connect)} == {f"c{i}" for i in range(0, n, 10)}
+
+
+def test_finished_calls_never_disturb_those_still_waiting() -> None:
+    line = Line(default_channels=1)
+    line.request("a", "ann", "s", 0)
+    line.request("b", "bob", "s", 1)
+    line.request("c", "cat", "s", 2)
+    line.end("a", 3)  # ann is done and forgotten; bob connects
+    line.tick(4)
+    asked = [d for t in range(5, 60) for d in line.tick(t)]
+    assert [d.call for d in asked if isinstance(d, Ask)] == ["c"], "cat still gets the text"
+    line.tick(5 + line.place)
+    line.tick(10 + line.place)  # old calls are cleared out
+    assert "a" not in line.calls and "c" in line.calls
+
+
+def test_a_silent_phone_is_passed_over_and_returns_to_its_place() -> None:
+    line = Line(default_channels=1)
+    line.request("a", "ann", "s", 0)
+    for i, who in enumerate(("bob", "cat", "dan")):
+        line.request(who[0], who, "s", i + 1)
+    assert line.end("a", 10) == [Connect("b")]
+    assert line.silent("b", 12) == [Connect("c")], "the channel goes to whoever is next"
+    line.answer("bob", "2 my arm is broken", 13)
+    assert line.end("c", 14) == [Connect("d")], "an answer alone does not bring a phone back"
+    assert line.heard("b", 15) == [], "back in line, but no channel is free"
+    assert [c.id for c in line.order("s")] == ["b"]
+    assert line.end("d", 16) == [Connect("b")]

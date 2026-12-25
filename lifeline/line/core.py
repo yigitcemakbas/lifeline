@@ -13,6 +13,8 @@ How a call moves through it:
 * Whenever a channel frees up, or an answer is read, the most urgent caller waiting for that
   station connects, by the rules in `priority.py`, then by who has waited longest.
 * Connected calls are never cut off.
+* A phone that is silent when its turn comes is passed over, not removed: it is back in its place
+  as soon as it is heard again.
 * A caller who hangs up or whose phone gives up keeps their place, and what they said, for
   `PLACE_S`. Calling again returns them to it.
 
@@ -105,6 +107,7 @@ class Call:
     why: str = ""
     review: str = ""
     key: tuple[float, ...] = ()
+    silent_since: float | None = None  # its phone does not respond, so it cannot connect
 
     def wait(self, now: float) -> float:
         end = self.connected if self.connected is not None else self.ended or now
@@ -194,6 +197,24 @@ class Line:
         self.callers[c.caller].left = now - self.place - 1 if completed else now
         return self._pump(c.station, now)
 
+    def silent(self, call: str, now: float) -> list[Decision]:
+        """Its turn came but the phone does not respond: the next caller goes instead."""
+        c = self.calls.get(call)
+        if c is None or c.state != "connected":
+            return []
+        c.state, c.connected, c.silent_since = "waiting", None, now
+        self.in_use[c.station].discard(call)
+        return self._pump(c.station, now)
+
+    def heard(self, call: str, now: float) -> list[Decision]:
+        """A silent phone is back, and so is its place."""
+        c = self.calls.get(call)
+        if c is None or c.state != "waiting" or c.silent_since is None:
+            return []
+        c.silent_since = None
+        self._rank(c)
+        return self._pump(c.station, now)
+
     def set_channels(self, station: str, channels: int, now: float) -> list[Decision]:
         """The operator reports how many calls a station can carry (0: it is down)."""
         if channels < 0:
@@ -240,10 +261,11 @@ class Line:
         places and finished calls."""
         out: list[Decision] = []
         for c in self.calls.values():
+            if c.state != "waiting":
+                continue  # its caller may already be forgotten
             p = self.callers[c.caller]
             if (
-                c.state == "waiting"
-                and p.answered_t is None
+                p.answered_t is None
                 and p.text_t is None
                 and p.popup_t is not None
                 and now - p.popup_t >= self.popup_wait
@@ -260,7 +282,7 @@ class Line:
             if c.state in ("ended", "left") and now - (c.ended or now) > self.place
         ]
         for i in done:
-            self._calls_of[self.calls[i].caller].discard(i)
+            self._calls_of.get(self.calls[i].caller, set()).discard(i)
             del self.calls[i]
         active = {c.caller for c in self.calls.values() if c.state in ("waiting", "connected")}
         for caller, p in list(self.callers.items()):
@@ -287,7 +309,7 @@ class Line:
 
     def open_calls(self, caller: str) -> int:
         calls = (self.calls[i] for i in self._calls_of.get(caller, ()))
-        return sum(c.state in ("waiting", "connected") for c in calls)
+        return sum(c.state in ("waiting", "connected") and c.silent_since is None for c in calls)
 
     def order(self, station: str) -> list[Call]:
         """Everyone waiting for a station, next to connect first."""
@@ -305,8 +327,8 @@ class Line:
         while heap and self.free(station) > 0:
             key, _, cid = heapq.heappop(heap)
             c = self.calls.get(cid)
-            if c is None or c.state != "waiting" or c.key != key:
-                continue  # stale entry: left, connected, or ranked again since
+            if c is None or c.state != "waiting" or c.key != key or c.silent_since is not None:
+                continue  # stale entry: left, connected, silent, or ranked again since
             c.state, c.connected = "connected", now
             used.add(cid)
             out.append(Connect(cid))

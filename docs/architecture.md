@@ -15,6 +15,8 @@ Two parts. **The gateway** (`lifeline/gateway.py`, `line/`, `sip/`) holds and or
 
 **A call's life.** `INVITE` → `100 Trying` → a free channel: forwarded at once. Otherwise `182 Queued`, repeated every minute so the phone and any proxy keep the call open. When the line decides, the same `INVITE` goes to the next hop with a `Record-Route`, so the `BYE` comes back through Lifeline and frees the channel. Failures, busy, cancel, ring timeout (3 minutes) and a longest-call limit (4 hours) free it too.
 
+**Phones that vanish.** A flat battery sends no message. When a waiting call's turn comes, Lifeline sends the phone a SIP `OPTIONS` first; if nothing comes back in 2 seconds the next caller goes, and the silent phone is tried every 5 seconds and returns to its place. During a call the phone is checked every 20 seconds, and three missed checks in a row free the channel. Any response counts as alive, and only a phone that has responded before is judged by its silence, so a phone that ignores checks never loses a live call's channel.
+
 **The question** is a SIP `MESSAGE`, which is how texts travel on 4G and 5G. It is only sent to people who have to wait, and never twice to someone who answered.
 
 **Order.** Each station keeps a heap of waiting calls keyed by level, whether danger was described in words, and the start of the caller's place. An answer or a reading pushes a new entry; stale ones are skipped, so thousands can wait.

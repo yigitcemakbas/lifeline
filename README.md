@@ -14,7 +14,7 @@ It is software in the operator's call path: no app, no hardware.
 4. **The AI reads your words,** in any language, and fixed rules set your place.
 5. **When a channel frees up, the same call connects,** most urgent first. Calls already connected are never cut off.
 
-If you hang up or your phone gives up, your place and your answer are kept for 30 minutes. Call again and you are back in it.
+If your phone is silent when your turn comes, the next person goes and you are back in your place as soon as it is heard again. If you hang up or your phone gives up, your place and your answer are kept for 30 minutes. Call again and you are back in it.
 
 | Order | Who |
 |---|---|
@@ -49,7 +49,9 @@ lifeline-gateway --listen 192.0.2.10:5060 --next-hop 192.0.2.20:5060 --station c
 
 ### What has been tested
 
-The tests place **real SIP calls over the network** with phones written separately from the server:
+**With phone software other people wrote.** `make check-phones` runs the real program with the live AI, and calls through it with [baresip](https://github.com/baresip/baresip) and [PJSIP](https://www.pjsip.org) phones. With one channel, the person who writes about chest pain calls third and connects first. A phone that dies in line costs the next person 2 seconds. A phone that dies during a call gives its channel back in under a minute. In a separate run, both kinds of phone waited in line for 4 minutes and then connected.
+
+**With many calls at once.** The test suite places real SIP calls over the network with its own phones, written separately from the server:
 
 - 300 calls into 20 channels: all 30 people in danger connect before the other 270, and never more than 20 calls run at once.
 - Every call completes on a network that loses a third of round trips.
@@ -61,10 +63,11 @@ The live AI is measured on 48 answers people might type (`make check-ai`): missp
 
 ### What it does not do yet
 
-- **It has not been tried with commercial phones or an operator's network.** Only with the test phones above.
+- **It has not been tried with a mobile phone's own dialler or on an operator's network.** Only with the phone software above, on one computer.
 - **Both questions go out as ordinary texts.** A true on-screen pop-up (USSD) needs the operator's USSD service, which Lifeline does not connect to yet.
 - **The phone's request has to reach some station or satellite.** If nothing can hear the phone, no software can put it in line.
-- **Phones set their own limit on how long a call may keep trying.** That is why places are kept.
+- **Phones set their own limit on how long a call may keep trying.** The two tested wait at least 4 minutes; a mobile phone may not. That is why places are kept.
+- A channel is only taken back from a silent phone that has answered a check before. For others, the 4-hour limit on a call applies.
 - IPv4 over UDP only; one process; calls coming *into* an area are not queued.
 - The free AI plan reads about 40 answers a minute and 1,000 a day per model. Callers are placed by option and danger words until theirs is read.
 
@@ -132,6 +135,7 @@ Some life-safety waits stay long under every policy because nothing can carry a 
 
 ```bash
 make check      # lint, format, types and tests, including real calls over the network
+make check-phones # real calls with baresip and PJSIP phones (needs both, and GROQ_API_KEY)
 make check-ai   # measure the live AI on real-looking answers (needs GROQ_API_KEY)
 make evaluate   # simulator: ordering policy against baselines
 make record     # simulator: re-record Whisper and Groq outputs

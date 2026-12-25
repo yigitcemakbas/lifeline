@@ -15,6 +15,7 @@ import pytest
 
 from lifeline.gateway import Config, Gateway
 from lifeline.models import SourceRole
+from lifeline.sip import server
 from tests.fakes import KeywordAnswers
 from tests.phones import Network, Phone
 
@@ -242,6 +243,75 @@ async def test_every_way_a_call_can_end_frees_its_channel() -> None:
 
 
 # ----------------------------------------------------------------------------- it holds up
+
+
+@sync
+async def test_a_phone_that_died_in_line_costs_nobody_their_turn_and_keeps_its_place() -> None:
+    async with running(channels=1) as (gw, net, phone):
+        first = await phone("first")
+        first.call()
+        await asyncio.wait_for(first.connected.wait(), 3)
+        urgent = await phone("urgent", says="1 my dad is not breathing")
+        urgent.call()
+        await eventually(lambda: gw.reader.read == 1)
+        others = [await phone(n) for n in ("second", "third")]
+        for p in others:
+            p.call()
+            await asyncio.wait_for(p.asked.wait(), 3)
+        urgent.lose_signal()
+        first.hang_up()
+        await asyncio.wait_for(others[0].connected.wait(), 4)
+        assert urgent.call_id not in net.invites, "no channel was spent on a silent phone"
+        urgent.regain_signal()
+        await eventually(lambda: gw.line.order("cell-1")[0].silent_since is None, 8)
+        others[0].hang_up()
+        await asyncio.wait_for(urgent.connected.wait(), 4)
+        assert not others[1].connected.is_set(), "back in the place it had"
+        assert max(net.peak, 1) == 1
+
+
+@sync
+async def test_hanging_up_while_the_phone_is_checked_frees_the_channel() -> None:
+    async with running(channels=1) as (gw, net, phone):
+        first, second = await phone("first"), await phone("second")
+        first.call()
+        await asyncio.wait_for(first.connected.wait(), 3)
+        second.call()
+        await asyncio.wait_for(second.asked.wait(), 3)
+        await eventually(lambda: any(leg.responds for leg in gw.server.by_id.values()))
+        second.answers_checks = False
+        first.hang_up()
+        await eventually(lambda: second.checked > 0)
+        second.hang_up()
+        await asyncio.wait_for(second.finished.wait(), 3)
+        assert second.statuses[-1] == 487
+        assert gw.line.free("cell-1") == 1 and second.call_id not in net.invites
+
+
+@sync
+async def test_a_phone_that_dies_in_a_call_gives_its_channel_back() -> None:
+    with pytest.MonkeyPatch.context() as mp:
+        mp.setattr(server, "CHECK_S", 0.5)
+        mp.setattr(server, "CHECK_WAIT_S", 0.4)
+        async with running(channels=2) as (gw, _, phone):
+            dies, lives, mute = await phone("dies"), await phone("lives"), await phone("mute")
+            mute.answers_checks = False
+            for p in (dies, lives):
+                p.call()
+                await asyncio.wait_for(p.connected.wait(), 3)
+                await eventually(lambda p=p: p.checked > 0)
+            waiting = await phone("waiting")
+            waiting.call()
+            await asyncio.wait_for(waiting.asked.wait(), 3)
+            dies.lose_signal()
+            await asyncio.wait_for(waiting.connected.wait(), 10)
+            assert gw.line.callers["sip:dies@phones.example"].left is not None
+            waiting.hang_up()
+            await asyncio.wait_for(waiting.finished.wait(), 3)
+            mute.call()
+            await asyncio.wait_for(mute.connected.wait(), 3)
+            await eventually(lambda: mute.checked >= 5, 10)
+            assert gw.line.free("cell-1") == 0, "a phone that never answers checks is not judged"
 
 
 @sync
