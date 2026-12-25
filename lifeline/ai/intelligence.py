@@ -103,6 +103,8 @@ class IntelligenceEngine:
     def intercept(self, comm: Communication) -> Communication:
         """Register a new session: resolve its network zone and queue it for analysis."""
         self.comm_zone[comm.id] = resolve_zone(comm, self.scenario)
+        if comm.awaiting_answer:
+            return comm  # nothing to read yet: seen trying to call, question sent
         if comm.awaiting_transcript:
             self.status.pending_transcripts.append(comm.id)
             return comm

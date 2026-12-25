@@ -36,7 +36,11 @@ def test_scenarios_exercise_every_channel_and_session_kind() -> None:
 
 @pytest.mark.parametrize("channel", SESSION_CHANNELS, ids=lambda c: c.value)
 def test_every_channel_is_intercepted_analysed_ranked_and_admitted(channel: Channel) -> None:
-    scenario = next(s for s in list_scenarios() if any(e.channel == channel for e in s.events))
+    scenario = next(
+        s
+        for s in list_scenarios()
+        if any(e.channel == channel and e.payload.get("session") != "callback" for e in s.events)
+    )
     e = run(scenario, auto_approve=True)
     ids = [str(ev.payload["id"]) for ev in scenario.events if ev.channel == channel]
     for sid in ids:

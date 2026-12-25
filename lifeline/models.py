@@ -42,6 +42,7 @@ class SessionKind(StrEnum):
     DATA = "data"  # app or facility data session
     RADIO = "radio"  # TETRA group call (audio, transcribed)
     MESSAGE = "message"  # mesh or satellite short message
+    CALLBACK = "callback"  # a caller who cannot get through: asked, then called back
 
 
 class SourceRole(StrEnum):
@@ -60,6 +61,8 @@ class AssetKind(StrEnum):
     MESH_NODE = "mesh_node"
     MOBILE_BS = "mobile_base_station"
     TETRA_SITE = "tetra_site"
+    DRONE_CELL = "drone_cell"  # airborne small cell: carries questions and answers, not calls
+    SAT_DIRECT = "sat_direct"  # satellite text service straight to ordinary phones
 
 
 class AssetStatus(StrEnum):
@@ -157,6 +160,9 @@ class Asset(BaseModel):
     coverage_zones: list[str] = Field(default_factory=list)  # explicit coverage (else geometry)
     extra_zones: list[str] = Field(default_factory=list)  # coverage extended by rebalancing
     depot: str = ""  # free-text location label for standby mobile assets
+    text_zones: list[str] = Field(default_factory=list)  # signal too weak for calls: text only
+    partner: bool = False  # another operator's site, usable once roaming is opened
+    endurance_min: float = 0.0  # drone cells: flight time per battery
 
 
 class Dynamics(BaseModel):
@@ -211,6 +217,29 @@ class Transcript(BaseModel):
         )
 
 
+class PopupAnswer(BaseModel):
+    """How a simulated person answers the pop-up: a tapped choice and, optionally, words."""
+
+    choice: Literal[1, 2, 3, 4]
+    text: str = ""
+
+
+class TextReply(BaseModel):
+    """How a simulated person answers the text that follows an unanswered pop-up."""
+
+    text: str
+    delay_min: float = 2.0
+
+
+class Contact(BaseModel):
+    """Simulation input: how one person's phone can be reached and how they respond. Lifeline
+    never reads this; it only sees the answers that arrive."""
+
+    weak_paths: list[Literal["edge", "satellite"]] = Field(default_factory=list)
+    popup: PopupAnswer | None = None  # None: the pop-up closes unanswered
+    reply: TextReply | None = None  # None: the text is never answered
+
+
 class Communication(BaseModel):
     """One intercepted session: a call, message or data session on its way to the network."""
 
@@ -232,12 +261,21 @@ class Communication(BaseModel):
     text: str = ""  # message text, or the transcript of an audio session ("" until transcribed)
     duration_min: float | None = None  # holding time once connected; None = until scenario end
     delivery_status: str = "delivered"
+    t_need: float | None = None  # when the person first needed help, if earlier than `t`
+    contact: Contact | None = None  # callback sessions only
+    claim: int | None = None  # pop-up choice: 1 life in danger, 2 injured, 3 other help, 4 safe
+    answered_by: Literal["", "popup", "text"] = ""
+    reached_via: str = ""  # the path that carried the question
     triage_floor: TriageFloor = TriageFloor.NONE
     triage_terms: list[str] = Field(default_factory=list)
 
     @property
     def awaiting_transcript(self) -> bool:
         return self.audio is not None and self.transcript is None
+
+    @property
+    def awaiting_answer(self) -> bool:
+        return self.kind == SessionKind.CALLBACK and not self.answered_by
 
 
 class TelemetryEvent(BaseModel):
@@ -258,6 +296,7 @@ class SessionSpec(BaseModel):
     zone_id: str | None
     demand: float  # capacity units while connected
     duration_min: float | None  # None: stays connected until the scenario ends
+    t_need: float | None = None  # when the person first needed help (waits count from here)
 
 
 # --------------------------------------------------------------------------- AI outputs
@@ -511,7 +550,15 @@ class Recommendation(BaseModel):
 
 
 TimelineKind = Literal[
-    "comm", "telemetry", "intelligence", "priority", "admission", "decision", "outcome", "system"
+    "outreach",
+    "comm",
+    "telemetry",
+    "intelligence",
+    "priority",
+    "admission",
+    "decision",
+    "outcome",
+    "system",
 ]
 Actor = Literal["lifeline", "operator", ""]
 

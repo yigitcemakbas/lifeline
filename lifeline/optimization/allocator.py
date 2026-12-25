@@ -4,9 +4,9 @@ re-run the network analysis, then route every open session in queue order throug
 network (lifeline.optimization.flow) to see which sessions it could carry. Searches combinations
 of scarce resources (mobile base stations, satellite terminals, portable repeaters) and picks
 the plan that carries the most T1 sessions, then T2, ..., T5 (lexicographic), preferring fewer
-scarce resources and then a shorter ETA. Non-scarce actions (traffic rebalancing, mesh bridging
-via existing gateways) are added where they help. Every candidate that is not chosen is
-reported with the reason.
+scarce resources, then the higher-ranked sessions, then a shorter ETA. Non-scarce actions
+(traffic rebalancing, mesh bridging via existing gateways, roaming) are added where they help. Every
+candidate that is not chosen is reported with the reason.
 """
 
 from __future__ import annotations
@@ -87,10 +87,13 @@ def recommend(
     for o in options:
         n_combos *= len(o)
 
-    def score(plan: list[Intervention], s: set[str]) -> tuple[tuple[int, ...], int, float]:
+    def score(
+        plan: list[Intervention], s: set[str]
+    ) -> tuple[tuple[int, ...], int, tuple[bool, ...], float]:
         scarce_used = sum(1 for p in plan if p.scarce)
         eta = max((p.eta_min for p in plan if p.scarce), default=0.0)
-        return (_vector(s, needs), -scarce_used, -eta)
+        in_order = tuple(p.need.id in s for p in needs)  # equal counts: higher-ranked first
+        return (_vector(s, needs), -scarce_used, in_order, -eta)
 
     best_plan: list[Intervention] = list(non_scarce)
     best_served = served(best_plan)
@@ -133,7 +136,7 @@ def recommend(
         marginal = sorted(best_served - without, key=lambda nid: tier_of.get(nid, 9))
         tiers = sorted({tier_of[n] for n in marginal})
         rationale = (
-            f"Carries {len(marginal)} held session(s), highest tier T{tiers[0]}"
+            f"Serves {len(marginal)} known need(s), highest tier T{tiers[0]}"
             if tiers
             else "Supports other plan items"
         )

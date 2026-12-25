@@ -2,12 +2,16 @@
 
 The clock advances in one-minute ticks. Each tick:
 
-1. releases the scenario events due (sessions are intercepted and held at the gateway;
-   telemetry changes the network);
-2. runs the AI stages on whatever is pending: transcription, interpretation, synthesis;
-3. ranks every open session with the priority policy;
-4. lets the gateway admit held sessions in that order as capacity allows;
-5. re-plans capacity interventions for sessions the network cannot carry at all.
+1. releases the scenario events due (telemetry changes the network; sessions are intercepted
+   and held at the gateway, but only if some working network can carry them: nobody is heard
+   from an area without a path);
+2. carries questions into areas without service and collects the answers (`outreach.py`);
+3. runs the AI stages on whatever is pending: transcription, interpretation, synthesis;
+4. ranks every open session with the priority policy;
+5. lets the gateway admit held sessions, or call people back, in that order as capacity
+   allows;
+6. re-plans interventions: paths for questions, drone flights over silent areas, and call
+   capacity for sessions, silent facilities and silent areas the network cannot serve.
 
 Interventions are approved by an operator (`approve` / `reject`) or, with `auto_approve`, by
 the engine in plan order. With `compare`, baseline gateways (first come first served, and no
@@ -21,6 +25,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, field
 
+from lifeline.ai.correlator import resolve_zone
 from lifeline.ai.intelligence import IntelligenceEngine
 from lifeline.ai.interpreter import Interpreter
 from lifeline.ai.transcriber import Transcriber
@@ -28,15 +33,21 @@ from lifeline.ingestion.registry import ingest
 from lifeline.models import (
     Actor,
     Asset,
+    AssetKind,
     AssetStatus,
     CommNeed,
     Communication,
     EvidenceRef,
     Intervention,
+    NetworkFamily,
     NetworkSnapshot,
+    PlanItem,
+    Precondition,
     PrioritizedNeed,
     Recommendation,
     Scenario,
+    Service,
+    SessionKind,
     SessionSpec,
     SourceRole,
     TelemetryEvent,
@@ -48,13 +59,21 @@ from lifeline.models import (
 from lifeline.optimization.admission import AdmissionController, AdmissionEvent
 from lifeline.optimization.allocator import recommend
 from lifeline.optimization.flow import session_demand, with_allocation
-from lifeline.optimization.interventions import apply, generate
-from lifeline.optimization.network import analyse, need_served
+from lifeline.optimization.interventions import apply, generate, generate_reach
+from lifeline.optimization.network import analyse, covers, need_served, power_problem
+from lifeline.optimization.outreach import (
+    Outreach,
+    ReachPath,
+    dark_zones,
+    reach_paths,
+)
 from lifeline.optimization.prioritizer import prioritize
+from lifeline.optimization.sweep import BATTERY_SWAP_MIN, LAUNCH_MIN, Sweep, plan_sweep
 
 TICK_MIN = 1.0
 TAIL_MIN = 30.0  # keep the clock running this long after the last scenario event
 BASELINE_SEEDS = 8
+LATE_REPLY_SHARE = 0.1  # people asked by text who may still answer: worth another flight
 
 
 @dataclass
@@ -62,6 +81,16 @@ class Pending:
     intervention: Intervention
     approved_t: float
     activate_t: float
+
+
+@dataclass
+class Flight:
+    sweep: Sweep
+    launched_t: float
+
+    @property
+    def back_t(self) -> float:
+        return self.launched_t + self.sweep.back
 
 
 @dataclass
@@ -99,6 +128,28 @@ class Engine:
         self.last_admissions: list[AdmissionEvent] = []
         self._tier_view: dict[str, int] = {}
         self._ranked: list[PrioritizedNeed] = []
+        # every session as it really happened, heard or not: what the baselines see
+        self.actual: dict[str, SessionSpec] = {}
+        self.outreach = Outreach(self.zones)
+        self.paths: list[ReachPath] = []
+        self.flights: list[Flight] = []
+        self._drone_ready: dict[str, float] = {}
+        self._sweep_plans: dict[str, Sweep] = {}
+        self._flight_no = 0
+        self.ever_dark: set[str] = set()
+        self._lines: list[tuple[Communication, str]] = []  # facility, rescue and mesh lines
+        for ev in self.scenario.events:
+            item = ingest(ev)
+            if not isinstance(item, Communication):
+                continue
+            zone = resolve_zone(item.model_copy(update={"text": ""}), self.scenario) or ""
+            if item.kind == SessionKind.CALLBACK:
+                self.outreach.register(item, zone, item.t)
+            elif item.family == NetworkFamily.MESH or item.source_role in (
+                SourceRole.FACILITY,
+                SourceRole.RESPONDER,
+            ):
+                self._lines.append((item, zone))
         self.log(0, "system", f"Scenario loaded: {self.scenario.meta.name}.")
         self.recompute()
 
@@ -124,6 +175,7 @@ class Engine:
         if not self.events_done:
             return False
         idle = not self.gateway.held() and not self.pending and not self.intel.status.backlog
+        idle = idle and not any(d.t_need <= self.t for d in self.outreach.silent())
         return idle or self.t >= self.end_t
 
     @property
@@ -170,18 +222,22 @@ class Engine:
         target = self.t + TICK_MIN if self.started else 0.0
         self.started = True
         self._advance_clock(target)
-        due = [e for e in self.scenario.events if prev < e.t <= target]
-        self.last_event_ids = [str(e.payload["id"]) for e in due]
+        items = [ingest(e) for e in self.scenario.events if prev < e.t <= target]
+        self.last_event_ids = []
         new_telemetry: list[str] = []
-        for ev in due:
-            item = ingest(ev)
-            if isinstance(item, Communication):
-                self._intercept(item)
-            else:
+        for item in items:
+            if isinstance(item, TelemetryEvent):
                 self.telemetry.append(item)
                 self._apply_telemetry(item)
                 new_telemetry.append(item.id)
+                self.last_event_ids.append(item.id)
                 self.log(target, "telemetry", item.note or f"{item.asset_id}: {item.changes}")
+        snap = analyse(self.assets, self.zones, self.dpp)
+        self.ever_dark |= dark_zones(snap)
+        for item in items:
+            if isinstance(item, Communication):
+                self._attempt(item, snap)
+        self._reach(target, target - prev if prev >= 0 else 0.0, snap)
         self.intel.transcribe(target, self.comms)
         self.intel.interpret(target, self.comms)
         for ch in self.intel.synthesize(target, self.comms, self.telemetry, new_telemetry):
@@ -195,18 +251,77 @@ class Engine:
         while not self.finished:
             self.step()
 
-    def _intercept(self, comm: Communication) -> None:
-        c = self.intel.intercept(comm)
-        self.comms[c.id] = c
-        self.specs[c.id] = SessionSpec(
+    @staticmethod
+    def _spec(c: Communication, zone_id: str | None) -> SessionSpec:
+        return SessionSpec(
             id=c.id,
             t_arrival=c.t,
             family=c.family,
             service=c.service,
-            zone_id=self.intel.comm_zone.get(c.id),
+            zone_id=zone_id,
             demand=session_demand(c.service, facility=c.source_role == SourceRole.FACILITY),
             duration_min=c.duration_min,
+            t_need=c.t_need,
         )
+
+    def _attempt(self, comm: Communication, snap: NetworkSnapshot) -> None:
+        """Someone needs the network now. Lifeline only learns of it if a path exists."""
+        zone = resolve_zone(comm.model_copy(update={"text": ""}), self.scenario) or ""
+        safe = comm.contact and comm.contact.popup and comm.contact.popup.choice == 4
+        if not safe:
+            self.actual[comm.id] = self._spec(comm, zone)
+        if comm.kind == SessionKind.CALLBACK:
+            return  # registered from the start: the line is known, the need is not
+        zs = snap.zones[zone]
+        reachable = {
+            NetworkFamily.CELLULAR: zs.capacity,
+            NetworkFamily.TETRA: zs.channels["tetra"],
+            NetworkFamily.MESH: zs.channels["mesh"],
+            NetworkFamily.SATELLITE: 1.0,
+        }[comm.family]
+        if reachable > 0:
+            self._intercept(comm)
+        else:
+            self.outreach.register(comm, zone, comm.t)
+
+    def _reach(self, t: float, dt: float, snap: NetworkSnapshot) -> None:
+        """Carry questions into areas without service; open a session for everyone heard."""
+        self.paths = reach_paths(self.assets, self.zones, snap, self.drones_over())
+        if not self.outreach.devices and not self.ever_dark:
+            return
+        for ev in self.outreach.tick(t, dt, self.paths, snap):
+            d = self.outreach.devices[ev.device_id]
+            via = f" via {ev.via}" if ev.via else ""
+            if ev.kind in ("popup", "text"):
+                what = "Pop-up shown to" if ev.kind == "popup" else "Text sent to"
+                self.log(t, "outreach", f"{what} {ev.device_id}{via}", [ev.device_id])
+            elif ev.kind == "safe":
+                self.log(t, "outreach", f"{ev.device_id} answered: safe", [ev.device_id])
+            else:
+                comm = d.comm.model_copy(update={"t": t, "t_need": d.t_need})
+                if ev.device_id in self.specs:  # seen calling before; the words arrive now
+                    old = self.comms[ev.device_id]
+                    self.comms[ev.device_id] = self.intel.intercept(
+                        comm.model_copy(update={"t": old.t})
+                    )
+                    self.last_event_ids.append(ev.device_id)
+                else:
+                    self._intercept(comm)
+
+    def drones_over(self) -> dict[str, str]:
+        """Drone id -> zone it is hovering over now."""
+        out = {}
+        for f in self.flights:
+            zone = f.sweep.zone_at(self.t - f.launched_t)
+            if zone:
+                out[f.sweep.drone_id] = zone
+        return out
+
+    def _intercept(self, comm: Communication) -> None:
+        c = self.intel.intercept(comm)
+        self.comms[c.id] = c
+        self.specs[c.id] = self._spec(c, self.intel.comm_zone.get(c.id))
+        self.last_event_ids.append(c.id)
         self.log(
             c.t,
             "comm",
@@ -264,7 +379,11 @@ class Engine:
                 id=sid,
                 who=f"{c.source_role.value} via {c.channel.value.replace('_', ' ')}",
                 zone_id=sp.zone_id,
-                purpose="awaiting transcription" if c.awaiting_transcript else "awaiting analysis",
+                purpose="awaiting transcription"
+                if c.awaiting_transcript
+                else "asked what is wrong; no answer yet"
+                if c.awaiting_answer
+                else "awaiting analysis",
                 service=c.service,
                 family=c.family,
                 category=category,  # type: ignore[arg-type]
@@ -298,6 +417,57 @@ class Engine:
     def needs(self) -> list[CommNeed]:
         return [self.need_for(s) for s in self.open_ids]
 
+    def silent_needs(self) -> list[CommNeed]:
+        """What the operator knows about those it cannot hear: which facility and rescue lines
+        dropped off, and how many people live where nothing works. Planning uses these; they
+        hold no place in the queue."""
+        snap = analyse(self.assets, self.zones, self.dpp)
+        names = {z.id: z.name for z in self.zones}
+        out = []
+        for comm, zone in self._lines:
+            if comm.id in self.specs or not zone:
+                continue
+            zs = snap.zones[zone]
+            alive = (
+                zs.capacity
+                if comm.family == NetworkFamily.CELLULAR
+                else zs.channels.get(comm.family.value, 1.0)
+            )
+            if alive > 0:
+                continue
+            category = {
+                SourceRole.FACILITY: "critical_facility",
+                SourceRole.RESPONDER: "emergency_operation",
+            }.get(comm.source_role, "population")
+            out.append(
+                CommNeed(
+                    id=f"line:{comm.id}",
+                    who=f"silent {comm.source_role.value} line in {names[zone]}",
+                    zone_id=zone,
+                    purpose="line dropped off; no contact",
+                    service=comm.service,
+                    family=comm.family,
+                    category=category,  # type: ignore[arg-type]
+                    demand=session_demand(
+                        comm.service, facility=comm.source_role == SourceRole.FACILITY
+                    ),
+                )
+            )
+        for z in self.zones:
+            if z.id in dark_zones(snap) and z.population > 0:
+                out.append(
+                    CommNeed(
+                        id=f"area:{z.id}",
+                        who=f"about {z.population:,} people without service in {z.name}",
+                        zone_id=z.id,
+                        purpose="area without service",
+                        service=Service.VOICE,
+                        category="population",
+                        people_max=z.population,
+                    )
+                )
+        return out
+
     def _prioritize(
         self,
         needs: list[CommNeed],
@@ -320,7 +490,7 @@ class Engine:
 
     def _rank(self) -> None:
         self.snapshot: NetworkSnapshot = analyse(self.assets, self.zones, self.dpp)
-        self._ranked = self._prioritize(self.needs(), self.snapshot)
+        self._ranked = self._prioritize([*self.needs(), *self.silent_needs()], self.snapshot)
 
     def _admit(self) -> None:
         ranked = [p.need.id for p in self._ranked]
@@ -329,9 +499,12 @@ class Engine:
         args = (ranked, tiers, self.assets, self.zones, self.snapshot, self.dpp)
         self.last_admissions = self.gateway.tick(self.t, specs, *args)
         for b in self.baselines:
-            b.tick(self.t, specs, *args)
+            b.tick(self.t, list(self.actual.values()), *args)
         for ev in self.last_admissions:
             if ev.kind == "connected":
+                device = self.outreach.devices.get(ev.session_id)
+                if device and device.status in ("popup", "text"):
+                    device.status, device.heard_t = "heard", self.t  # talking now: stop asking
                 self.log(
                     self.t,
                     "admission",
@@ -361,15 +534,18 @@ class Engine:
             ),
         )
 
-    def projected(self) -> list[Asset]:
+    def projected(self, skip: Pending | None = None) -> list[Asset]:
         a = self.assets
         for p in self.pending:
+            if p is skip:
+                continue
             a = apply(p.intervention, a, self.zones)
         return a
 
     def _plan(self) -> None:
-        needs = self._queue_order(self.needs())
-        pa = self.projected()
+        needs = self._queue_order([*self.needs(), *self.silent_needs()])
+        turn = self._redirectable()
+        pa = self.projected(skip=turn)
         snap = analyse(self.assets, self.zones, self.dpp)
         self.snapshot = with_allocation(snap, self.assets, self.zones, needs)
         proj_snap = with_allocation(analyse(pa, self.zones, self.dpp), pa, self.zones, needs)
@@ -377,14 +553,31 @@ class Engine:
         for n in needs:
             if not need_served(n, self.snapshot) and need_served(n, proj_snap):
                 planned[n.id] = [p.intervention.label for p in self.pending]
-        self.priorities: list[PrioritizedNeed] = self._prioritize(needs, self.snapshot, planned)
+        everything = self._prioritize(needs, self.snapshot, planned)
+        self.priorities: list[PrioritizedNeed] = [p for p in everything if p.need.id in self.specs]
         proj_priorities = self._prioritize(needs, proj_snap)
-        candidates = generate(self.zones, pa, proj_snap, needs)
-        committed = {r for p in self.pending for r in p.intervention.scarce}
+        candidates = generate(
+            self.zones,
+            pa,
+            proj_snap,
+            needs,
+            self._movable(),
+            {turn.intervention.asset_ids[0]: self.t - turn.approved_t} if turn else None,
+        )
+        committed = {r for p in self.pending if p is not turn for r in p.intervention.scarce}
         candidates = [c for c in candidates if not set(c.scarce) & committed]
         self.recommendation: Recommendation = recommend(
             candidates, pa, self.zones, proj_priorities, self.dpp, self.rejected_ids
         )
+        if turn:  # carrying on as before is not a new decision
+            same = turn.intervention.target_zone
+            unit = turn.intervention.asset_ids[0]
+            self.recommendation.plan = [
+                i
+                for i in self.recommendation.plan
+                if not (unit in i.intervention.asset_ids and i.intervention.target_zone == same)
+            ]
+        self.recommendation.plan[:0] = self._reach_plan(pa, proj_snap)
         for p in self.priorities:
             old = self._tier_view.get(p.need.id)
             if old != p.tier:
@@ -396,6 +589,108 @@ class Engine:
                     [p.need.id],
                 )
                 self._tier_view[p.need.id] = p.tier
+
+    def _movable(self) -> dict[str, set[str]]:
+        """Deployed mobile base stations with no urgent work left where they stand -> the areas
+        where urgent people have no service."""
+        st = self.gateway.states
+        urgent = [
+            self.specs[p.need.id].zone_id
+            for p in self._ranked
+            if p.tier <= 2 and p.need.id in st and st[p.need.id].state == "held"
+        ]
+        if not urgent:
+            return {}
+        targets = {z for z in urgent if z}
+        busy = {self.specs[s].zone_id for s in self.connected_ids} | set(urgent)
+        return {
+            a.id: targets
+            for a in self.assets
+            if a.kind == AssetKind.MOBILE_BS
+            and a.status == AssetStatus.UP
+            and not any(z.id in busy for z in self.zones if covers(a, z))
+        }
+
+    def _redirectable(self) -> Pending | None:
+        """A mobile base station on the road to an area with no known life at risk, while
+        people elsewhere have since answered that theirs is."""
+        st = self.gateway.states
+        planned = with_allocation(
+            analyse(self.projected(), self.zones, self.dpp),
+            self.projected(),
+            self.zones,
+            self._queue_order(self.needs()),
+        )
+        t1 = [
+            p.need
+            for p in self._ranked
+            if p.tier == 1 and p.need.id in st and st[p.need.id].state == "held"
+        ]
+        if all(need_served(n, planned) for n in t1):
+            return None
+        return next(
+            (
+                p
+                for p in self.pending
+                if p.intervention.kind == "deploy_mobile_bs"
+                and p.activate_t - self.t > 5
+                and not any(n.zone_id == p.intervention.target_zone for n in t1)
+            ),
+            None,
+        )
+
+    def _reach_plan(self, assets: list[Asset], snap: NetworkSnapshot) -> list[PlanItem]:
+        """Paths for questions into areas that will still be without service."""
+        dark = dark_zones(snap)
+        names = {z.id: z.name for z in self.zones}
+        items = [
+            PlanItem(intervention=iv, needs_served=[], rationale="Lets silent people be asked")
+            for iv in generate_reach(self.zones, assets, snap, dark)
+            if iv.id not in self.rejected_ids
+        ]
+        aloft = {f.sweep.drone_id for f in self.flights if self.t < f.back_t}
+        busy = aloft | {a for p in self.pending for a in p.intervention.asset_ids}
+        waiting = {
+            zid: cov.people * (1 - cov.strong) + LATE_REPLY_SHARE * cov.people * cov.strong
+            for zid, cov in self.outreach.coverage.items()
+            if zid in dark
+        }
+        for d in assets:
+            if d.kind != AssetKind.DRONE_CELL or d.id in busy or power_problem(d):
+                continue
+            if self._drone_ready.get(d.id, 0.0) > self.t:
+                continue
+            iv_id = f"SWEEP-{d.id}-{self._flight_no}"
+            sweep = None if iv_id in self.rejected_ids else plan_sweep(d, self.zones, waiting)
+            if sweep is None:
+                continue
+            self._sweep_plans[iv_id] = sweep
+            route = " → ".join(names[s.zone_id] for s in sweep.stops)
+            later = ", ".join(names[z] for z in sweep.skipped)
+            items.append(
+                PlanItem(
+                    intervention=Intervention(
+                        id=iv_id,
+                        kind="drone_sweep",
+                        label=f"Fly {d.name} over the silent areas",
+                        target_zone=sweep.stops[0].zone_id,
+                        asset_ids=[d.id],
+                        services=[Service.TEXT],
+                        eta_min=LAUNCH_MIN,
+                        preconditions=[
+                            Precondition(
+                                name="battery",
+                                ok=True,
+                                detail=f"{sweep.back:.0f} of {d.endurance_min:.0f} min",
+                            )
+                        ],
+                        effect=f"Route: {route}" + (f"; next flight: {later}" if later else ""),
+                    ),
+                    needs_served=[],
+                    rationale="Route with the fewest person-minutes of silence",
+                )
+            )
+        return items
 
     def recompute(self) -> None:
         """Re-rank and re-plan without advancing the clock (after a decision)."""
@@ -409,7 +704,7 @@ class Engine:
         if not self.auto_approve:
             return
         tiers = {p.need.id: p for p in self.priorities}
-        for _ in range(10):
+        for _ in range(20):
             plan = [
                 i for i in self.recommendation.plan if i.intervention.id not in self.rejected_ids
             ]
@@ -447,7 +742,15 @@ class Engine:
             actor=actor,
         )
         p = Pending(iv, self.t, self.t + iv.eta_min)
-        if iv.eta_min <= 5:
+        if iv.kind == "deploy_mobile_bs":
+            self.pending = [  # a redirected unit no longer goes where it was going
+                x for x in self.pending if x.intervention.asset_ids != iv.asset_ids
+            ]
+            unit = next(a for a in self.assets if a.id == iv.asset_ids[0])
+            unit.status = AssetStatus.STANDBY  # a unit that moves on is off air while driving
+        if iv.kind == "drone_sweep":
+            self._flight_no += 1
+        if iv.eta_min <= 5 and iv.kind != "drone_sweep":
             self._activate(p)
         else:
             self.pending.append(p)
@@ -463,6 +766,21 @@ class Engine:
         self.recompute()
 
     def _activate(self, p: Pending) -> None:
+        if p.intervention.kind == "drone_sweep":
+            sweep = self._sweep_plans[p.intervention.id]
+            flight = Flight(sweep, p.activate_t)
+            self.flights.append(flight)
+            self._drone_ready[sweep.drone_id] = flight.back_t + BATTERY_SWAP_MIN
+            self.pending.remove(p)
+            self.applied.append(p.intervention)
+            self.log(
+                self.t,
+                "outcome",
+                p.intervention.label,
+                [p.intervention.id],
+                detail=f"{p.intervention.effect}; back in {sweep.back:.0f} min",
+            )
+            return
         needs = self._queue_order(self.needs())
 
         def routable(assets: list[Asset]) -> tuple[NetworkSnapshot, set[str]]:
@@ -481,7 +799,9 @@ class Engine:
         delta = ""
         if z in before.zones:
             delta = f"{zname}: {before.zones[z].state.value} → {after.zones[z].state.value}"
-        newly = sorted(ok_after - ok_before)
+        newly = sorted(s for s in ok_after - ok_before if s in self.specs)
+        if p.intervention.kind in ("open_satellite_text", "extend_text_range"):
+            delta = p.intervention.effect
         self.log(
             self.t,
             "outcome",

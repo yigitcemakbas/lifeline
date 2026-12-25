@@ -28,7 +28,15 @@ from lifeline.optimization.network import (
 )
 from lifeline.optimization.routing import DETOUR, SPEED_KMH, RoadNetwork
 
-SETUP_MIN = {"deploy_mobile_bs": 20.0, "activate_satellite": 10.0, "satellite_backhaul": 25.0}
+SETUP_MIN = {
+    "deploy_mobile_bs": 20.0,
+    "activate_satellite": 10.0,
+    "satellite_backhaul": 25.0,
+    "open_roaming": 15.0,
+    "open_satellite_text": 3.0,
+    "extend_text_range": 2.0,
+}
+EDGE_RANGE_M = 6000.0  # a text gets through roughly this far from a full-power station
 BRIDGE_RANGE_M = 3000.0
 SAT_RELOCATE_RANGE_M = 6000.0
 VOICE_DATA = [Service.VOICE, Service.DATA, Service.TEXT]
@@ -43,8 +51,13 @@ def generate(
     assets: list[Asset],
     snap: NetworkSnapshot,
     needs: list[CommNeed],
+    movable: dict[str, set[str]] | None = None,
+    driving: dict[str, float] | None = None,
 ) -> list[Intervention]:
-    """Candidates for the zones where some intercepted session cannot be carried."""
+    """Candidates for the zones where some session cannot be carried. `movable`: mobile base
+    stations already deployed whose area has no urgent work left -> the areas that need them.
+    `driving`: units on the road that may be redirected -> minutes already driven (assumed
+    lost: the new route is counted from the depot)."""
     by_id = {a.id: a for a in assets}
     zmap = {z.id: z for z in zones}
     unserved = [n for n in needs if n.zone_id in zmap and not need_served(n, snap)]
@@ -212,17 +225,23 @@ def generate(
 
     # 5. mobile base station deployment
     for u in assets:
-        if u.kind != AssetKind.MOBILE_BS or u.status != AssetStatus.STANDBY:
+        targets = (movable or {}).get(u.id)
+        redeploy = targets is not None and u.status == AssetStatus.UP
+        if u.kind != AssetKind.MOBILE_BS or not (u.status == AssetStatus.STANDBY or redeploy):
             continue
         for zid in need_zones:
             z = zmap[zid]
+            if covers(u, z) or (targets is not None and zid not in targets):
+                continue
             route, route_txt = roads.route(u.lat, u.lon, zid, u.depot or u.name)
-            drive = route.minutes if route else 0.0
+            lost = (driving or {}).get(u.id)
+            drive = (route.minutes if route else 0.0) + (lost or 0.0)
+            verb = "Move" if redeploy else "Deploy" if lost is None else "Redirect"
             out.append(
                 Intervention(
                     id=f"MBS-{u.id}-{zid}",
                     kind="deploy_mobile_bs",
-                    label=f"Deploy {u.name} to {z.name}",
+                    label=f"{verb} {u.name} to {z.name}",
                     target_zone=zid,
                     asset_ids=[u.id],
                     scarce=[u.id],
@@ -238,7 +257,33 @@ def generate(
                 )
             )
 
-    # 6. portable TETRA repeaters for responder radio gaps
+    # 6. another operator's station, once roaming is opened
+    for p in assets:
+        if not p.partner or p.status != AssetStatus.STANDBY:
+            continue
+        pzones = [z for z in zones if covers(p, z)]
+        if not any(z.id in need_zones for z in pzones):
+            continue
+        pp = power_problem(p)
+        out.append(
+            Intervention(
+                id=f"ROAM-{p.id}",
+                kind="open_roaming",
+                label=f"Open emergency roaming on {p.name}",
+                target_zone=next(z.id for z in pzones if z.id in need_zones),
+                asset_ids=[p.id],
+                services=VOICE_DATA,
+                capacity_added=p.capacity,
+                eta_min=SETUP_MIN["open_roaming"],
+                preconditions=[
+                    _pc("roaming agreement", True, "partner operator"),
+                    _pc("station power", pp is None, pp or "powered"),
+                ],
+                effect=f"Phones in {', '.join(z.name for z in pzones)} can use {p.name}.",
+            )
+        )
+
+    # 7. portable TETRA repeaters for responder radio gaps
     radio_zones = zones_of(NetworkFamily.TETRA)
     for r in assets:
         if r.kind != AssetKind.TETRA_SITE or r.status != AssetStatus.STANDBY:
@@ -270,6 +315,65 @@ def generate(
                     effect=f"Responder radio coverage in {z.name}.",
                 )
             )
+    return out
+
+
+def generate_reach(
+    zones: list[Zone],
+    assets: list[Asset],
+    snap: NetworkSnapshot,
+    dark: set[str],
+) -> list[Intervention]:
+    """Ways to get a question (not a call) into dark zones. None uses a scarce resource, so
+    every feasible one that adds reach is worth doing; drone flights are planned separately
+    (`sweep.py`)."""
+    out: list[Intervention] = []
+    names = {z.id: z.name for z in zones}
+    for s in assets:
+        if s.kind == AssetKind.SAT_DIRECT and s.status == AssetStatus.STANDBY and dark:
+            out.append(
+                Intervention(
+                    id=f"SATTEXT-{s.id}",
+                    kind="open_satellite_text",
+                    label=f"Open satellite text to phones ({s.name})",
+                    target_zone=min(dark),
+                    asset_ids=[s.id],
+                    services=[Service.TEXT],
+                    eta_min=SETUP_MIN["open_satellite_text"],
+                    preconditions=[_pc("service agreement", True, "satellite operator")],
+                    effect="Newer phones with a view of the sky can be asked, and can answer.",
+                )
+            )
+    usable = [a for a in assets if a.kind == AssetKind.CELL_TOWER and a.id in snap.usable_assets]
+    for zid in sorted(dark):
+        z = next(z for z in zones if z.id == zid)
+        if any(zid in a.text_zones for a in usable):
+            continue
+        near = min(
+            ((distance_m(a.lat, a.lon, z.lat, z.lon), a.id, a) for a in usable), default=None
+        )
+        if near is None or near[0] > EDGE_RANGE_M:
+            continue
+        d, _, a = near
+        out.append(
+            Intervention(
+                id=f"EDGE-{a.id}-{zid}",
+                kind="extend_text_range",
+                label=f"Raise {a.name} to full power towards {names[zid]}",
+                target_zone=zid,
+                asset_ids=[a.id],
+                services=[Service.TEXT],
+                eta_min=SETUP_MIN["extend_text_range"],
+                preconditions=[
+                    _pc(
+                        "within text range",
+                        True,
+                        f"{d / 1000:.1f} km (max {EDGE_RANGE_M / 1000:.0f} km)",
+                    )
+                ],
+                effect=f"Phones at the edge of {names[zid]} can be asked by text.",
+            )
+        )
     return out
 
 
@@ -318,6 +422,14 @@ def apply(iv: Intervention, assets: list[Asset], zones: list[Zone]) -> list[Asse
         u.status, u.lat, u.lon = AssetStatus.UP, z.lat, z.lon
         u.coverage_zones = [z.id]
         u.links = [core]
+    elif iv.kind == "open_roaming":
+        p = by_id[iv.asset_ids[0]]
+        p.status = AssetStatus.UP
+        p.links = [core]
+    elif iv.kind == "open_satellite_text":
+        by_id[iv.asset_ids[0]].status = AssetStatus.UP
+    elif iv.kind == "extend_text_range":
+        by_id[iv.asset_ids[0]].text_zones.append(iv.target_zone)
     elif iv.kind == "tetra_relay":
         r = by_id[iv.asset_ids[0]]
         z = zmap[iv.target_zone]

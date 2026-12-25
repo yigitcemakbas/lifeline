@@ -11,6 +11,7 @@ from lifeline.ingestion.base import ChannelAdapter
 from lifeline.models import (
     Channel,
     Communication,
+    Contact,
     NetworkFamily,
     ScenarioEvent,
     Service,
@@ -26,6 +27,7 @@ KIND_SERVICE = {
     SessionKind.DATA: Service.DATA,
     SessionKind.RADIO: Service.RESPONDER_RADIO,
     SessionKind.MESSAGE: Service.TEXT,
+    SessionKind.CALLBACK: Service.VOICE,
 }
 DEFAULT_DURATION_MIN = {  # holding time once connected
     SessionKind.CALL: 3.0,
@@ -33,6 +35,7 @@ DEFAULT_DURATION_MIN = {  # holding time once connected
     SessionKind.DATA: 0.0,
     SessionKind.RADIO: 1.0,
     SessionKind.MESSAGE: 0.0,
+    SessionKind.CALLBACK: 3.0,
 }
 
 
@@ -59,7 +62,10 @@ class SessionAdapter(ChannelAdapter):
         text = str(p.get("text", ""))
         if kind in AUDIO_KINDS and not audio:
             raise AdapterError(f"{eid}: {kind.value} sessions arrive as audio ('audio' missing)")
-        if kind not in AUDIO_KINDS and not text:
+        callback = kind == SessionKind.CALLBACK
+        if callback and (text or audio):
+            raise AdapterError(f"{eid}: callback words arrive as answers ('contact'), not 'text'")
+        if kind not in AUDIO_KINDS and not callback and not text:
             raise AdapterError(f"{eid}: {kind.value} sessions need 'text'")
         duration = p.get("duration_min", DEFAULT_DURATION_MIN[kind])
         return Communication(
@@ -80,14 +86,15 @@ class SessionAdapter(ChannelAdapter):
             text="" if audio else text,
             duration_min=_opt_float(duration),
             delivery_status=str(p.get("delivery_status", "intercepted")),
+            contact=Contact.model_validate(p.get("contact", {})) if callback else None,
         )
 
 
 class CellularAdapter(SessionAdapter):
     channel = Channel.CELLULAR
-    label = "Cellular 4G/5G (voice calls, SMS)"
+    label = "Cellular 4G/5G (voice calls, SMS, callbacks)"
     family = NetworkFamily.CELLULAR
-    kinds = (SessionKind.CALL, SessionKind.SMS)
+    kinds = (SessionKind.CALL, SessionKind.SMS, SessionKind.CALLBACK)
 
 
 class CitizenAppAdapter(SessionAdapter):

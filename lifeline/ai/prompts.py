@@ -24,6 +24,10 @@ sessions the network carries first.
 You receive a batch of intercepted sessions. Calls and radio transmissions are automatic
 speech-recognition transcripts: they can misspell names and places; quote them exactly as
 written. Return exactly one item per session, with comm_id set to the session id.
+Sessions of kind "callback" are answers from people whose calls could not get through. They
+were asked "Do you need help?" and may have tapped a choice ("Tapped 1: ...") and typed a few
+words. The words outweigh the choice: people tap the wrong thing or exaggerate. With a choice
+and no words, take the choice at face value and list what is missing.
 
 {GROUND_RULES}
 Field guidance (per session):

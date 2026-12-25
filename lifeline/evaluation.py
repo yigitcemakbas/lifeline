@@ -8,6 +8,9 @@ Three admission policies run on the same network with the same traffic (see
 * `uncontrolled`: no gateway, how a congested network behaves today (blocked callers retry and
   every waiting attempt has the same chance). Averaged over seeds.
 
+Nobody is heard from an area without service until some path exists, under any policy. Waits
+count from the moment help was needed, not from when Lifeline learned of it.
+
 Two experiments:
 
 1. Scenario replay. Each scenario runs with its recorded AI outputs (real Whisper and Groq
@@ -51,7 +54,12 @@ POLICY_TITLES = {
     "arrival": "First come, first served",
     "uncontrolled": "No gateway (today)",
 }
-GROUPS = {"Life safety": (1,), "Facility and operations": (2,), "Routine": (4, 5)}
+GROUPS = {
+    "Life safety": (1,),
+    "Facility and operations": (2,),
+    "Unclear or not read": (3,),  # never answered, doubtful, or connected before answering
+    "Routine": (4, 5),
+}
 SEEDS = 20  # uncontrolled baseline seeds per scenario
 QUICK_MIN = 2.0  # "connected within" threshold
 
@@ -96,12 +104,24 @@ def _waits() -> dict[str, Waits]:
 
 
 @dataclass
+class HeardResult:
+    """When one person from an area without service was first heard."""
+
+    session_id: str
+    tier: int | None
+    need_t: float
+    heard_t: float | None  # with outreach
+    service_t: float | None  # when calls first worked there: the earliest without outreach
+
+
+@dataclass
 class ScenarioResult:
     scenario_id: str
     name: str
     groups: dict[str, dict[str, Waits]] = field(
         default_factory=lambda: {g: _waits() for g in GROUPS}
     )
+    heard: list[HeardResult] = field(default_factory=list)
 
 
 def group_of(tier: int) -> str | None:
@@ -113,11 +133,16 @@ def controller_waits(engine: Engine) -> dict[Policy, dict[str, float]]:
     out: dict[Policy, dict[str, float]] = {"lifeline": {}, "arrival": {}, "uncontrolled": {}}
     seeds = [b for b in engine.baselines if b.policy == "uncontrolled"]
     arrival = next((b for b in engine.baselines if b.policy == "arrival"), None)
-    for sid in engine.gateway.states:
-        out["lifeline"][sid] = engine.gateway.wait(sid, engine.t)
-        if arrival:
+    for sid, spec in engine.actual.items():
+        # someone Lifeline has not heard yet is still waiting
+        out["lifeline"][sid] = (
+            engine.gateway.wait(sid, engine.t)
+            if sid in engine.gateway.states
+            else max(0.0, engine.t - spec.t_arrival)
+        )
+        if arrival and sid in arrival.states:
             out["arrival"][sid] = arrival.wait(sid, engine.t)
-        if seeds:
+        if seeds and sid in seeds[0].states:
             out["uncontrolled"][sid] = statistics.fmean(b.wait(sid, engine.t) for b in seeds)
     return out
 
@@ -138,8 +163,12 @@ def recorded_engine(scenario: Scenario, seeds: int = SEEDS) -> Engine:
 
 
 def evaluate_scenario(engine: Engine) -> ScenarioResult:
+    service: dict[str, float] = {}
     while engine.t < engine.end_t:
         engine.step()
+        for z, s in engine.snapshot.zones.items():
+            if s.capacity > 0:
+                service.setdefault(z, engine.t)
     result = ScenarioResult(engine.scenario.meta.id, engine.scenario.meta.name)
     waits = controller_waits(engine)
     for sid, tier in engine.tiers.items():
@@ -148,6 +177,11 @@ def evaluate_scenario(engine: Engine) -> ScenarioResult:
             continue
         for policy in POLICIES:
             result.groups[g][policy].add(waits[policy][sid])
+    result.heard = [
+        HeardResult(sid, engine.tiers.get(sid), d.t_need, d.heard_t, service.get(d.zone_id))
+        for sid, d in engine.outreach.devices.items()
+        if d.asks and d.status != "safe" and sid in engine.actual
+    ]
     return result
 
 
@@ -250,6 +284,21 @@ def report(results: list[ScenarioResult], sweep: dict[float, dict[str, Waits]]) 
             if n:
                 cells = " | ".join(_cell(waits[p]) for p in POLICIES)
                 lines.append(f"| {r.name}: {g.lower()} ({n}) | {cells} |")
+    for r in results:
+        t1 = [h for h in r.heard if h.tier == 1]
+        if not t1:
+            continue
+        with_o = [h.heard_t - h.need_t for h in t1 if h.heard_t is not None]
+        without = [max(h.service_t, h.need_t) - h.need_t for h in t1 if h.service_t is not None]
+        lines += [
+            "",
+            f"{r.name}: time until the {len(t1)} life-safety callers were heard",
+            "",
+            "| | Lifeline asks | Waiting for service to return |",
+            "|---|---|---|",
+            f"| mean | {statistics.fmean(with_o):.0f} min | {statistics.fmean(without):.0f} min |",
+            f"| slowest | {max(with_o):.0f} min | {max(without):.0f} min |",
+        ]
     lines += [
         "",
         f"Load sweep: life-safety mean wait / 90th percentile ({SWEEP_TRIALS} trials per load)",

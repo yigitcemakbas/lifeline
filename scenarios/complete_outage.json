@@ -1,0 +1,961 @@
+{
+ "meta": {
+  "id": "complete_outage",
+  "name": "Complete network outage",
+  "description": "Fenmouth in an ice storm: every base station in five districts is dead, so nobody there can call and nobody can be heard. Lifeline finds ways to ask people what is wrong, then calls them back in order of urgency as stations return.",
+  "hazard_label": "Ice storm, power grid down",
+  "category": "exercise",
+  "order": 0,
+  "center_lat": 53.005,
+  "center_lon": -0.025,
+  "zoom": 12.0
+ },
+ "zones": [
+  {
+   "id": "Z-HARB",
+   "name": "Old Harbour",
+   "lat": 53.0,
+   "lon": 0.03,
+   "radius_m": 700,
+   "population": 5200,
+   "road_access": "open"
+  },
+  {
+   "id": "Z-FEN",
+   "name": "Fenside",
+   "lat": 53.02,
+   "lon": 0.01,
+   "radius_m": 700,
+   "population": 3800,
+   "road_access": "limited"
+  },
+  {
+   "id": "Z-KILN",
+   "name": "Kilnmoor Estate",
+   "lat": 52.985,
+   "lon": -0.01,
+   "radius_m": 700,
+   "population": 6400,
+   "road_access": "open"
+  },
+  {
+   "id": "Z-MILL",
+   "name": "Mill Quarter",
+   "lat": 53.003,
+   "lon": -0.005,
+   "radius_m": 500,
+   "population": 2600,
+   "road_access": "open"
+  },
+  {
+   "id": "Z-UP",
+   "name": "Upland Farms",
+   "lat": 53.045,
+   "lon": -0.045,
+   "radius_m": 1200,
+   "population": 900,
+   "road_access": "blocked"
+  },
+  {
+   "id": "Z-WEST",
+   "name": "Westgate",
+   "lat": 52.985,
+   "lon": -0.08,
+   "radius_m": 700,
+   "population": 4000,
+   "road_access": "open"
+  }
+ ],
+ "sites": [
+  {
+   "id": "S-HOSP",
+   "name": "Fenmouth Hospital",
+   "kind": "hospital",
+   "zone_id": "Z-MILL",
+   "critical": true
+  },
+  {
+   "id": "S-CARE",
+   "name": "Dyke Road Care Home",
+   "kind": "care_home",
+   "zone_id": "Z-FEN",
+   "critical": true
+  },
+  {
+   "id": "S-FIRE",
+   "name": "Westgate Fire Station",
+   "kind": "fire_station",
+   "zone_id": "Z-WEST",
+   "critical": true
+  }
+ ],
+ "assets": [
+  {
+   "id": "CORE",
+   "name": "Mobile core",
+   "kind": "core",
+   "lat": 52.99,
+   "lon": -0.11
+  },
+  {
+   "id": "BH-E",
+   "name": "Eastern fibre",
+   "kind": "backhaul_link",
+   "lat": 52.995,
+   "lon": -0.03,
+   "links": [
+    "CORE"
+   ]
+  },
+  {
+   "id": "BH-W",
+   "name": "Western fibre",
+   "kind": "backhaul_link",
+   "lat": 52.987,
+   "lon": -0.095,
+   "links": [
+    "CORE"
+   ]
+  },
+  {
+   "id": "K1",
+   "name": "K1 Old Harbour",
+   "kind": "cell_tower",
+   "lat": 53.002,
+   "lon": 0.032,
+   "capacity": 60,
+   "coverage_zones": [
+    "Z-HARB"
+   ],
+   "links": [
+    "BH-E"
+   ],
+   "serves": [
+    "voice",
+    "data",
+    "text"
+   ]
+  },
+  {
+   "id": "K2",
+   "name": "K2 Fenside",
+   "kind": "cell_tower",
+   "lat": 53.022000000000006,
+   "lon": 0.012,
+   "capacity": 60,
+   "coverage_zones": [
+    "Z-FEN"
+   ],
+   "links": [
+    "BH-E"
+   ],
+   "serves": [
+    "voice",
+    "data",
+    "text"
+   ]
+  },
+  {
+   "id": "K3",
+   "name": "K3 Kilnmoor Estate",
+   "kind": "cell_tower",
+   "lat": 52.987,
+   "lon": -0.008,
+   "capacity": 60,
+   "coverage_zones": [
+    "Z-KILN"
+   ],
+   "links": [
+    "BH-E"
+   ],
+   "serves": [
+    "voice",
+    "data",
+    "text"
+   ]
+  },
+  {
+   "id": "K4",
+   "name": "K4 Mill Quarter",
+   "kind": "cell_tower",
+   "lat": 53.005,
+   "lon": -0.003,
+   "capacity": 60,
+   "coverage_zones": [
+    "Z-MILL"
+   ],
+   "links": [
+    "BH-E"
+   ],
+   "serves": [
+    "voice",
+    "data",
+    "text"
+   ]
+  },
+  {
+   "id": "K5",
+   "name": "K5 Upland Farms",
+   "kind": "cell_tower",
+   "lat": 53.047000000000004,
+   "lon": -0.043,
+   "capacity": 20,
+   "coverage_zones": [
+    "Z-UP"
+   ],
+   "links": [
+    "BH-E"
+   ],
+   "serves": [
+    "voice",
+    "data",
+    "text"
+   ]
+  },
+  {
+   "id": "W1",
+   "name": "W1 Westgate",
+   "kind": "cell_tower",
+   "lat": 52.987,
+   "lon": -0.078,
+   "capacity": 60,
+   "coverage_zones": [
+    "Z-WEST"
+   ],
+   "links": [
+    "BH-W"
+   ],
+   "serves": [
+    "voice",
+    "data",
+    "text"
+   ]
+  },
+  {
+   "id": "P1",
+   "name": "Partner network station",
+   "kind": "cell_tower",
+   "lat": 53.024,
+   "lon": 0.016,
+   "status": "standby",
+   "partner": true,
+   "capacity": 16,
+   "coverage_zones": [
+    "Z-FEN"
+   ],
+   "serves": [
+    "voice",
+    "data",
+    "text"
+   ]
+  },
+  {
+   "id": "SD-1",
+   "name": "Direct-to-phone satellite",
+   "kind": "sat_direct",
+   "lat": 53.03,
+   "lon": -0.1,
+   "status": "standby",
+   "serves": [
+    "text"
+   ]
+  },
+  {
+   "id": "SAT-1",
+   "name": "SAT-1 Hospital terminal",
+   "kind": "sat_terminal",
+   "lat": 53.004,
+   "lon": -0.006,
+   "status": "standby",
+   "bandwidth": 14,
+   "coverage_zones": [
+    "Z-MILL"
+   ],
+   "serves": [
+    "voice",
+    "data",
+    "text"
+   ]
+  },
+  {
+   "id": "DR-1",
+   "name": "DR-1 Drone cell",
+   "kind": "drone_cell",
+   "lat": 52.988,
+   "lon": -0.075,
+   "status": "standby",
+   "endurance_min": 45,
+   "mobile": true,
+   "depot": "Westgate fire station",
+   "serves": [
+    "text"
+   ]
+  },
+  {
+   "id": "MBS-1",
+   "name": "MBS-1 Mobile base station",
+   "kind": "mobile_base_station",
+   "lat": 52.986,
+   "lon": -0.082,
+   "status": "standby",
+   "capacity": 40,
+   "mobile": true,
+   "depot": "Westgate depot",
+   "links": [
+    "CORE"
+   ],
+   "serves": [
+    "voice",
+    "data",
+    "text"
+   ]
+  },
+  {
+   "id": "TS-1",
+   "name": "TETRA site Fenmouth",
+   "kind": "tetra_site",
+   "lat": 53.0,
+   "lon": 0.0,
+   "capacity": 15,
+   "power": "battery",
+   "battery_pct": 100,
+   "coverage_zones": [
+    "Z-HARB",
+    "Z-FEN",
+    "Z-KILN",
+    "Z-MILL",
+    "Z-WEST"
+   ],
+   "serves": [
+    "responder_radio"
+   ]
+  }
+ ],
+ "dynamics": {
+  "battery_drain_pct_per_min": 0.2,
+  "demand_per_person": 0.01
+ },
+ "events": [
+  {
+   "t": 0,
+   "kind": "telemetry",
+   "channel": "telemetry",
+   "payload": {
+    "id": "TM-1",
+    "asset_id": "K1",
+    "changes": {
+     "status": "down"
+    },
+    "note": "K1 Old Harbour: mains lost in the ice storm, batteries failed, off air"
+   }
+  },
+  {
+   "t": 0,
+   "kind": "telemetry",
+   "channel": "telemetry",
+   "payload": {
+    "id": "TM-2",
+    "asset_id": "K2",
+    "changes": {
+     "status": "down"
+    },
+    "note": "K2 Fenside: mains lost in the ice storm, batteries failed, off air"
+   }
+  },
+  {
+   "t": 0,
+   "kind": "telemetry",
+   "channel": "telemetry",
+   "payload": {
+    "id": "TM-3",
+    "asset_id": "K3",
+    "changes": {
+     "status": "down"
+    },
+    "note": "K3 Kilnmoor: mains lost in the ice storm, batteries failed, off air"
+   }
+  },
+  {
+   "t": 0,
+   "kind": "telemetry",
+   "channel": "telemetry",
+   "payload": {
+    "id": "TM-4",
+    "asset_id": "K4",
+    "changes": {
+     "status": "down"
+    },
+    "note": "K4 Mill Quarter: mains lost in the ice storm, batteries failed, off air"
+   }
+  },
+  {
+   "t": 0,
+   "kind": "telemetry",
+   "channel": "telemetry",
+   "payload": {
+    "id": "TM-5",
+    "asset_id": "K5",
+    "changes": {
+     "status": "down"
+    },
+    "note": "K5 Upland: mains lost in the ice storm, batteries failed, off air"
+   }
+  },
+  {
+   "t": 2,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-1",
+    "source_id": "+44-7xxx-1037",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K1",
+    "contact": {
+     "popup": {
+      "choice": 1,
+      "text": "mum fell down the stairs, shes not waking up, 14 Quay Street"
+     }
+    }
+   }
+  },
+  {
+   "t": 3,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-7",
+    "source_id": "+44-7xxx-1259",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K3",
+    "contact": {
+     "weak_paths": [
+      "edge"
+     ],
+     "reply": {
+      "text": "my husband is having chest pains, he has had a heart attack before. flat 12 Heron Court",
+      "delay_min": 2
+     }
+    }
+   }
+  },
+  {
+   "t": 3,
+   "kind": "comm",
+   "channel": "facility",
+   "payload": {
+    "id": "F-1",
+    "source_id": "fenmouth-hospital",
+    "source_role": "facility",
+    "lat": 53.003,
+    "lon": -0.005,
+    "text": "Fenmouth Hospital: running on generators, no phone or data link since the blackout. We cannot receive ambulance alerts or call in off-duty staff. 120 inpatients.",
+    "duration_min": null
+   }
+  },
+  {
+   "t": 4,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-2",
+    "source_id": "+44-7xxx-1074",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K1",
+    "contact": {
+     "reply": {
+      "text": "we are 3 adults and a baby, boiler is off and its freezing but we are ok for tonight",
+      "delay_min": 4
+     }
+    }
+   }
+  },
+  {
+   "t": 4,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-15",
+    "source_id": "+44-7xxx-1555",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K2",
+    "contact": {
+     "reply": {
+      "text": "Dads oxygen concentrator stopped when the power went. the bottle has maybe an hour left. 8 Dyke Road",
+      "delay_min": 1
+     }
+    }
+   }
+  },
+  {
+   "t": 5,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-3",
+    "source_id": "+44-7xxx-1111",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K1",
+    "contact": {
+     "popup": {
+      "choice": 4
+     }
+    }
+   }
+  },
+  {
+   "t": 5,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-19",
+    "source_id": "+44-7xxx-1703",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K4",
+    "contact": {
+     "popup": {
+      "choice": 3,
+      "text": "is the pharmacy on Mill Road open"
+     }
+    }
+   }
+  },
+  {
+   "t": 6,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-8",
+    "source_id": "+44-7xxx-1296",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K3",
+    "contact": {
+     "popup": {
+      "choice": 2,
+      "text": "broken wrist I think, slipped on the ice"
+     }
+    }
+   }
+  },
+  {
+   "t": 6,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-22",
+    "source_id": "+44-7xxx-1814",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K5",
+    "contact": {
+     "weak_paths": [
+      "satellite"
+     ],
+     "reply": {
+      "text": "the barn roof came down, my brother is under it, he is talking but his leg is trapped. Croft Farm",
+      "delay_min": 2
+     }
+    }
+   }
+  },
+  {
+   "t": 7,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-16",
+    "source_id": "+44-7xxx-1592",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K2",
+    "contact": {
+     "popup": {
+      "choice": 2,
+      "text": "my daughter is diabetic, her insulin was in the fridge and got warm, her sugar is 22"
+     }
+    }
+   }
+  },
+  {
+   "t": 8,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-9",
+    "source_id": "+44-7xxx-1333",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K3",
+    "contact": {
+     "popup": {
+      "choice": 1,
+      "text": "my wifi is down and I need it for work tomorrow"
+     }
+    }
+   }
+  },
+  {
+   "t": 9,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-4",
+    "source_id": "+44-7xxx-1148",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K1",
+    "contact": {
+     "popup": {
+      "choice": 1
+     }
+    }
+   }
+  },
+  {
+   "t": 10,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-20",
+    "source_id": "+44-7xxx-1740",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K4",
+    "contact": {
+     "weak_paths": [
+      "edge"
+     ],
+     "reply": {
+      "text": "old man collapsed outside the bakery on Mill Road, not breathing, we are doing CPR",
+      "delay_min": 1
+     }
+    }
+   }
+  },
+  {
+   "t": 11,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-10",
+    "source_id": "+44-7xxx-1370",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K3",
+    "contact": {
+     "popup": {
+      "choice": 1,
+      "text": "fire in the flat below, smoke on the stairs, Heron Court, we cant get down"
+     }
+    }
+   }
+  },
+  {
+   "t": 12,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-5",
+    "source_id": "+44-7xxx-1185",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K1",
+    "contact": {
+     "weak_paths": [
+      "satellite"
+     ],
+     "reply": {
+      "text": "carbon monoxide alarm going off, two of us feel sick and dizzy, 3 Net Loft Lane",
+      "delay_min": 2
+     }
+    }
+   }
+  },
+  {
+   "t": 13,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-11",
+    "source_id": "+44-7xxx-1407",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K3",
+    "contact": {
+     "weak_paths": [
+      "edge"
+     ],
+     "reply": {
+      "text": "smoke in the stairwell at Heron Court, about 20 people still upstairs",
+      "delay_min": 3
+     }
+    }
+   }
+  },
+  {
+   "t": 14,
+   "kind": "comm",
+   "channel": "facility",
+   "payload": {
+    "id": "F-2",
+    "source_id": "dyke-road-care-home",
+    "source_role": "facility",
+    "lat": 53.02,
+    "lon": 0.01,
+    "text": "Dyke Road Care Home: heating is off, 38 residents, nurse call system is down and we cannot reach the on-call doctor."
+   }
+  },
+  {
+   "t": 15,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-17",
+    "source_id": "+44-7xxx-1629",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K2",
+    "contact": {}
+   }
+  },
+  {
+   "t": 16,
+   "kind": "comm",
+   "channel": "tetra",
+   "payload": {
+    "id": "R-1",
+    "source_id": "fire-crew-2",
+    "source_role": "responder",
+    "lat": 52.985,
+    "lon": -0.01,
+    "audio": "audio/complete_outage/R-1.ogg",
+    "script": "Control, Fire Crew Two at Kilnmoor Estate. Ground floor flat well alight at Heron Court. We need to know how many people are inside, nobody can phone us. Over."
+   }
+  },
+  {
+   "t": 18,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-12",
+    "source_id": "+44-7xxx-1444",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K3",
+    "contact": {}
+   }
+  },
+  {
+   "t": 20,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-6",
+    "source_id": "+44-7xxx-1222",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K1",
+    "contact": {
+     "popup": {
+      "choice": 3,
+      "text": "how long until the phones are back?"
+     }
+    }
+   }
+  },
+  {
+   "t": 22,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-18",
+    "source_id": "+44-7xxx-1666",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K2",
+    "contact": {
+     "weak_paths": [
+      "satellite"
+     ],
+     "reply": {
+      "text": "tree came down on our car, nobody hurt, who do I report it to",
+      "delay_min": 5
+     }
+    }
+   }
+  },
+  {
+   "t": 25,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-13",
+    "source_id": "+44-7xxx-1481",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K3",
+    "contact": {
+     "popup": {
+      "choice": 4
+     }
+    }
+   }
+  },
+  {
+   "t": 28,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-21",
+    "source_id": "+44-7xxx-1777",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K4",
+    "contact": {
+     "popup": {
+      "choice": 4
+     }
+    }
+   }
+  },
+  {
+   "t": 33,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-14",
+    "source_id": "+44-7xxx-1518",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K3",
+    "contact": {
+     "popup": {
+      "choice": 3,
+      "text": "need to tell my sister we are fine"
+     }
+    }
+   }
+  },
+  {
+   "t": 40,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-23",
+    "source_id": "+44-7xxx-1851",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K5",
+    "contact": {
+     "reply": {
+      "text": "snowed in, generator nearly out of fuel, 2 elderly parents here with us",
+      "delay_min": 3
+     }
+    }
+   }
+  },
+  {
+   "t": 44,
+   "kind": "comm",
+   "channel": "tetra",
+   "payload": {
+    "id": "R-2",
+    "source_id": "fire-crew-2",
+    "source_role": "responder",
+    "lat": 52.985,
+    "lon": -0.01,
+    "audio": "audio/complete_outage/R-2.ogg",
+    "script": "Control, Fire Crew Two. Fire is out at Heron Court. Nineteen people brought down, two with smoke inhalation. We need an ambulance. Over."
+   }
+  },
+  {
+   "t": 60,
+   "kind": "comm",
+   "channel": "cellular",
+   "payload": {
+    "id": "P-24",
+    "source_id": "+44-7xxx-1888",
+    "source_role": "citizen",
+    "session": "callback",
+    "cell": "K2",
+    "contact": {
+     "popup": {
+      "choice": 1,
+      "text": "my waters have broken, contractions 4 minutes apart, 21 Dyke Road"
+     }
+    }
+   }
+  },
+  {
+   "t": 80,
+   "kind": "telemetry",
+   "channel": "telemetry",
+   "payload": {
+    "id": "TM-6",
+    "asset_id": "K3",
+    "changes": {
+     "status": "up"
+    },
+    "note": "K3 Kilnmoor: generator connected, back on air"
+   }
+  },
+  {
+   "t": 95,
+   "kind": "telemetry",
+   "channel": "telemetry",
+   "payload": {
+    "id": "TM-7",
+    "asset_id": "K1",
+    "changes": {
+     "status": "up"
+    },
+    "note": "K1 Old Harbour: mains restored, back on air"
+   }
+  },
+  {
+   "t": 110,
+   "kind": "telemetry",
+   "channel": "telemetry",
+   "payload": {
+    "id": "TM-8",
+    "asset_id": "K2",
+    "changes": {
+     "status": "up"
+    },
+    "note": "K2 Fenside: mains restored, back on air"
+   }
+  },
+  {
+   "t": 112,
+   "kind": "telemetry",
+   "channel": "telemetry",
+   "payload": {
+    "id": "TM-9",
+    "asset_id": "K4",
+    "changes": {
+     "status": "up"
+    },
+    "note": "K4 Mill Quarter: mains restored, back on air"
+   }
+  },
+  {
+   "t": 125,
+   "kind": "telemetry",
+   "channel": "telemetry",
+   "payload": {
+    "id": "TM-10",
+    "asset_id": "K5",
+    "changes": {
+     "status": "up"
+    },
+    "note": "K5 Upland: generator flown in, back on air"
+   }
+  }
+ ]
+}

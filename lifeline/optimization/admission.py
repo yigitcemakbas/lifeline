@@ -11,6 +11,8 @@ using the capacity network in `flow.py`:
    zone's ordinary demand (population x demand per person), modelled as a fluid: connected
    background calls end with a mean holding time of `HOLDING_MIN`, new background attempts
    arrive at the matching rate, and attempts that wait longer than `PATIENCE_MIN` give up.
+   Where nothing works, nobody can even try, so the wish to call does not expire: it builds up
+   (each person counted once) and hits the network together when service returns.
 4. Held sessions and waiting background attempts are admitted in the order the policy sets.
 
 Policies (the same network, the same traffic; only step 4 differs):
@@ -40,6 +42,8 @@ Policy = Literal["lifeline", "arrival", "uncontrolled"]
 POLICIES: tuple[Policy, ...] = ("lifeline", "arrival", "uncontrolled")
 HOLDING_MIN = 3.0  # mean holding time of background calls
 PATIENCE_MIN = 5.0  # background attempts give up after waiting this long
+PENT_UP_PATIENCE_MIN = 30.0  # how long people keep trying once service is back
+PENT_UP_SHARE = 0.5  # at most this share of an area's people have a call waiting
 ROUTINE_TIER = 4
 
 
@@ -60,6 +64,7 @@ class Chunk:
     zone_id: str
     t: float
     units: float
+    gives_up: float | None  # None: still in an area without service
 
 
 @dataclass
@@ -100,10 +105,14 @@ class AdmissionController:
         return [s for s, st in self.states.items() if st.state == "held"]
 
     def wait(self, sid: str, now: float) -> float:
-        """Minutes from arrival to first connection (or until `now` if still waiting)."""
-        st, sp = self.states[sid], self.specs[sid]
+        """Minutes from the moment help was needed to first connection (or until `now`)."""
+        st = self.states[sid]
         end = st.first_connected_t if st.first_connected_t is not None else now
-        return max(0.0, end - sp.t_arrival)
+        return max(0.0, end - self._since(sid))
+
+    def _since(self, sid: str) -> float:
+        sp = self.specs[sid]
+        return sp.t_need if sp.t_need is not None else sp.t_arrival
 
     def queue(self, ranked: list[str], tiers: dict[str, int]) -> list[str]:
         """Held sessions in the order this gateway admits them (background traffic omitted)."""
@@ -132,7 +141,7 @@ class AdmissionController:
                 self.specs[sp.id] = sp
                 self.states[sp.id] = SessionState()
         events = self._complete(t)
-        self._background(t, dt, zones, demand_per_person)
+        self._background(t, dt, zones, snap, demand_per_person)
         net = CapacityNetwork(assets, zones, snap)
         events += self._keep_connected(t, net)
         if self.policy == "uncontrolled":
@@ -162,20 +171,33 @@ class AdmissionController:
                 out.append(AdmissionEvent(sid, "completed", t, st.via))
         return out
 
-    def _background(self, t: float, dt: float, zones: list[Zone], dpp: float) -> None:
+    def _background(
+        self, t: float, dt: float, zones: list[Zone], snap: NetworkSnapshot, dpp: float
+    ) -> None:
+        dark = {z for z, s in snap.zones.items() if s.capacity <= 0}
         demand = {z.id: z.population * dpp for z in zones if z.population * dpp > 0}
         if not self.started:
             self.started = True
             self.bg_connected = dict.fromkeys(demand, 0.0)
-            self.chunks = [Chunk(z, t, d) for z, d in sorted(demand.items())]
+            self.chunks = [
+                Chunk(z, t, d, None if z in dark else t + self.patience_min)
+                for z, d in sorted(demand.items())
+            ]
             return
         if dt <= 0:
             return
         churn = 1 - math.exp(-dt / self.holding_min)
         for z, d in sorted(demand.items()):
             self.bg_connected[z] *= 1 - churn
-            self.chunks.append(Chunk(z, t, d * churn))  # steady state: arrivals = departures
-        self.chunks = [c for c in self.chunks if t - c.t <= self.patience_min]
+            new = d * churn  # steady state: arrivals = departures
+            if z in dark:
+                people = next(x.population for x in zones if x.id == z)
+                new = min(new, max(0.0, PENT_UP_SHARE * people - self.background_waiting(z)))
+            self.chunks.append(Chunk(z, t, new, None if z in dark else t + self.patience_min))
+        for c in self.chunks:
+            if c.gives_up is None and c.zone_id not in dark:
+                c.gives_up = t + PENT_UP_PATIENCE_MIN
+        self.chunks = [c for c in self.chunks if c.gives_up is None or t <= c.gives_up]
 
     def _keep_connected(self, t: float, net: CapacityNetwork) -> list[AdmissionEvent]:
         out = []
@@ -202,8 +224,10 @@ class AdmissionController:
         chunks = sorted(self.chunks, key=lambda c: (c.t, c.zone_id))
 
         def by_arrival(sessions: list[str]) -> list[Item]:
+            # after an outage both policies are given everyone's true waiting time, so routine
+            # callers keep the same place under either
             items: list[tuple[float, int, str, Item]] = [
-                (self.specs[s].t_arrival, 1, s, ("session", s)) for s in sessions
+                (self._since(s), 1, s, ("session", s)) for s in sessions
             ]
             items += [(c.t, 0, c.zone_id, ("chunk", c)) for c in chunks]
             return [it for *_, it in sorted(items, key=lambda x: x[:3])]

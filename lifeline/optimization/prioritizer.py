@@ -3,11 +3,12 @@
 Tiers (the first rule that matches applies):
   T1 Life safety: AI category life_safety, life threat "yes", or a pre-triage life-safety
      flag on the session or any report of the same incident (fail-safe: AI uncertainty cannot
-     lower this).
+     lower this). Tapping "life in danger" counts until the AI has read the words.
   T2 Critical facility or emergency operation disrupted (or, before analysis completes, a
      responder or facility source).
-  T3 Isolated population, or a session still awaiting analysis: held above routine traffic
-     until the AI has read it.
+  T3 Isolated population; a session still awaiting analysis; a caller who has been asked but
+     has not answered; or someone who tapped "life in danger" but describes something else.
+     All are held above routine traffic, so silence or doubt never pushes anyone down.
   T4 Routine population traffic.
   T5 Non-urgent (damage reports, information requests, routine business).
 
@@ -130,11 +131,18 @@ def assign_tier(
         if rule_life and not ai_life and need.analysed:
             flags.append("pre-triage flagged life safety; AI did not. Held at T1 for review")
         return 1, "life threat reported or flagged", flags
+    own = comms.get(need.id)
     if not need.analysed:
-        own = comms.get(need.id)
+        if own and own.claim == 1:
+            return 1, "tapped 'life in danger'; not analysed yet", flags
+        if own and own.awaiting_answer:
+            return 3, "tried to call, has not answered; held above routine traffic", flags
         if own and own.source_role in (SourceRole.RESPONDER, SourceRole.FACILITY):
             return 2, "awaiting analysis; responder or facility source", flags
         return 3, "awaiting analysis; held above routine traffic", flags
+    if own and own.claim == 1 and need.category in ("population", "non_urgent"):
+        flags.append("tapped 'life in danger' but describes something else: review")
+        return 3, "life claimed but not described; held above routine traffic", flags
     if need.category in ("critical_facility", "emergency_operation"):
         return 2, f"{need.category.replace('_', ' ')} disrupted", flags
     if need.category == "population":
