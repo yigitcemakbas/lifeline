@@ -27,8 +27,10 @@ from lifeline.models import (
     EvidenceRef,
     Fact,
     PrioritizedNeed,
+    SessionKind,
 )
 from lifeline.optimization.admission import POLICIES
+from lifeline.optimization.outreach import PATH_LABEL, dark_zones
 from lifeline.simulation.engine import Engine
 
 MAX_LOG_ITEMS = 12
@@ -141,20 +143,15 @@ def incident_timeline(engine: Engine) -> None:
         return 2 + 96 * t / end
 
     marks = []
-    for ev in engine.scenario.events:
-        if not engine.started or ev.t > engine.t:
-            continue
-        if ev.kind == "telemetry":
-            color, label = "#f5a524", str(ev.payload.get("note", ""))
-        else:
-            sid = str(ev.payload["id"])
-            c = engine.comms.get(sid)
-            tier = engine.tiers.get(sid, 4)
-            color = TIER_COLOR[tier] if tier <= 2 else "#6b8fc7"
-            label = c.text if c and c.text else "audio awaiting transcription"
+    # sessions appear when they were first heard: before that, nobody knows of them
+    points = [(e.t, "#f5a524", e.note) for e in engine.telemetry]
+    for c in engine.comms.values():
+        tier = engine.tiers.get(c.id, 4)
+        points.append((c.t, TIER_COLOR[tier] if tier <= 2 else "#6b8fc7", c.text or "no words yet"))
+    for t, color, label in sorted(points):
         marks.append(
-            f'<div class="tl-dot" title="T+{ev.t:.0f}: {escape(label[:120])}" '
-            f'style="left:{x(ev.t):.1f}%;background:{color}"></div>'
+            f'<div class="tl-dot" title="T+{t:.0f}: {escape(label[:120])}" '
+            f'style="left:{x(t):.1f}%;background:{color}"></div>'
         )
     onset = (
         f'<div class="tl-onset" style="left:{x(0):.1f}%"></div>'
@@ -201,7 +198,7 @@ def kpis(engine: Engine) -> None:
 
     html(
         '<div class="ll-panel"><h4>Gateway</h4><div class="ll-grid">'
-        + cell("Sessions intercepted", str(len(engine.specs)))
+        + cell("Sessions heard", str(len(engine.specs)))
         + cell("Held now", str(len(held)))
         + cell("Urgent held", str(urgent_held), TIER_COLOR[1] if urgent_held else "")
         + cell("Connected now", str(len(connected)))
@@ -263,6 +260,56 @@ def gateways(engine: Engine) -> None:
         )
 
 
+def outage_board(engine: Engine) -> None:
+    """Areas that lost all service: how many people have been asked, through what, and what
+    came back. Shown only when there is, or was, such an area."""
+    if not engine.ever_dark:
+        return
+    dark = dark_zones(engine.snapshot)
+    devices = engine.outreach.devices.values()
+    rows = ""
+    for z in engine.zones:
+        if z.id not in engine.ever_dark:
+            continue
+        here = [d for d in devices if d.zone_id == z.id]
+        heard = [d for d in here if d.comm.answered_by or (d.status == "heard" and not d.asks)]
+        life = sum(engine.tiers.get(d.comm.id) == 1 for d in heard)
+        cov = engine.outreach.coverage[z.id]
+        ways = list(dict.fromkeys(PATH_LABEL[p.kind] for p in engine.paths if p.zone_id == z.id))
+        service = (
+            f'<span style="color:{CONN_COLOR[ConnState.ISOLATED]}">no service</span>'
+            if z.id in dark
+            else f'<span style="color:{CONN_COLOR[ConnState.CONNECTED]}">calls work</span>'
+        )
+        answers = f"{len(heard)}" + (
+            f' <span style="color:{TIER_COLOR[1]}">({life} life at risk)</span>' if life else ""
+        )
+        rows += (
+            f"<span><b>{escape(z.name)}</b></span><span>{service}</span>"
+            f'<span><div class="gw-bar"><i style="width:{cov.asked:.0%};background:#4c8dff"></i>'
+            f'</div><span class="ll-small">{cov.asked:.0%} of {z.population:,} people</span></span>'
+            f"<span>{answers}</span><span>{escape(', '.join(ways) or 'nothing yet')}</span>"
+        )
+    html(
+        '<div class="ll-panel"><h4>Areas that lost all service</h4><div class="ob">'
+        '<span class="hdr">Area</span><span class="hdr">Service</span>'
+        '<span class="hdr">Asked “Do you need help?”</span><span class="hdr">Answers</span>'
+        f'<span class="hdr">Reached through</span>{rows}</div></div>'
+    )
+
+
+def outreach_log(engine: Engine) -> None:
+    entries = [e for e in engine.timeline if e.kind == "outreach"][::-1]
+    if not entries:
+        html('<div class="ll-small">Nobody has been asked yet.</div>')
+    html(
+        "".join(
+            f'<div class="ll-small"><b>T+{e.t:.0f}</b> {escape(e.text)}</div>'
+            for e in entries[: 2 * MAX_LOG_ITEMS]
+        )
+    )
+
+
 def map_legend() -> None:
     zones = "".join(
         f"<span>{dot(CONN_COLOR[s])}{label}</span>"
@@ -315,7 +362,16 @@ def latest_interception(engine: Engine) -> None:
         f'<div class="wf-src">{escape(c.adapter)} · {escape(c.source_role.value)} · '
         f"{escape(zones.get(engine.specs[c.id].zone_id or '', 'unknown zone'))}</div>"
     )
-    if c.awaiting_transcript:
+    if c.answered_by:
+        how = "pop-up" if c.answered_by == "popup" else "text"
+        source = (
+            f'<div class="wf-src">Answered by {how}, via {escape(c.reached_via)} · '
+            f"{escape(zones.get(engine.specs[c.id].zone_id or '', 'unknown zone'))} · "
+            f"needed help since T+{c.t_need or c.t:.0f}</div>"
+        )
+    if c.awaiting_answer:
+        heard = '<div class="wf-msg">Tried to call. Asked what is wrong; no answer yet.</div>'
+    elif c.awaiting_transcript:
         heard = '<div class="wf-msg">Audio held; transcription pending.</div>'
     else:
         asr = ""
@@ -337,6 +393,8 @@ def latest_interception(engine: Engine) -> None:
             f"<span>People</span><b>{escape(fmt_range(it.people_min, it.people_max))}</b>"
             f"<span>Confidence</span><b>{it.confidence:.0%}</b></div>{facts}"
         )
+    elif c.awaiting_answer:
+        ai = '<div class="wf-msg">Nothing to read until they answer.</div>'
     else:
         ai = (
             '<div class="wf-msg">Analysis pending (rate limit or retry); held with its '
@@ -351,7 +409,8 @@ def latest_interception(engine: Engine) -> None:
             pos = order.index(c.id) + 1 if c.id in order else len(order)
             outcome = f"Held at the gateway, position {pos} of {len(order)}"
         elif state.state == "connected":
-            outcome = f"Connected via {escape(state.via or 'satellite messaging')}"
+            verb = "Called back" if c.kind == SessionKind.CALLBACK else "Connected"
+            outcome = f"{verb} via {escape(state.via or 'satellite messaging')}"
         else:
             outcome = "Completed"
         decision = (
@@ -359,9 +418,10 @@ def latest_interception(engine: Engine) -> None:
             f'<div class="ll-small">Rule: {escape(p.tier_rule)}</div>'
             f'<div class="wf-res">{outcome}</div>'
         )
-    stages = [("Intercepted", source + heard), ("AI analysis", ai), ("Gateway", decision)]
+    first = "Answer" if c.answered_by else "Intercepted"
+    stages = [(first, source + heard), ("AI analysis", ai), ("Gateway", decision)]
     html(
-        f'<div class="wf"><div class="wf-title">Latest interception at T+{engine.t:.0f} min</div>'
+        f'<div class="wf"><div class="wf-title">Latest at T+{engine.t:.0f} min</div>'
         '<div class="wf-row">'
         + '<div class="wf-arrow">›</div>'.join(
             _stage(i + 1, title, body, i * 0.5) for i, (title, body) in enumerate(stages)
@@ -408,9 +468,9 @@ def queue(engine: Engine) -> None:
     by_id = {p.need.id: p for p in engine.priorities}
     order = admission_order(engine)
     html(
-        '<div class="ll-section"><div class="ttl">Interception queue</div>'
-        '<div class="ll-small">Sessions held at the gateway, in the order the network will carry '
-        "them. Urgent sessions go first; routine traffic keeps its arrival order.</div></div>"
+        '<div class="ll-section"><div class="ttl">Queue</div>'
+        '<div class="ll-small">Who gets connected or called back next, in order. '
+        "Urgent people go first; everyone else keeps their place in line.</div></div>"
     )
     if not order:
         html(
@@ -422,7 +482,13 @@ def queue(engine: Engine) -> None:
         label, color = STATUS_STYLE[p.status]
         wait = engine.gateway.wait(sid, engine.t)
         flags = "".join(f'<div class="ll-small ll-flag">{escape(f)}</div>' for f in p.flags)
-        text = c.text or "Audio held; transcription pending."
+        text = c.text or (
+            "Asked what is wrong; no answer yet."
+            if c.awaiting_answer
+            else "Audio held; transcription pending."
+        )
+        if c.kind == SessionKind.CALLBACK and p.status == "held":
+            label = "Waiting for a call back"
         more = "…" if len(text) > 180 else ""
         html(
             f'<div class="pq{" pq-new" if c.t == engine.t else ""}">'
@@ -441,6 +507,10 @@ def queue(engine: Engine) -> None:
     admitted(engine)
     with st.expander("How the queue is ordered"):
         html(
+            '<div class="ll-small"><b>No service at all</b>: people cannot be heard, so they are '
+            "asked “Do you need help?” through any path there is (drone cell, satellite text, a "
+            "distant or partner station). A pop-up comes first, then a text they can answer "
+            "later. They are called back in this order.</div>"
             '<div class="ll-small"><b>Interception</b>: every new call, message, data session '
             "and radio transmission is held at the gateway in front of the base station or "
             "radio network.</div>"

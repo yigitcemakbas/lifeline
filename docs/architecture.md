@@ -1,5 +1,7 @@
 # Lifeline architecture
 
+Lifeline changes the order in which people get connected. It handles two situations: a network that is overloaded, and a network that is gone.
+
 When a base station is congested, the network admits whichever attempt reaches a free channel first. Lifeline sits in the path between callers and the radio network. It intercepts every new session, works out what it is about, and lets the network carry sessions in order of urgency. It gets ahead of the congestion instead of leaving the order to chance.
 
 The engine knows nothing about specific hazards. A disaster, a power failure and a fibre cut are all just scenario data.
@@ -43,6 +45,38 @@ Every source of traffic goes through an adapter (`ingestion/adapters.py`). Each 
 
 The gateway knows where every session attaches from (serving cell, GPS position, or mesh node), so it can route the session before the AI has read it. The scenario loader enforces this, and the tests enforce that every channel has an adapter and is exercised end to end.
 
+## When there is no service: outreach
+
+You cannot rank calls you cannot hear. In an area without service nobody can call, so Lifeline first gets a question in and an answer out, which takes a few hundred bytes instead of a call (`optimization/outreach.py`).
+
+**Paths.** Every working path is used at once:
+
+| Path | Reaches | Pop-up | Calls |
+|---|---|---|---|
+| Working station (repaired, mobile, satellite-fed, partner roaming) | everyone in the area | yes | yes |
+| Drone cell | everyone in the area it hovers over | yes | no |
+| Distant station at full power | phones at the edge (25%) | no, text | no |
+| Direct-to-phone satellite | phones that support it (20%) | no, text | no |
+
+**The question.** One small state machine per phone:
+
+```
+silent ─► pop-up ─► answered ─────────────► queue ─► called back
+             └► unanswered ─► text ─► reply (any time) ─┘
+```
+
+- The pop-up offers four taps (life in danger, injured or ill, other help, safe) and a few words. "Safe" ends it: no call back.
+- If the path disappears while the pop-up is open, the phone is asked again later. A reply typed without a path waits on the phone.
+- Facility and rescue lines are asked first, because the operator knows them from the subscription. Everyone else follows in a fixed arbitrary order at the rate the path can carry. A phone seen trying to call is asked at once.
+
+**What planning may know.** Before anyone answers, the engine plans only with telemetry, population and the list of facility, rescue and mesh lines that dropped off. These appear to the planner as silent needs; they hold no place in the queue.
+
+**Drone routing** (`optimization/sweep.py`). While areas are silent, Lifeline orders the areas. The route minimises person-minutes of silence: a weighted minimum-latency problem with dwell times and a battery limit. Dynamic programming over (visited set, last area) keeps the Pareto set of (time, silence) labels, because the battery makes the end time matter too. Later flights go to people not asked yet and back for late replies.
+
+**Answers steer the trucks.** A mobile base station leaves at once for the best target known. If answers then show lives at risk elsewhere and none where it is heading, it is redirected; the minutes already driven are counted as lost. A unit whose area has no urgent work left moves on to one that does, and is off air while it drives.
+
+**Call back.** An answer becomes a session that needs a voice call. From there it is treated like any other: interpretation, tiers, admission. Someone who gets connected before answering is no longer asked.
+
 ## AI layer
 
 All AI runs live on Groq's free tier; the dashboard has no offline or rules-only mode.
@@ -62,7 +96,7 @@ No weighted scores. Explicit tiers, first match wins:
 
 - **T1 life safety**: the AI's category or life threat, or a life-safety pre-triage flag on the session or any report of the same incident. AI uncertainty cannot lower this.
 - **T2 critical facility or emergency operation**. Before analysis, a responder or facility source also lands here.
-- **T3 isolated population**, and sessions still awaiting analysis, which are held above routine traffic until the AI has read them.
+- **T3 unclear or cut off**: isolated population; sessions still awaiting analysis; people who were asked but have not answered; and people who tapped "life in danger" but describe something else. All are held above routine traffic, so silence or doubt never pushes anyone down.
 - **T4 routine population traffic.**
 - **T5 non-urgent.**
 
@@ -96,7 +130,7 @@ Within a tier, sessions are ordered lexicographically by:
   2. Connected sessions are routed first and never pre-empted. If their site fails they drop and are held again.
   3. Connected background traffic keeps its capacity.
   4. Held sessions and waiting background attempts are admitted in policy order.
-- **Background traffic**: the zone's ordinary demand (population × demand per person), modelled as a fluid. Calls end with a mean holding time of 3 minutes, new attempts arrive at the matching rate, and attempts waiting longer than 5 minutes give up.
+- **Background traffic**: the zone's ordinary demand (population × demand per person), modelled as a fluid. Calls end with a mean holding time of 3 minutes, new attempts arrive at the matching rate, and attempts waiting longer than 5 minutes give up. Where nothing works nobody can even try, so the wish to call builds up (at most half the people) and hits the network together when service returns, for up to 30 minutes.
 - **Lifeline's policy**:
   - **Urgent first**: tiers 1–3 go first, in urgency order.
   - **Capacity held back**: when a T1 or T2 session doesn't fit yet, the capacity it could already use is held back for it. A large session, such as a hospital's 12-unit data link, is then not starved by small routine traffic. This applies only if the zone could ever carry the session.
@@ -110,6 +144,7 @@ Within a tier, sessions are ordered lexicographically by:
 The gateway orders traffic; it cannot carry a session where there is no capacity at all, such as a cut-off village, a mesh island or a radio dead zone. For those sessions, `optimization/interventions.py` generates candidates from the scenario's assets:
 
 - traffic rebalancing;
+- emergency roaming on another operator's station;
 - satellite activation;
 - satellite backhaul;
 - mesh bridging;
@@ -123,10 +158,11 @@ Each candidate has explicit preconditions: an open road (Dijkstra), relocation r
 The engine (`simulation/engine.py`) advances in one-minute ticks:
 
 1. Release the events due.
-2. Run the AI stages on pending work.
-3. Rank.
-4. Admit.
-5. Re-plan.
+2. Carry questions into areas without service and collect answers.
+3. Run the AI stages on pending work.
+4. Rank.
+5. Admit, or call back.
+6. Re-plan.
 
 Interventions are approved by an operator (`approve` / `reject`) or, with `auto_approve`, by the engine in plan order. Each decision is logged with its actor and reason. An approved intervention takes effect after its ETA. With `compare`, the baseline gateways run alongside on the same traffic. The dashboard shows each session's wait under all three policies.
 
@@ -134,7 +170,7 @@ Interventions are approved by an operator (`approve` / `reject`) or, with `auto_
 
 `lifeline/evaluation.py` (`make evaluate`) runs two experiments:
 
-1. **Scenario replays** with the recorded AI outputs and automatic approval. It reports each tier group's mean wait from interception to first connection, and the share connected within 2 minutes, under the three policies.
+1. **Scenario replays** with the recorded AI outputs and automatic approval. It reports each tier group's mean wait from interception to first connection, and the share connected within 2 minutes, under the three policies. Waits count from the moment help was needed. For areas without service it also reports how long it took until life-safety callers were heard, against waiting for service to return.
 2. **A load sweep**: seeded Monte Carlo on one congested cell, background load 1.2× to 2× capacity. It reports life-safety mean and 90th-percentile waits.
 
 ## Safety principles

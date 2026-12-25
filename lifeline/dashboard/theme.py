@@ -12,7 +12,7 @@ def _hex(rgb: list[int]) -> str:
 TIER_LABEL = {
     1: "Life safety",
     2: "Facility / operations",
-    3: "Isolated / awaiting analysis",
+    3: "Unclear or cut off",
     4: "Routine",
     5: "Non-urgent",
 }
@@ -181,6 +181,10 @@ h4.ll-sub { margin:10px 0 6px 0; font-size:.78rem; color:var(--dim); font-weight
 .gw .hdr { color:var(--dim); font-size:.66rem; }
 .gw-bar { height:7px; background:#1d232c; border-radius:3px; overflow:hidden; }
 .gw-bar i { display:block; height:100%; }
+.ob { display:grid; grid-template-columns: 1.1fr .8fr 1.7fr 1.2fr 1.9fr; gap:4px 14px;
+  align-items:center; font-size:.78rem; color:var(--soft); }
+.ob .hdr { color:var(--dim); font-size:.66rem; }
+.ob b { color:var(--txt); }
 .cmp { display:grid; grid-template-columns:auto repeat(3, 1fr); gap:2px 10px; font-size:.74rem;
   color:var(--soft); }
 .cmp .hdr { color:var(--dim); font-size:.66rem; }

@@ -2,7 +2,10 @@
 
 **An AI gateway that admits calls to congested networks in order of urgency.**
 
-When a base station is congested, a call gets through only if it happens to grab a channel as one frees up. A trapped person's call competes on equal terms with "I'm fine, call you later". Lifeline sits in the path between callers and the radio network as a man in the middle. It intercepts every new call, SMS, data session and radio transmission, transcribes the voice, works out what each session is about, and releases sessions to the base station in priority order. Life-safety calls connect at the next free channel instead of after the queue of routine retries.
+**When a network goes down, nobody can call, so nobody knows who needs help first.** Lifeline changes the order in which people are connected, and finds a way to learn that order before any call gets through.
+
+- **No service at all.** Lifeline gets one small question into the area through whatever still reaches it: a drone cell, satellite text, a distant station, another operator's network, a repaired station. Phones show a pop-up, "Do you need help?". If nobody taps it, a text follows that can be answered at any time. No app is needed. The AI reads the answers, and people are called back in order of urgency as soon as any call capacity exists.
+- **Too many calls.** When a station works but is overloaded, Lifeline holds new calls, messages, data sessions and rescue radio at a gateway, works out what each is about, and lets the urgent ones through first.
 
 Speech recognition and language models read the sessions. Deterministic, tested algorithms make every decision: ranking, admission, routing and capacity planning. Every decision can be traced to the evidence and rule behind it.
 
@@ -12,7 +15,7 @@ Speech recognition and language models read the sessions. Deterministic, tested 
 
 ## Results
 
-`make evaluate` runs every scenario with the recorded model outputs and compares three gateways on exactly the same traffic and network:
+`make evaluate` runs every scenario with the recorded model outputs and compares three policies on exactly the same people, network and interventions. Waits count from the moment someone needed help:
 
 - **Lifeline**: urgent sessions first, in urgency order; routine traffic first come, first served.
 - **First come, first served**: a gateway that holds sessions but does not analyse them.
@@ -53,7 +56,8 @@ The model outputs behind the replays are real Whisper and Groq responses recorde
 ## How it works
 
 ```
-call / SMS / data / radio / message ─► intercepted and held at the gateway
+no service: ask through any path ─► pop-up ─► text ─► answer ─┐
+call / SMS / data / radio / message ─► held at the gateway ◄──┘
    ─► Whisper transcription (voice) ─► rule-based pre-triage (instant safety floor)
    ─► AI interpretation (batched) ─► AI synthesis: incidents, dependencies, contradictions
    ─► network analysis ─► priority policy ─► admission (lexicographic max-flow, every minute)
@@ -63,6 +67,8 @@ call / SMS / data / radio / message ─► intercepted and held at the gateway
 | Stage | What it does | Module |
 |---|---|---|
 | Interception | Seven channel adapters (cellular calls and SMS, citizen app, facility data links, TETRA radio, mesh, satellite messaging, network telemetry) turn traffic into held sessions that the gateway can already place on the network | `lifeline/ingestion/` |
+| Outreach | Works out every path into an area without service, asks people at the rate each path can carry, follows an unanswered pop-up with a text, and collects answers, including those that wait on a phone until a path returns | `optimization/outreach.py` |
+| Drone routing | Plans which silent areas an airborne cell visits first, within its battery | `optimization/sweep.py` |
 | Transcription | Whisper on Groq transcribes intercepted calls and radio; low-confidence transcripts are flagged | `ai/transcriber.py` |
 | Pre-triage | Keyword and source rules set a life-safety floor before any model has answered | `ingestion/pretriage.py` |
 | Interpretation | `gpt-oss-20b` reads every session in the update in one request: what it is about, where, how many people, life threat, facts with verbatim quotes | `ai/interpreter.py` |
@@ -70,13 +76,14 @@ call / SMS / data / radio / message ─► intercepted and held at the gateway
 | Guards | Quotes must appear verbatim in the transcript; a single citizen cannot make a fact "verified"; nothing is dropped | `ai/intelligence.py` |
 | Priority policy | Explicit tiers, then a lexicographic within-tier key; no weighted scores | `optimization/prioritizer.py` |
 | Admission | Once a minute, held sessions are routed in queue order through core, backhaul and radio capacity | `optimization/admission.py`, `optimization/flow.py` |
-| Capacity planning | Search over interventions (mobile base stations, satellite, mesh bridging, TETRA relays) for sessions no network can carry | `optimization/allocator.py` |
+| Capacity planning | Search over interventions (mobile base stations, satellite, partner roaming, mesh bridging, TETRA relays) for people and lines no network can carry. A mobile base station already on the road is redirected when answers show lives at risk elsewhere | `optimization/allocator.py` |
 
 ### Algorithms
 
 | Problem | Approach |
 |---|---|
 | Which held session gets the next free channel? | Lexicographic maximum flow over a node-split capacity graph (core → backhaul → towers → zones, plus TETRA, mesh and satellite networks). Sessions are inserted in queue order and each is routed by augmenting paths (Edmonds–Karp) in the residual network, which may reroute already-admitted traffic between towers but never reduces it. Large urgent sessions get freed capacity held back for them until they fit; connected calls are never pre-empted. |
+| Which silent area does the drone ask first? | Weighted minimum-latency (travelling repairman) problem with service times and a battery limit: minimise person-minutes of silence. Solved exactly by dynamic programming over (visited set, last area) with Pareto-pruned (time, silence) labels; checked against brute force in the tests. |
 | Is the life threat real? | Bayesian update in log-odds: each independent source adds evidence weighted by its reliability (rescuer > facility > citizen). Repeated messages from one phone count once; disagreements between the AI and the rules are neutralised and flagged. |
 | How many people? | Marzullo's interval-intersection algorithm finds the count most reports agree on and flags outliers; ranking still uses the conservative maximum. |
 | How far is help? | Road graph derived from zone geometry (Kruskal minimum spanning tree plus k-nearest neighbours), damaged roads slowed, blocked roads removed. One multi-source Dijkstra gives every zone its travel time from the nearest hospital or rescue base. |
@@ -89,6 +96,8 @@ call / SMS / data / radio / message ─► intercepted and held at the gateway
 - **AI never decides.** The AI layer contains no ranking, admission, capacity or feasibility logic, and the optimisation layer makes no model calls.
 - **Fail-safe floor.** A rule-based life-safety flag holds a session at the top tier until the AI has read it, whatever the AI says. When a model call fails or is rate-limited, the session stays held on that floor and is retried; a session awaiting analysis is held above routine traffic.
 - **No collateral damage.** Connected sessions are never pre-empted, and routine traffic keeps its arrival order: Lifeline only moves urgent sessions ahead.
+- **Nobody is heard by magic.** A person in an area without service stays unknown until a real path carries their answer or sees them try to call. Until then, planning uses only what an operator knows: telemetry, population, and which facility and rescue lines dropped off. A test enforces this in every scenario.
+- **Silence never pushes anyone down.** Someone who was asked and has not answered ranks above routine calls. Tapping "life in danger" counts until the AI has read the words; if they describe something else, the person still ranks above routine and is flagged.
 - **Evidence or it didn't happen.** Facts without a verbatim source in the transcript are downgraded to "inferred" and flagged.
 - **Explicit decision authority.** Capacity interventions are approved by an operator or, in automatic mode, by the engine in plan order; every decision is logged with its actor and reason.
 - **Hazard-agnostic core.** The engine contains no hazard-specific code (enforced by a test); hazards exist only as scenario data.
@@ -97,6 +106,7 @@ call / SMS / data / radio / message ─► intercepted and held at the gateway
 
 | Scenario | What it exercises |
 |---|---|
+| Complete network outage | Every station in five districts is dead. A drone, satellite text, a distant station, partner roaming, a mobile base station and repairs reach 24 people; some tap the pop-up, some answer the text later, some never answer, one exaggerates, some are safe |
 | Dense urban environment | 24 sessions on congested cells: six reports of one collapse (with transcription errors), emergencies no keyword catches (chest pain, a gas smell), a hospital data link competing with routine calls |
 | Mountainous and isolated communities | A congested town cell; villages cut off where roads block the mobile base station; satellite messaging, a mesh island and a TETRA dead zone |
 | Coastal infrastructure blackout | Towers powered but backhaul cut; batteries draining until a site goes off air and its calls drop; an isolated port and shelter |
@@ -135,7 +145,7 @@ CI runs lint, type checks, tests, the evaluation and a wheel build on Python 3.1
 lifeline/
   ingestion/      channel adapters, pre-triage
   ai/             Groq client and rate limiting, transcription, interpretation, synthesis, guards
-  optimization/   network analysis, routing, evidence fusion, priority policy,
+  optimization/   outreach, drone routing, network analysis, routing, evidence fusion, priority policy,
                   capacity network, admission gateway, capacity planning
   simulation/     scenario loading, engine (clock, dynamics, approvals)
   dashboard/      Streamlit + PyDeck operator interface
@@ -148,6 +158,11 @@ tests/            unit and end-to-end tests with deterministic AI test doubles
 
 - The network is simulated. Capacity is in abstract units (one voice call = 1), not radio resource blocks, and admission runs once per simulated minute. A real deployment would act through the operator's admission control (for example 3GPP allocation and retention priority) rather than hold calls itself.
 - Interception requires the operator's cooperation: a third party cannot sit in front of a base station. Lifeline is designed as an operator-side function.
+- **The pop-up is network-initiated USSD.** It works without an app, but whether it reaches every phone on a 4G or 5G-only network depends on the operator, and it cannot be sent over satellite, where Lifeline goes straight to text. This must be confirmed with an operator before deployment.
+- **Outreach rates are assumptions:** 600 people asked per minute by a working station, 400 by a drone, 60 by a distant station and 40 by satellite; weak paths reach 20–25% of phones. After an outage, up to half of an area's people are assumed to have a call waiting and to keep trying for 30 minutes.
+- **A reply typed without service** is assumed to leave the phone once a path returns; in practice the person may have to press send again.
+- In the congestion scenarios, what a caller says is still assumed to be available when the call is made, although a fully congested station would need a little reserved capacity (or the same pop-up) to learn it.
+- After an outage, both Lifeline's routine order and the first-come-first-served baseline are given everyone's true waiting time, which a real network would not know.
 - The audio is synthetic speech generated from scripts, so transcription is easier than with real, stressed callers on bad lines.
 - Background traffic is a fluid model (3-minute mean holding time, callers give up after 5 minutes); the baselines' waits depend on these parameters.
 - The road network is derived from zone geometry, not street data. The scenarios are synthetic, written to exercise specific behaviours.

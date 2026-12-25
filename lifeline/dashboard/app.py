@@ -139,6 +139,7 @@ def main() -> None:
             icon=":material/hourglass_top:",
         )
     ui.incident_timeline(engine)
+    ui.outage_board(engine)
     ui.latest_interception(engine)
     left, right = st.columns([3, 2])
     with left:
@@ -155,6 +156,9 @@ def main() -> None:
         if decision_mode == OPERATOR:
             ui.recommended_plan(engine)
         ui.queue(engine)
+        if engine.ever_dark:
+            with st.expander("Questions and answers"):
+                ui.outreach_log(engine)
         with st.expander("Capacity interventions and decisions"):
             ui.decision_log(engine)
         with st.expander("AI pipeline status"):

@@ -4,6 +4,7 @@ Each `*.json` file is a complete, self-contained environment validated by `lifel
 
 | File | Category | What it exercises |
 |---|---|---|
+| `complete_outage.json` | exercise | No service at all in five districts; people are asked by pop-up and text through a drone, satellite, distant and partner stations, then called back |
 | `quake_dense_city.json` | exercise | 24 sessions on congested cells: duplicate reports of one collapse (with transcription errors), emergencies no keyword catches (chest pain, a gas smell), a hospital data link competing with routine calls |
 | `quake_mountain_valley.json` | exercise | A congested town cell, villages cut off (mobile base station infeasible on blocked roads), satellite messaging, a mesh island, a TETRA dead zone on the pass road |
 | `quake_coastal_blackout.json` | exercise | Towers powered but backhaul cut, batteries draining (a site going off air drops its calls), isolated port and shelter |
@@ -27,13 +28,15 @@ Each `*.json` file is a complete, self-contained environment validated by `lifel
   "sites": [{ "id", "name", "kind", "zone_id", "critical" }],
   "assets": [{
     "id", "name",
-    "kind": "core|backhaul_link|cell_tower|sat_terminal|mesh_node|mobile_base_station|tetra_site",
+    "kind": "core|backhaul_link|cell_tower|sat_terminal|mesh_node|mobile_base_station|tetra_site|drone_cell|sat_direct",
     "lat", "lon",
     "status": "up|degraded|down|standby",       // standby = available resource, not active
     "capacity", "bandwidth",                    // abstract capacity units (bandwidth for satellite)
     "power": "grid|battery|none", "battery_pct",
     "links": ["asset ids"],                     // graph edges towards the core
     "coverage_zones": ["zone ids"],             // explicit coverage (otherwise coverage_radius_m)
+    "partner": false,                           // another operator's station (roaming)
+    "endurance_min": 45,                        // drone cells: flight time per battery
     "mobile": false, "depot": "", "serves": ["voice|data|text|responder_radio"]
   }],
   "events": [
@@ -43,13 +46,18 @@ Each `*.json` file is a complete, self-contained environment validated by `lifel
     { "t": 3, "kind": "comm", "channel": "cellular|citizen_app|facility|tetra|mesh|satellite",
       "payload": {
         "id": "C-2", "source_id": "...", "source_role": "citizen|responder|facility|operator",
-        "session": "call|sms|data|radio|message",  // default: the channel's first kind
+        "session": "call|sms|callback|data|radio|message",  // default: the channel's first kind
         "cell": "T9",                    // serving access asset, and/or:
         "lat": 0, "lon": 0,              // position (GPS, AVL), and/or:
         "zone_hint": "zone id",          // e.g. the mesh node's zone
         "audio": "audio/<scenario>/C-2.ogg",  // calls and radio: the intercepted audio
         "script": "...",                 // what the audio says; used only to generate it
         "text": "...",                   // SMS, data and messages
+        "contact": {                     // callback only: how this person's phone and they respond
+          "weak_paths": ["edge", "satellite"],       // weak paths that reach this phone
+          "popup": { "choice": 1, "text": "..." },   // omit: the pop-up closes unanswered
+          "reply": { "text": "...", "delay_min": 2 } // omit: the text is never answered
+        },
         "duration_min": 3                // holding time once connected; null = until the end
       } }
   ]
@@ -58,7 +66,7 @@ Each `*.json` file is a complete, self-contained environment validated by `lifel
 
 | Channel | Session kinds | Network |
 |---|---|---|
-| `cellular` | `call` (audio), `sms` | cellular |
+| `cellular` | `call` (audio), `sms`, `callback` | cellular |
 | `citizen_app` | `data` | cellular |
 | `facility` | `data` | cellular |
 | `tetra` | `radio` (audio) | TETRA |
@@ -70,7 +78,7 @@ Rules checked on load:
 - the network has at least one `core` asset;
 - links point to existing assets, and sites reference existing zones;
 - event ids are unique, telemetry targets existing assets, and every channel has an adapter;
-- each session is valid for its channel: audio for calls and radio, text otherwise;
+- each session is valid for its channel: audio for calls and radio, answers for callbacks, text otherwise;
 - named cells exist and audio files exist;
 - the gateway can place every session from its metadata (cell, coordinates or zone hint).
 

@@ -18,6 +18,8 @@ KIND_LABEL = {
     AssetKind.MESH_NODE: "Mesh node",
     AssetKind.MOBILE_BS: "Mobile base station",
     AssetKind.TETRA_SITE: "TETRA site",
+    AssetKind.DRONE_CELL: "Drone cell",
+    AssetKind.SAT_DIRECT: "Direct-to-phone satellite",
     AssetKind.BACKHAUL_LINK: "Backhaul",
     AssetKind.CORE: "Core",
 }
@@ -46,9 +48,23 @@ def build_deck(engine: Engine) -> pdk.Deck:
         )
 
     asset_rows, link_rows = [], []
+    aloft = engine.drones_over()
     by_id = {a.id: a for a in engine.assets}
     for a in engine.assets:
-        if a.kind == AssetKind.CORE:
+        if a.kind in (AssetKind.CORE, AssetKind.SAT_DIRECT):
+            continue
+        hover = zmap.get(aloft.get(a.id, ""))
+        if hover:
+            asset_rows.append(
+                {
+                    "lon": hover.lon,
+                    "lat": hover.lat + 0.002,
+                    "color": [63, 220, 200],
+                    "size": 12,
+                    "label": a.id,
+                    "tip": f"<b>{a.name}</b><br/>asking people in {hover.name}",
+                }
+            )
             continue
         if a.status == AssetStatus.STANDBY:
             state = "standby"
@@ -110,10 +126,21 @@ def build_deck(engine: Engine) -> pdk.Deck:
             }
         )
 
+    for f in engine.flights:
+        if engine.t >= f.back_t:
+            continue
+        base = by_id[f.sweep.drone_id]
+        stops = [(base.lon, base.lat)]
+        stops += [(zmap[s.zone_id].lon, zmap[s.zone_id].lat) for s in f.sweep.stops]
+        for (x0, y0), (x1, y1) in zip(stops, [*stops[1:], stops[0]], strict=True):
+            link_rows.append({"from": [x0, y0], "to": [x1, y1], "color": [63, 220, 200, 120]})
+
     arc_rows = []
     for iv, pending in [(x, False) for x in engine.applied] + [
         (p.intervention, True) for p in engine.pending
     ]:
+        if iv.kind in ("drone_sweep", "open_satellite_text", "extend_text_range"):
+            continue
         tz = zmap.get(iv.target_zone)
         src = by_id.get(iv.asset_ids[0]) if iv.asset_ids else None
         orig = next((a for a in sc.assets if src and a.id == src.id), None)

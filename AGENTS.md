@@ -28,7 +28,8 @@ Run `make check` before every commit. CI (`.github/workflows/ci.yml`) runs the s
 5. **Fail-safe priority.** Rule-based pre-triage sets a floor that AI uncertainty or AI failure cannot lower; a session awaiting analysis is held above routine traffic. Connected sessions are never pre-empted, routine traffic is never reordered among itself, and nothing is dropped.
 6. **Explicit decision authority.** Interventions are approved either by an operator or, in automatic mode, by the engine in plan order; every decision is logged with its actor and reason. All interventions are simulated: there are no real network integrations, and the UI says so.
 7. **Live AI, reproducible evaluation.** The dashboard always runs Whisper and the Groq models live; there is no offline or rules-only mode. The evaluation and CI replay `scenarios/cache/`, which must be real output from `make record`, never hand-written; replay is strict (a missing or stale entry is an error).
-8. **Every channel end to end.** Each `Channel` has exactly one adapter, appears in the scenarios, and is tested through interception, analysis, ranking and admission (`tests/test_ingestion.py`).
+8. **Nobody is heard without a path.** A session from an area without service exists only once outreach or its own network carries it; planning before that uses telemetry, population and known lines only (`tests/test_outreach.py`). No solution may depend on people installing an app.
+9. **Every channel end to end.** Each `Channel` has exactly one adapter, appears in the scenarios, and is tested through interception, analysis, ranking and admission (`tests/test_ingestion.py`).
 
 ## Code style
 - Python 3.12+, typed, pydantic models in `lifeline/models.py` as the single source of truth.
