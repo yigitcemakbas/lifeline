@@ -1,0 +1,25 @@
+{
+ "calls": 1000,
+ "held": 1000,
+ "ramp_s": 2.002057625213638,
+ "cpu_ramp": 0.4195683427995057,
+ "cpu_steady": 0.0036664524948688522,
+ "memory_mb": 8.890625,
+ "peak_out_per_s": 1745,
+ "steady_per_s": 16.665693158494783,
+ "steady_bytes_per_s": 4142.424691475464,
+ "received": {
+  "100 INVITE": 1000,
+  "182 INVITE": 2000,
+  "MESSAGE": 1600,
+  "200 MESSAGE": 400
+ },
+ "sent": {
+  "INVITE": 1000,
+  "200 MESSAGE": 1600,
+  "MESSAGE": 400
+ },
+ "total_bytes": 2618066,
+ "seconds": 107.01611504214816,
+ "view_s": 0.025642750086262822
+}

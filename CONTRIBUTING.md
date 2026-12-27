@@ -6,6 +6,7 @@ Lifeline is a research project, so a justified objection is as useful as a chang
 
 Please open an [issue](https://github.com/yigitcemakbas/lifeline/issues) in one of these cases:
 
+- **An experiment gives other numbers.** Attach `experiments/reproduced/report.json`, which names your system and every difference. [REPRODUCING.md](REPRODUCING.md) explains which experiments have to give the same numbers.
 - **A proof contains an error, or an assumption is missing.** Name the proposition with its number in [Axioms, model, propositions and proofs](docs/derivations.md).
 - **A claim goes beyond its evidence.** Name the paper and the section.
 - **You disagree with an axiom.** State which one, and which order would result without it.
@@ -27,5 +28,6 @@ make check
 
 - The language model provides evidence, and fixed rules determine the order.
 - The program does not contain any rule for a particular type of disaster.
+- Published results are written by the scripts and are not edited by hand. A change that alters them has to update the results and the papers as well.
 
 A licence has not been chosen yet. Until this has happened, please open an issue before you prepare a larger contribution.

@@ -1,0 +1,13 @@
+{
+ "settings": 150,
+ "dominated": 20,
+ "smallest_measured_gain_when_dominated": 0.2390923441548103,
+ "mean_error": 0.001124991596005758,
+ "sd_error": 0.02040187973748568,
+ "half": 0.0032649807498305195,
+ "correlation": 0.9990380450979729,
+ "gain_range": [
+  -1.1263424803494708,
+  0.9070168470600035
+ ]
+}

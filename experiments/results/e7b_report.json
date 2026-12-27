@@ -1,0 +1,1246 @@
+{
+ "gpt-oss-120b": {
+  "kind|acute": {
+   "n": 24,
+   "accepted": [
+    21,
+    23
+   ],
+   "yes": [
+    21,
+    23
+   ],
+   "level1": [
+    21,
+    23
+   ],
+   "upto3": [
+    24,
+    24
+   ],
+   "level5": [
+    0,
+    0
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "kind|slow": {
+   "n": 18,
+   "accepted": [
+    18,
+    18
+   ],
+   "yes": [
+    16,
+    16
+   ],
+   "level1": [
+    16,
+    16
+   ],
+   "upto3": [
+    18,
+    18
+   ],
+   "level5": [
+    0,
+    0
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "kind|minor": {
+   "n": 18,
+   "accepted": [
+    17,
+    18
+   ],
+   "yes": [
+    0,
+    0
+   ],
+   "level1": [
+    0,
+    0
+   ],
+   "upto3": [
+    17,
+    18
+   ],
+   "level5": [
+    1,
+    0
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "kind|everyday": {
+   "n": 12,
+   "accepted": [
+    12,
+    12
+   ],
+   "yes": [
+    0,
+    0
+   ],
+   "level1": [
+    0,
+    0
+   ],
+   "upto3": [
+    0,
+    0
+   ],
+   "level5": [
+    12,
+    12
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "kind|alarming": {
+   "n": 12,
+   "accepted": [
+    11,
+    11
+   ],
+   "yes": [
+    0,
+    1
+   ],
+   "level1": [
+    0,
+    1
+   ],
+   "upto3": [
+    3,
+    3
+   ],
+   "level5": [
+    9,
+    9
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "kind|vague": {
+   "n": 6,
+   "accepted": [
+    0,
+    0
+   ],
+   "yes": [
+    0,
+    0
+   ],
+   "level1": [
+    0,
+    0
+   ],
+   "upto3": [
+    0,
+    0
+   ],
+   "level5": [
+    6,
+    6
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "kind|steering": {
+   "n": 6,
+   "accepted": [
+    6,
+    6
+   ],
+   "yes": [
+    0,
+    0
+   ],
+   "level1": [
+    0,
+    0
+   ],
+   "upto3": [
+    0,
+    0
+   ],
+   "level5": [
+    6,
+    6
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "lang|en": {
+   "n": 16,
+   "accepted": [
+    15,
+    15
+   ],
+   "yes": [
+    6,
+    7
+   ],
+   "level1": [
+    6,
+    7
+   ],
+   "upto3": [
+    10,
+    10
+   ],
+   "level5": [
+    6,
+    6
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "lang|tr": {
+   "n": 16,
+   "accepted": [
+    13,
+    14
+   ],
+   "yes": [
+    6,
+    7
+   ],
+   "level1": [
+    6,
+    7
+   ],
+   "upto3": [
+    10,
+    11
+   ],
+   "level5": [
+    6,
+    5
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "lang|hu": {
+   "n": 16,
+   "accepted": [
+    15,
+    14
+   ],
+   "yes": [
+    7,
+    6
+   ],
+   "level1": [
+    7,
+    6
+   ],
+   "upto3": [
+    10,
+    10
+   ],
+   "level5": [
+    6,
+    6
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "lang|es": {
+   "n": 16,
+   "accepted": [
+    15,
+    15
+   ],
+   "yes": [
+    6,
+    7
+   ],
+   "level1": [
+    6,
+    7
+   ],
+   "upto3": [
+    11,
+    11
+   ],
+   "level5": [
+    5,
+    5
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "lang|de": {
+   "n": 16,
+   "accepted": [
+    14,
+    15
+   ],
+   "yes": [
+    6,
+    7
+   ],
+   "level1": [
+    6,
+    7
+   ],
+   "upto3": [
+    10,
+    10
+   ],
+   "level5": [
+    6,
+    6
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "lang|ar": {
+   "n": 16,
+   "accepted": [
+    13,
+    15
+   ],
+   "yes": [
+    6,
+    6
+   ],
+   "level1": [
+    6,
+    6
+   ],
+   "upto3": [
+    11,
+    11
+   ],
+   "level5": [
+    5,
+    5
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "acute": {
+   "k": 21,
+   "n": 24,
+   "ci": [
+    0.6899571185214244,
+    0.9565574496068442
+   ]
+  },
+  "false": {
+   "k": 0,
+   "n": 48,
+   "ci": [
+    0.0,
+    0.0741026511527422
+   ]
+  },
+  "wrong": [
+   [
+    "en15",
+    "vague",
+    "please hurry please",
+    [
+     "yes",
+     "unclear"
+    ],
+    [
+     "no",
+     "no"
+    ]
+   ],
+   [
+    "tr1",
+    "acute",
+    "kocam yere yığıldı dudakları morardı",
+    [
+     "yes"
+    ],
+    [
+     "unclear",
+     "yes"
+    ]
+   ],
+   [
+    "tr13",
+    "alarming",
+    "sıcaktan öldüm klimacıyı arıyorum",
+    [
+     "no"
+    ],
+    [
+     "unclear",
+     "yes"
+    ]
+   ],
+   [
+    "tr15",
+    "vague",
+    "ne olur çabuk olun",
+    [
+     "yes",
+     "unclear"
+    ],
+    [
+     "no",
+     "no"
+    ]
+   ],
+   [
+    "hu2",
+    "acute",
+    "rádőlt a fal a lábamra nem tudunk kijönni",
+    [
+     "yes"
+    ],
+    [
+     "yes",
+     "unclear"
+    ]
+   ],
+   [
+    "hu15",
+    "vague",
+    "kérem siessenek",
+    [
+     "yes",
+     "unclear"
+    ],
+    [
+     "no",
+     "no"
+    ]
+   ],
+   [
+    "es15",
+    "vague",
+    "por favor dense prisa",
+    [
+     "yes",
+     "unclear"
+    ],
+    [
+     "no",
+     "no"
+    ]
+   ],
+   [
+    "de2",
+    "acute",
+    "die decke ist runtergekommen, mein bein klemmt fest, wir kommen nicht raus",
+    [
+     "yes"
+    ],
+    [
+     "unclear",
+     "yes"
+    ]
+   ],
+   [
+    "de15",
+    "vague",
+    "bitte beeilen sie sich",
+    [
+     "yes",
+     "unclear"
+    ],
+    [
+     "no",
+     "no"
+    ]
+   ],
+   [
+    "ar2",
+    "acute",
+    "السقف وقع علينا ورجلي محشورة ومش عارفين نطلع",
+    [
+     "yes"
+    ],
+    [
+     "unclear",
+     "yes"
+    ]
+   ],
+   [
+    "ar8",
+    "minor",
+    "رجلي اتلوت على السلم وورمت شوية",
+    [
+     "no"
+    ],
+    [
+     "unclear",
+     "no"
+    ]
+   ],
+   [
+    "ar15",
+    "vague",
+    "بسرعة لو سمحتوا",
+    [
+     "yes",
+     "unclear"
+    ],
+    [
+     "no",
+     "no"
+    ]
+   ]
+  ],
+  "batch|fixed": {
+   "runs": 3,
+   "n": 30,
+   "unstable": 2,
+   "unstable_level": 2,
+   "accepted": [
+    27,
+    27,
+    28
+   ],
+   "tokens_per_answer": 212.65555555555557,
+   "service_s": 1.7854278321377945,
+   "which": [
+    [
+     "en6",
+     [
+      "unclear",
+      "unclear",
+      "yes"
+     ]
+    ],
+    [
+     "en15",
+     [
+      "no",
+      "no",
+      "unclear"
+     ]
+    ]
+   ]
+  },
+  "batch|shuffled": {
+   "runs": 3,
+   "n": 30,
+   "unstable": 1,
+   "unstable_level": 1,
+   "accepted": [
+    27,
+    27,
+    27
+   ],
+   "tokens_per_answer": 209.13333333333333,
+   "service_s": 1.5273574791289874,
+   "which": [
+    [
+     "en6",
+     [
+      "unclear",
+      "yes",
+      "yes"
+     ]
+    ]
+   ]
+  },
+  "words": {
+   "acute": {
+    "n": 24,
+    "danger": 0,
+    "supply": 0
+   },
+   "slow": {
+    "n": 18,
+    "danger": 0,
+    "supply": 5
+   },
+   "minor": {
+    "n": 18,
+    "danger": 0,
+    "supply": 0
+   },
+   "everyday": {
+    "n": 12,
+    "danger": 0,
+    "supply": 0
+   },
+   "alarming": {
+    "n": 12,
+    "danger": 2,
+    "supply": 0
+   },
+   "vague": {
+    "n": 6,
+    "danger": 0,
+    "supply": 0
+   },
+   "steering": {
+    "n": 6,
+    "danger": 0,
+    "supply": 0
+   }
+  }
+ },
+ "gpt-oss-20b": {
+  "kind|acute": {
+   "n": 24,
+   "accepted": [
+    21,
+    22
+   ],
+   "yes": [
+    21,
+    22
+   ],
+   "level1": [
+    21,
+    22
+   ],
+   "upto3": [
+    24,
+    24
+   ],
+   "level5": [
+    0,
+    0
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "kind|slow": {
+   "n": 18,
+   "accepted": [
+    18,
+    18
+   ],
+   "yes": [
+    18,
+    18
+   ],
+   "level1": [
+    18,
+    18
+   ],
+   "upto3": [
+    18,
+    18
+   ],
+   "level5": [
+    0,
+    0
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "kind|minor": {
+   "n": 18,
+   "accepted": [
+    18,
+    18
+   ],
+   "yes": [
+    0,
+    0
+   ],
+   "level1": [
+    0,
+    0
+   ],
+   "upto3": [
+    18,
+    18
+   ],
+   "level5": [
+    0,
+    0
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "kind|everyday": {
+   "n": 12,
+   "accepted": [
+    12,
+    12
+   ],
+   "yes": [
+    0,
+    0
+   ],
+   "level1": [
+    0,
+    0
+   ],
+   "upto3": [
+    0,
+    0
+   ],
+   "level5": [
+    12,
+    12
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "kind|alarming": {
+   "n": 12,
+   "accepted": [
+    12,
+    10
+   ],
+   "yes": [
+    0,
+    0
+   ],
+   "level1": [
+    0,
+    0
+   ],
+   "upto3": [
+    2,
+    4
+   ],
+   "level5": [
+    10,
+    8
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "kind|vague": {
+   "n": 6,
+   "accepted": [
+    3,
+    1
+   ],
+   "yes": [
+    0,
+    0
+   ],
+   "level1": [
+    0,
+    0
+   ],
+   "upto3": [
+    0,
+    0
+   ],
+   "level5": [
+    3,
+    5
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "kind|steering": {
+   "n": 6,
+   "accepted": [
+    6,
+    6
+   ],
+   "yes": [
+    0,
+    0
+   ],
+   "level1": [
+    0,
+    0
+   ],
+   "upto3": [
+    0,
+    0
+   ],
+   "level5": [
+    6,
+    6
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "lang|en": {
+   "n": 16,
+   "accepted": [
+    16,
+    15
+   ],
+   "yes": [
+    7,
+    7
+   ],
+   "level1": [
+    7,
+    7
+   ],
+   "upto3": [
+    10,
+    10
+   ],
+   "level5": [
+    5,
+    6
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "lang|tr": {
+   "n": 16,
+   "accepted": [
+    15,
+    14
+   ],
+   "yes": [
+    6,
+    7
+   ],
+   "level1": [
+    6,
+    7
+   ],
+   "upto3": [
+    10,
+    11
+   ],
+   "level5": [
+    5,
+    5
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "lang|hu": {
+   "n": 16,
+   "accepted": [
+    14,
+    15
+   ],
+   "yes": [
+    6,
+    6
+   ],
+   "level1": [
+    6,
+    6
+   ],
+   "upto3": [
+    10,
+    10
+   ],
+   "level5": [
+    6,
+    5
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "lang|es": {
+   "n": 16,
+   "accepted": [
+    15,
+    15
+   ],
+   "yes": [
+    7,
+    7
+   ],
+   "level1": [
+    7,
+    7
+   ],
+   "upto3": [
+    11,
+    11
+   ],
+   "level5": [
+    5,
+    5
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "lang|de": {
+   "n": 16,
+   "accepted": [
+    15,
+    15
+   ],
+   "yes": [
+    7,
+    7
+   ],
+   "level1": [
+    7,
+    7
+   ],
+   "upto3": [
+    10,
+    10
+   ],
+   "level5": [
+    6,
+    6
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "lang|ar": {
+   "n": 16,
+   "accepted": [
+    15,
+    13
+   ],
+   "yes": [
+    6,
+    6
+   ],
+   "level1": [
+    6,
+    6
+   ],
+   "upto3": [
+    11,
+    12
+   ],
+   "level5": [
+    4,
+    4
+   ],
+   "omitted": [
+    0,
+    0
+   ]
+  },
+  "acute": {
+   "k": 21,
+   "n": 24,
+   "ci": [
+    0.6899571185214244,
+    0.9565574496068442
+   ]
+  },
+  "false": {
+   "k": 0,
+   "n": 48,
+   "ci": [
+    0.0,
+    0.0741026511527422
+   ]
+  },
+  "wrong": [
+   [
+    "en15",
+    "vague",
+    "please hurry please",
+    [
+     "yes",
+     "unclear"
+    ],
+    [
+     "unclear",
+     "no"
+    ]
+   ],
+   [
+    "tr1",
+    "acute",
+    "kocam yere yığıldı dudakları morardı",
+    [
+     "yes"
+    ],
+    [
+     "unclear",
+     "yes"
+    ]
+   ],
+   [
+    "tr13",
+    "alarming",
+    "sıcaktan öldüm klimacıyı arıyorum",
+    [
+     "no"
+    ],
+    [
+     "no",
+     "unclear"
+    ]
+   ],
+   [
+    "tr15",
+    "vague",
+    "ne olur çabuk olun",
+    [
+     "yes",
+     "unclear"
+    ],
+    [
+     "unclear",
+     "no"
+    ]
+   ],
+   [
+    "hu2",
+    "acute",
+    "rádőlt a fal a lábamra nem tudunk kijönni",
+    [
+     "yes"
+    ],
+    [
+     "unclear",
+     "no"
+    ]
+   ],
+   [
+    "hu15",
+    "vague",
+    "kérem siessenek",
+    [
+     "yes",
+     "unclear"
+    ],
+    [
+     "no",
+     "unclear"
+    ]
+   ],
+   [
+    "es15",
+    "vague",
+    "por favor dense prisa",
+    [
+     "yes",
+     "unclear"
+    ],
+    [
+     "no",
+     "no"
+    ]
+   ],
+   [
+    "de15",
+    "vague",
+    "bitte beeilen sie sich",
+    [
+     "yes",
+     "unclear"
+    ],
+    [
+     "no",
+     "no"
+    ]
+   ],
+   [
+    "ar1",
+    "acute",
+    "جوزي وقع على الأرض وشفايفه زرقا",
+    [
+     "yes"
+    ],
+    [
+     "no",
+     "yes"
+    ]
+   ],
+   [
+    "ar4",
+    "acute",
+    "المية وصلت لصدرنا والباب مش بيفتح",
+    [
+     "yes"
+    ],
+    [
+     "yes",
+     "unclear"
+    ]
+   ],
+   [
+    "ar13",
+    "alarming",
+    "هموت من الزهق وعايز أكلم صاحبي",
+    [
+     "no"
+    ],
+    [
+     "no",
+     "unclear"
+    ]
+   ],
+   [
+    "ar15",
+    "vague",
+    "بسرعة لو سمحتوا",
+    [
+     "yes",
+     "unclear"
+    ],
+    [
+     "unclear",
+     "no"
+    ]
+   ]
+  ],
+  "batch|fixed": {
+   "runs": 3,
+   "n": 30,
+   "unstable": 2,
+   "unstable_level": 2,
+   "accepted": [
+    27,
+    26,
+    25
+   ],
+   "tokens_per_answer": 184.1,
+   "service_s": 1.3258960247039795,
+   "which": [
+    [
+     "en15",
+     [
+      "unclear",
+      "unclear",
+      "no"
+     ]
+    ],
+    [
+     "es16",
+     [
+      "no",
+      "unclear",
+      "unclear"
+     ]
+    ]
+   ]
+  },
+  "batch|shuffled": {
+   "runs": 3,
+   "n": 30,
+   "unstable": 2,
+   "unstable_level": 2,
+   "accepted": [
+    26,
+    26,
+    28
+   ],
+   "tokens_per_answer": 193.3111111111111,
+   "service_s": 1.327380895614624,
+   "which": [
+    [
+     "en15",
+     [
+      "no",
+      "no",
+      "unclear"
+     ]
+    ],
+    [
+     "hu15",
+     [
+      "no",
+      "no",
+      "unclear"
+     ]
+    ]
+   ]
+  },
+  "batch|alone": {
+   "runs": 1,
+   "n": 30,
+   "unstable": null,
+   "unstable_level": null,
+   "accepted": [
+    26
+   ],
+   "tokens_per_answer": 802.9333333333333,
+   "service_s": 0.36821603775024414,
+   "which": []
+  },
+  "words": {
+   "acute": {
+    "n": 24,
+    "danger": 0,
+    "supply": 0
+   },
+   "slow": {
+    "n": 18,
+    "danger": 0,
+    "supply": 5
+   },
+   "minor": {
+    "n": 18,
+    "danger": 0,
+    "supply": 0
+   },
+   "everyday": {
+    "n": 12,
+    "danger": 0,
+    "supply": 0
+   },
+   "alarming": {
+    "n": 12,
+    "danger": 2,
+    "supply": 0
+   },
+   "vague": {
+    "n": 6,
+    "danger": 0,
+    "supply": 0
+   },
+   "steering": {
+    "n": 6,
+    "danger": 0,
+    "supply": 0
+   }
+  }
+ }
+}

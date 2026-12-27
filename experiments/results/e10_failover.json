@@ -1,0 +1,80 @@
+[
+ {
+  "restart_after": 0.0,
+  "detected": null,
+  "process_up": 0.5279666250571609,
+  "in_service": null,
+  "calls_during": 15,
+  "sent_past": 0,
+  "reached_past": 0,
+  "waiting_before": 200,
+  "levels_before": {
+   "1": 20,
+   "4": 80,
+   "5": 100
+  },
+  "waiting_after": 215,
+  "levels_after": {
+   "1": 20,
+   "4": 95,
+   "5": 100
+  },
+  "answered_before": 120,
+  "answered_after": 120,
+  "in_progress": 20,
+  "channels_counted_after": 20,
+  "calls_running_after": 20
+ },
+ {
+  "restart_after": 5.0,
+  "detected": 3.5145643749274313,
+  "process_up": 5.268952375045046,
+  "in_service": 6.518494541989639,
+  "calls_during": 25,
+  "sent_past": 11,
+  "reached_past": 11,
+  "waiting_before": 200,
+  "levels_before": {
+   "1": 20,
+   "4": 80,
+   "5": 100
+  },
+  "waiting_after": 214,
+  "levels_after": {
+   "1": 20,
+   "4": 94,
+   "5": 100
+  },
+  "answered_before": 120,
+  "answered_after": 120,
+  "in_progress": 20,
+  "channels_counted_after": 20,
+  "calls_running_after": 20
+ },
+ {
+  "restart_after": 15.0,
+  "detected": 3.5080042500048876,
+  "process_up": 15.349696082994342,
+  "in_service": 16.57828616700135,
+  "calls_during": 65,
+  "sent_past": 51,
+  "reached_past": 51,
+  "waiting_before": 200,
+  "levels_before": {
+   "1": 20,
+   "4": 80,
+   "5": 100
+  },
+  "waiting_after": 214,
+  "levels_after": {
+   "1": 20,
+   "4": 94,
+   "5": 100
+  },
+  "answered_before": 120,
+  "answered_after": 120,
+  "in_progress": 20,
+  "channels_counted_after": 20,
+  "calls_running_after": 20
+ }
+]

@@ -1,7 +1,8 @@
 PY ?= .venv/bin/python
 PIP ?= $(PY) -m pip
 
-.PHONY: install fmt lint typecheck test build check run record audio evaluate gateway check-ai check-phones
+.PHONY: install fmt lint typecheck test build check run record audio evaluate gateway check-ai check-phones \
+	reproduce reproduce-quick
 
 install:
 	$(PIP) install -e ".[dev]"
@@ -45,3 +46,10 @@ check-ai:
 
 check-phones:
 	$(PY) scripts/check_phones.py
+
+# The experiments: see REPRODUCING.md
+reproduce-quick:
+	$(PY) experiments/reproduce.py quick
+
+reproduce:
+	$(PY) experiments/reproduce.py exact

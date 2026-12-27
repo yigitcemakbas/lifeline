@@ -1,0 +1,76 @@
+{
+ "before": [
+  [
+   1,
+   "my father is not breathing"
+  ],
+  [
+   3,
+   "broken wrist"
+  ],
+  [
+   4,
+   ""
+  ],
+  [
+   5,
+   "calling my sister"
+  ],
+  [
+   5,
+   "i need a taxi"
+  ]
+ ],
+ "during": [
+  [
+   1,
+   "my father is not breathing",
+   false
+  ],
+  [
+   3,
+   "broken wrist",
+   false
+  ],
+  [
+   4,
+   "",
+   false
+  ],
+  [
+   5,
+   "calling my sister",
+   false
+  ],
+  [
+   5,
+   "i need a taxi",
+   false
+  ]
+ ],
+ "addresses_kept": [
+  true,
+  true,
+  true,
+  true,
+  true,
+  true,
+  true
+ ],
+ "radio_back_s": 2.3006644248962402,
+ "connected": [
+  6,
+  4,
+  5,
+  2,
+  3
+ ],
+ "line_after": [],
+ "refused": {
+  "2": [],
+  "3": [],
+  "4": [],
+  "5": [],
+  "6": []
+ }
+}

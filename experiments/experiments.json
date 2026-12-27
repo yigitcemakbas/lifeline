@@ -1,0 +1,740 @@
+[
+ {
+  "id": "example",
+  "title": "Worked example with eight callers",
+  "kind": "exact",
+  "shows": "How the rules place eight callers",
+  "runs": [
+   {
+    "command": "example.py",
+    "writes": [
+     "example"
+    ]
+   }
+  ],
+  "seconds": 1
+ },
+ {
+  "id": "E1",
+  "title": "Four emergency scenarios",
+  "kind": "exact",
+  "shows": "Waits in the replays under every compared order",
+  "runs": [
+   {
+    "command": "e1c_setup_time.py",
+    "writes": [
+     "e1c_setup_time"
+    ]
+   },
+   {
+    "command": "e1b_picture.py",
+    "writes": [
+     "e1b_picture"
+    ]
+   }
+  ],
+  "seconds": 17
+ },
+ {
+  "id": "E2",
+  "title": "One congested cell",
+  "kind": "exact",
+  "shows": "Life-threatening requests at seven loads",
+  "runs": [
+   {
+    "command": "e2_cell.py 0.8 200",
+    "writes": [
+     "e2_0.8"
+    ]
+   },
+   {
+    "command": "e2_cell.py 1.0 200",
+    "writes": [
+     "e2_1.0"
+    ]
+   },
+   {
+    "command": "e2_cell.py 1.2 200",
+    "writes": [
+     "e2_1.2"
+    ]
+   },
+   {
+    "command": "e2_cell.py 1.5 200",
+    "writes": [
+     "e2_1.5"
+    ]
+   },
+   {
+    "command": "e2_cell.py 2.0 200",
+    "writes": [
+     "e2_2.0"
+    ]
+   },
+   {
+    "command": "e2_cell.py 2.5 200",
+    "writes": [
+     "e2_2.5"
+    ]
+   },
+   {
+    "command": "e2_cell.py 3.0 200",
+    "writes": [
+     "e2_3.0"
+    ]
+   }
+  ],
+  "seconds": 77
+ },
+ {
+  "id": "E3",
+  "title": "One station with the gateway",
+  "kind": "exact",
+  "shows": "The main result: 25 s instead of 278 s for users in danger, and how it depends on every assumption",
+  "runs": [
+   {
+    "command": "e3_gateway.py 40",
+    "writes": [
+     "e3_load",
+     "e3_respond",
+     "e3_silent",
+     "e3_share",
+     "e3_delay",
+     "e3_emergency",
+     "e3_lie",
+     "e3_channels",
+     "e3_patience",
+     "e3_errors"
+    ]
+   },
+   {
+    "command": "e3b_detail.py",
+    "writes": [
+     "e3b_detail",
+     "e4b_imperfect"
+    ]
+   }
+  ],
+  "seconds": 380
+ },
+ {
+  "id": "E4",
+  "title": "Ordering code against queueing theory",
+  "kind": "exact",
+  "shows": "The formulas for marked callers, for backlogs and for several levels hold for the code that orders real calls",
+  "runs": [
+   {
+    "command": "e4_theory.py",
+    "writes": [
+     "e4_theory"
+    ]
+   },
+   {
+    "command": "e4c_backlog.py",
+    "writes": [
+     "e4c_backlog"
+    ]
+   },
+   {
+    "command": "e4d_levels.py",
+    "writes": [
+     "e4d_levels"
+    ]
+   }
+  ],
+  "seconds": 34
+ },
+ {
+  "id": "E5",
+  "title": "Speech recognition on the recordings",
+  "kind": "exact",
+  "shows": "Word error rate of the stored transcripts",
+  "runs": [
+   {
+    "command": "e5_speech.py",
+    "writes": [
+     "e5_speech"
+    ]
+   }
+  ],
+  "seconds": 1
+ },
+ {
+  "id": "E5-noise",
+  "title": "Speech recognition with other voices behind",
+  "kind": "service",
+  "shows": "Word error rate with noise",
+  "needs": [
+   "GROQ_API_KEY",
+   "ffmpeg"
+  ],
+  "runs": [
+   {
+    "command": "e5b_noise.py",
+    "writes": [
+     "e5b_noise"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "E6",
+  "title": "Running time of the ordering",
+  "kind": "computer",
+  "shows": "Microseconds for each operation",
+  "runs": [
+   {
+    "command": "e6_scale.py",
+    "writes": [
+     "e6_scale"
+    ]
+   }
+  ],
+  "seconds": 17
+ },
+ {
+  "id": "E7",
+  "title": "Reading 48 answers",
+  "kind": "service",
+  "shows": "Dangers that the models recognise",
+  "needs": [
+   "GROQ_API_KEY"
+  ],
+  "note": "The published readings were made with instruction 1 (see instructions/README.md).",
+  "runs": [
+   {
+    "command": "e7_answers.py openai/gpt-oss-120b",
+    "writes": [
+     "e7_gpt-oss-120b"
+    ]
+   },
+   {
+    "command": "e7_answers.py openai/gpt-oss-20b",
+    "writes": [
+     "e7_gpt-oss-20b"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "E7-heldout",
+  "title": "Reading 96 held-out answers",
+  "kind": "service",
+  "shows": "Dangers that the models recognise in answers written after the instruction",
+  "needs": [
+   "GROQ_API_KEY"
+  ],
+  "note": "The published readings were made with instruction 1.",
+  "runs": [
+   {
+    "command": "e7b_heldout.py openai/gpt-oss-120b",
+    "writes": [
+     "e7b_gpt-oss-120b"
+    ]
+   },
+   {
+    "command": "e7b_heldout.py openai/gpt-oss-20b",
+    "writes": [
+     "e7b_gpt-oss-20b"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "E7-report",
+  "title": "Statistics of the held-out readings",
+  "kind": "exact",
+  "shows": "Tables of the held-out answers, computed from the stored readings",
+  "runs": [
+   {
+    "command": "e7b_report.py",
+    "writes": [
+     "e7b_report"
+    ]
+   }
+  ],
+  "seconds": 1
+ },
+ {
+  "id": "E8",
+  "title": "Signalling of one waiting call",
+  "kind": "computer",
+  "shows": "Messages and bytes between the gateway and a waiting telephone",
+  "runs": [
+   {
+    "command": "e8_signalling.py",
+    "writes": [
+     "e8_signalling"
+    ]
+   }
+  ],
+  "seconds": 132
+ },
+ {
+  "id": "E9",
+  "title": "Changed rules and unfavourable conditions",
+  "kind": "exact",
+  "shows": "Surges, wrong channel numbers, false claims, fake calls and learning",
+  "runs": [
+   {
+    "command": "e9_variants.py 40 bursts capacity pessimistic remedies honesty redial fakes learning",
+    "writes": [
+     "e9_bursts",
+     "e9_capacity",
+     "e9_pessimistic",
+     "e9_remedies",
+     "e9_honesty",
+     "e9_redial",
+     "e9_fakes",
+     "e9_learning"
+    ]
+   },
+   {
+    "command": "e22_lies.py 20",
+    "writes": [
+     "e22_lies"
+    ]
+   }
+  ],
+  "seconds": 792
+ },
+ {
+  "id": "E10",
+  "title": "The gateway is killed while calls wait",
+  "kind": "computer",
+  "shows": "Places and answers survive",
+  "runs": [
+   {
+    "command": "e10_failover.py",
+    "writes": [
+     "e10_failover"
+    ]
+   }
+  ],
+  "seconds": 78
+ },
+ {
+  "id": "E11",
+  "title": "Thousands of held calls",
+  "kind": "computer",
+  "shows": "Processor load, memory and messages",
+  "runs": [
+   {
+    "command": "e11_signalling_scale.py 1000",
+    "writes": [
+     "e11_1000"
+    ]
+   },
+   {
+    "command": "e11_signalling_scale.py 5000",
+    "writes": [
+     "e11_5000"
+    ]
+   },
+   {
+    "command": "e11_signalling_scale.py 10000",
+    "writes": [
+     "e11_10000"
+    ]
+   }
+  ],
+  "seconds": 349
+ },
+ {
+  "id": "E12",
+  "title": "Distance to help",
+  "kind": "exact",
+  "shows": "Longest time until help under four orders",
+  "runs": [
+   {
+    "command": "e12_distance.py 48",
+    "writes": [
+     "e12_distance"
+    ]
+   }
+  ],
+  "seconds": 16
+ },
+ {
+  "id": "E13",
+  "title": "Complete outage and return",
+  "kind": "exact",
+  "shows": "71 s instead of 292 s after the station returns",
+  "runs": [
+   {
+    "command": "e13_outage.py 40",
+    "writes": [
+     "e13_outage"
+    ]
+   }
+  ],
+  "seconds": 21
+ },
+ {
+  "id": "E14",
+  "title": "Messages from Haiti, 2010",
+  "kind": "service",
+  "shows": "How the models read real messages",
+  "needs": [
+   "GROQ_API_KEY",
+   "haiti"
+  ],
+  "note": "The published readings were made with instruction 2.",
+  "runs": [
+   {
+    "command": "e14_haiti.py {haiti} held original openai/gpt-oss-120b 40,40,60",
+    "writes": [
+     "e14_held_original_gpt-oss-120b"
+    ]
+   },
+   {
+    "command": "e14_haiti.py {haiti} held original openai/gpt-oss-20b 40,40,60",
+    "writes": [
+     "e14_held_original_gpt-oss-20b"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "E15",
+  "title": "Priority for emergency numbers",
+  "kind": "exact",
+  "shows": "The strongest rule of present networks, with and without Lifeline",
+  "runs": [
+   {
+    "command": "e15_number.py 40",
+    "writes": [
+     "e15_number"
+    ]
+   }
+  ],
+  "seconds": 139
+ },
+ {
+  "id": "E16",
+  "title": "Random damaged networks",
+  "kind": "exact",
+  "shows": "Share of life-threatening requests connected in 400 generated networks",
+  "runs": [
+   {
+    "command": "e16_random.py 200 good moderate",
+    "writes": [
+     "e16_moderate_good"
+    ]
+   },
+   {
+    "command": "e16_random.py 200 poor moderate",
+    "writes": [
+     "e16_moderate_poor"
+    ]
+   },
+   {
+    "command": "e16_random.py 200 good severe",
+    "writes": [
+     "e16_severe_good"
+    ]
+   },
+   {
+    "command": "e16_random.py 200 poor severe",
+    "writes": [
+     "e16_severe_poor"
+    ]
+   }
+  ],
+  "seconds": 513
+ },
+ {
+  "id": "E17",
+  "title": "Unknown capacity",
+  "kind": "exact",
+  "shows": "The gateway finds out what a station can carry",
+  "runs": [
+   {
+    "command": "e17_discovery.py 30",
+    "writes": [
+     "e17_discovery"
+    ]
+   }
+  ],
+  "seconds": 203
+ },
+ {
+  "id": "E18",
+  "title": "Speed of the language model",
+  "kind": "exact",
+  "shows": "Waits when the model is slower than the answers",
+  "runs": [
+   {
+    "command": "e18_reader.py 6",
+    "writes": [
+     "e18_reader"
+    ]
+   }
+  ],
+  "seconds": 230
+ },
+ {
+  "id": "E19",
+  "title": "Telephones that give up",
+  "kind": "exact",
+  "shows": "Waits when telephones end a held call by themselves",
+  "runs": [
+   {
+    "command": "e19_handset.py 40",
+    "writes": [
+     "e19_handset"
+    ]
+   }
+  ],
+  "seconds": 90
+ },
+ {
+  "id": "E19-phones",
+  "title": "Two real SIP telephones hold for ten minutes",
+  "kind": "phones",
+  "shows": "baresip and PJSIP keep the call",
+  "needs": [
+   "baresip",
+   "pjsua"
+  ],
+  "runs": [
+   {
+    "command": "e21_hold.py 10",
+    "writes": [
+     "e21_hold"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "E20",
+  "title": "Every telephone calls at once",
+  "kind": "computer",
+  "shows": "Time until every call has a place",
+  "runs": [
+   {
+    "command": "e20_storm.py 5000 0.0",
+    "writes": [
+     "e20_5000_0.0"
+    ]
+   },
+   {
+    "command": "e20_storm.py 10000 0.0",
+    "writes": [
+     "e20_10000_0.0"
+    ]
+   },
+   {
+    "command": "e20_storm.py 10000 0.3",
+    "writes": [
+     "e20_10000_0.3"
+    ]
+   }
+  ],
+  "seconds": 85
+ },
+ {
+  "id": "E23",
+  "title": "Users who give up",
+  "kind": "exact",
+  "shows": "Proposition on abandonment, by simulation",
+  "runs": [
+   {
+    "command": "e23_theorem.py 6000",
+    "writes": [
+     "e23_theorem"
+    ]
+   },
+   {
+    "command": "e23_theorem.py symmetric 12000",
+    "writes": [
+     "e23_symmetric"
+    ]
+   }
+  ],
+  "seconds": 228
+ },
+ {
+  "id": "E24",
+  "title": "Further messages, extended instruction",
+  "kind": "service",
+  "shows": "Messages about rubble or trapped people that nobody had read before",
+  "needs": [
+   "GROQ_API_KEY",
+   "haiti"
+  ],
+  "note": "The published readings were made with instruction 3, which is the one in the code. The script waits when the free quota is used up.",
+  "runs": [
+   {
+    "command": "e24_unseen.py {haiti} openai/gpt-oss-120b",
+    "writes": [
+     "e24_gpt-oss-120b"
+    ]
+   },
+   {
+    "command": "e24_unseen.py {haiti} openai/gpt-oss-20b",
+    "writes": [
+     "e24_gpt-oss-20b"
+    ]
+   },
+   {
+    "command": "e24b_repeat.py {haiti}",
+    "writes": [
+     "e24b_repeat"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "E25",
+  "title": "A 5G network in software",
+  "kind": "docker",
+  "shows": "Order, timers, sleeping handsets and a failed cell in Open5GS, UERANSIM and Kamailio",
+  "needs": [
+   "docker"
+  ],
+  "runs": [
+   {
+    "command": "e25_core.py order",
+    "writes": [
+     "e25_order"
+    ]
+   },
+   {
+    "command": "e25_core.py timers",
+    "writes": [
+     "e25_timers"
+    ]
+   },
+   {
+    "command": "e25_core.py timers_kept",
+    "writes": [
+     "e25_timers_kept"
+    ]
+   },
+   {
+    "command": "e25_core.py idle",
+    "writes": [
+     "e25_idle"
+    ]
+   },
+   {
+    "command": "e25_core.py failure",
+    "writes": [
+     "e25_failure"
+    ]
+   },
+   {
+    "command": "e25_core.py failure_same_cell",
+    "writes": [
+     "e25_failure_same_cell"
+    ]
+   }
+  ]
+ },
+ {
+  "id": "E26",
+  "title": "Other distributions",
+  "kind": "exact",
+  "shows": "Durations and patience that are not exponential",
+  "runs": [
+   {
+    "command": "e26_shapes.py 20",
+    "writes": [
+     "e26_shapes"
+    ]
+   }
+  ],
+  "seconds": 120
+ },
+ {
+  "id": "E27",
+  "title": "Silence against false claims",
+  "kind": "exact",
+  "shows": "Where the benefit disappears",
+  "runs": [
+   {
+    "command": "e27_map.py 20",
+    "writes": [
+     "e27_map"
+    ]
+   }
+  ],
+  "seconds": 60
+ },
+ {
+  "id": "E28",
+  "title": "Only a digit gets through",
+  "kind": "exact",
+  "shows": "23 s with correct digits, 73 s if one in five is wrong",
+  "runs": [
+   {
+    "command": "e28_digit.py 40",
+    "writes": [
+     "e28_digit"
+    ]
+   }
+  ],
+  "seconds": 78
+ },
+ {
+  "id": "E29",
+  "title": "Independent checks of the proofs",
+  "kind": "exact",
+  "shows": "A Markov chain and full enumeration, without the code of the gateway",
+  "runs": [
+   {
+    "command": "e29_proofs.py 3000",
+    "writes": [
+     "e29_proofs"
+    ]
+   }
+  ],
+  "seconds": 34
+ },
+ {
+  "id": "E30",
+  "title": "A second simulation",
+  "kind": "exact",
+  "shows": "E3 again with a program written separately",
+  "runs": [
+   {
+    "command": "e30_second_simulation.py 40",
+    "writes": [
+     "e30_second_simulation"
+    ]
+   }
+  ],
+  "seconds": 41
+ },
+ {
+  "id": "E31",
+  "title": "Scarce signalling",
+  "kind": "exact",
+  "shows": "How much of the benefit is lost when requests do not arrive",
+  "runs": [
+   {
+    "command": "e31_signalling_loss.py 40",
+    "writes": [
+     "e31_signalling_loss"
+    ]
+   }
+  ],
+  "seconds": 11
+ },
+ {
+  "id": "E32",
+  "title": "A stricter rule for the last place",
+  "kind": "exact",
+  "shows": "Three rules for calls that the model reads as harmless",
+  "runs": [
+   {
+    "command": "e32_confirmed.py 40",
+    "writes": [
+     "e32_confirmed"
+    ]
+   }
+  ],
+  "seconds": 331
+ }
+]

@@ -1,0 +1,2 @@
+# These scripts are not part of the package, so its rules do not apply here.
+exclude = ["*"]

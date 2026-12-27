@@ -1,0 +1,29 @@
+{
+ "minutes": 10.0,
+ "before": {
+  "sip:bare": "waiting",
+  "sip:pj": "waiting"
+ },
+ "after": {
+  "sip:bare": "connected",
+  "sip:pj": "connected"
+ },
+ "legs": [
+  "up",
+  "up"
+ ],
+ "first_not_waiting_s": null,
+ "invites": [
+  [
+   2.5,
+   6110,
+   "INVITE"
+  ],
+  [
+   2.69,
+   6300,
+   "INVITE"
+  ]
+ ],
+ "cancels": []
+}

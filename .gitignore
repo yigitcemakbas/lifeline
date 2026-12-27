@@ -13,7 +13,10 @@ build/
 .claude/
 *.log
 
-# Only the two papers are published; their sources and experiments stay local
+# Only the PDF files of the papers are part of the repository
 paper/*
 !paper/Lifeline_paper.pdf
 !paper/Lifeline_short_paper.pdf
+
+# New results of repeated experiments
+experiments/reproduced*/

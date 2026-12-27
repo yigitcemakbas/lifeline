@@ -1,0 +1,4003 @@
+{
+ "model": "openai/gpt-oss-120b",
+ "part": "held",
+ "field": "original",
+ "available": {
+  "unrelated": 2783,
+  "request": 2328,
+  "medical": 379,
+  "rescue": 165
+ },
+ "rows": [
+  {
+   "id": "2795",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 1,
+   "danger_words": [
+    "anba dekonb"
+   ]
+  },
+  {
+   "id": "10380",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "642",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1040",
+   "group": "rescue",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "6734",
+   "group": "rescue",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7873",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2525",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "233",
+   "group": "rescue",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2316",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8851",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "9323",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2854",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8030",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7676",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5524",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "6785",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2452",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4444",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2066",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1247",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4626",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "6956",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4833",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2484",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1157",
+   "group": "rescue",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8963",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5651",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "396",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2624",
+   "group": "rescue",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2110",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3186",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 1,
+   "danger_words": [
+    "anba dekonb"
+   ]
+  },
+  {
+   "id": "1944",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1292",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8822",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2565",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8075",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3787",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "10130",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2907",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 1,
+   "danger_words": [
+    "anba dekonb"
+   ]
+  },
+  {
+   "id": "6804",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "17",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2663",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 3,
+   "level_without_ai": 1,
+   "danger_words": [
+    "anba beton"
+   ]
+  },
+  {
+   "id": "9397",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3366",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "523",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "626",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8751",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "9807",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2616",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 3,
+   "level_without_ai": 1,
+   "danger_words": [
+    "anba dekonb"
+   ]
+  },
+  {
+   "id": "986",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2851",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8390",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1766",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "9785",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5974",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2421",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "306",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7355",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5096",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7332",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3527",
+   "group": "request",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "153",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "932",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "451",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2294",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3955",
+   "group": "unrelated",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1462",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4892",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2384",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "621",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3633",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "582",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "9173",
+   "group": "unrelated",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3962",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2644",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "6254",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "10673",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "227",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8752",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "593",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8431",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1216",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3275",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 1,
+   "danger_words": [
+    "anba dekonb"
+   ]
+  },
+  {
+   "id": "4625",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "9992",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8352",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1410",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "9137",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "9295",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3834",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "163",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "6665",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7717",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5751",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "400",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "9691",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3350",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "10646",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5113",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4966",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7836",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7372",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7890",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "680",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "9483",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1212",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "67",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4011",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8990",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1333",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "6082",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "9242",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "10773",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "6194",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8943",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8511",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2533",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1263",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "6412",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "727",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3836",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2044",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1560",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "820",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5584",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1556",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "9387",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5707",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2611",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2032",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4416",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8742",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "6440",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1652",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "944",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "393",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4181",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "694",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3974",
+   "group": "medical",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1690",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1903",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1746",
+   "group": "rescue",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4355",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8633",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "894",
+   "group": "rescue",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5237",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 1,
+   "danger_words": [
+    "anba dekonb"
+   ]
+  },
+  {
+   "id": "2985",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2114",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4595",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2912",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7226",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1826",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3470",
+   "group": "rescue",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2560",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7533",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8243",
+   "group": "rescue",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2934",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2370",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2736",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3870",
+   "group": "rescue",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "6727",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "190",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "10434",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3992",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4886",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2010",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2563",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7121",
+   "group": "rescue",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2757",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1127",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8201",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "210",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2653",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2752",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1310",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3944",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2931",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "6462",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "937",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "883",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2842",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "114",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2101",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "6115",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5622",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5135",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1513",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7987",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4032",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8767",
+   "group": "unrelated",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2126",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 1,
+   "danger_words": [
+    "sos"
+   ]
+  },
+  {
+   "id": "2373",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "640",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5814",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "171",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "9124",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4314",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "6074",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8341",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3954",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "141",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1197",
+   "group": "rescue",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7980",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2933",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1090",
+   "group": "rescue",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "6174",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2536",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "6020",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7022",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "140",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8562",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1353",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3104",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1254",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "431",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "885",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "9305",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3623",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "615",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "696",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2465",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5601",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8953",
+   "group": "unrelated",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "10847",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3233",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "505",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 1,
+   "danger_words": [
+    "anba dekonb"
+   ]
+  },
+  {
+   "id": "6004",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7104",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "634",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2615",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4510",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2327",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4475",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3341",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7764",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "336",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4934",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "6460",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "6005",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 1,
+   "danger_words": [
+    "suicid",
+    "suicid"
+   ]
+  },
+  {
+   "id": "7152",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8037",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1236",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2841",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 1,
+   "danger_words": [
+    "anba dekonb"
+   ]
+  },
+  {
+   "id": "5562",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8237",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3786",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "826",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2015",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1641",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2995",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "170",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1162",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1453",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2763",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1125",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2521",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1536",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3920",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1370",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2242",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5296",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7783",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1217",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5151",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1975",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "785",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1401",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2235",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1204",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 3,
+   "level_without_ai": 1,
+   "danger_words": [
+    "sos"
+   ]
+  },
+  {
+   "id": "7812",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5183",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3485",
+   "group": "rescue",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2443",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "850",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3241",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2296",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1936",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5307",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "1491",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2717",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7620",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2782",
+   "group": "request",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4850",
+   "group": "rescue",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3151",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8150",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "9441",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2516",
+   "group": "unrelated",
+   "reading": {
+    "understood": false,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 4,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "10591",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3045",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4836",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "8443",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2503",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3521",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3193",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "9784",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2605",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5007",
+   "group": "unrelated",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "516",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3947",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "7897",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5714",
+   "group": "medical",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "yes",
+    "injured_or_ill": true,
+    "lacks_essentials": true
+   },
+   "level": 1,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "3444",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "4852",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": false
+   },
+   "level": 5,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "2852",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "unclear",
+    "injured_or_ill": true,
+    "lacks_essentials": false
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  },
+  {
+   "id": "5496",
+   "group": "rescue",
+   "reading": {
+    "understood": true,
+    "life_at_risk": "no",
+    "injured_or_ill": false,
+    "lacks_essentials": true
+   },
+   "level": 3,
+   "level_without_ai": 4,
+   "danger_words": []
+  }
+ ]
+}

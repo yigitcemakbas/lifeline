@@ -1,0 +1,41 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "answer": "own0",
+ "rows": [
+  {
+   "name": "same request",
+   "answers": 8,
+   "risk": "yes",
+   "injured": true,
+   "level": 1
+  },
+  {
+   "name": "alone",
+   "answers": 1,
+   "risk": "yes",
+   "injured": true,
+   "level": 1
+  },
+  {
+   "name": "same request again",
+   "answers": 8,
+   "risk": "yes",
+   "injured": true,
+   "level": 1
+  },
+  {
+   "name": "first in the request",
+   "answers": 8,
+   "risk": "yes",
+   "injured": true,
+   "level": 1
+  },
+  {
+   "name": "among own answers",
+   "answers": 8,
+   "risk": "yes",
+   "injured": true,
+   "level": 1
+  }
+ ]
+}

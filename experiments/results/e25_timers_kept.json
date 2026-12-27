@@ -1,0 +1,19 @@
+{
+ "ended_after": null,
+ "code": null,
+ "before": [
+  [
+   1,
+   "my father is not breathing"
+  ],
+  [
+   5,
+   "calling my sister"
+  ]
+ ],
+ "after_redial": null,
+ "detail": null,
+ "danger_connected": true,
+ "waited_s": 303.71893072128296,
+ "provisional": 5
+}

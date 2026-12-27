@@ -1,0 +1,1239 @@
+{
+ "quake_dense_city": {
+  "requests": 24,
+  "status_reports": 4,
+  "updates": 12,
+  "incidents": [
+   {
+    "title": "Building collapse at Lale Apartments block C",
+    "reports": [
+     "C-1",
+     "C-5"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Building collapse at Lail Apartments block C",
+    "reports": [
+     "C-2",
+     "R-1",
+     "C-5",
+     "R-2",
+     "C-16"
+    ],
+    "networks": [
+     "cellular",
+     "tetra"
+    ]
+   },
+   {
+    "title": "Fibre link failure at Aster General Hospital",
+    "reports": [
+     "F-1",
+     "C-15",
+     "F-2"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Grandfather trapped under garden wall on Ridge Lane",
+    "reports": [
+     "C-3"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Husband with chest pains on Bakery Street",
+    "reports": [
+     "C-9"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Gas leak on Poplar Street",
+    "reports": [
+     "C-12"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Power outage affecting oxygen machine on Mosk Lane",
+    "reports": [
+     "C-18"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   }
+  ],
+  "chains": [
+   [],
+   [],
+   []
+  ],
+  "open_questions": [
+   "Exact location of Lale Apartments block C within Z‑NORTH",
+   "Current status of O‑negative blood supply at Aster General",
+   "Exact location of Mosk Lane within the city zones"
+  ],
+  "changed_levels": [
+   "C-5 re-tiered T4 → T1: citizen reporting Lale apartments block C: life threat reported or flagged"
+  ],
+  "interventions": [
+   {
+    "t": 20.0,
+    "label": "Extend T7 Stadium coverage into Medical District",
+    "effect": "Medical District: degraded → congested; sessions now routable: F-2"
+   }
+  ],
+  "sessions": {
+   "C-1": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 6.0,
+     "uncontrolled": 14.95
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 0.45
+    }
+   },
+   "C-2": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 2.0,
+     "uncontrolled": 2.75
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-6": {
+    "level": 4,
+    "wait": {
+     "lifeline": 1.0,
+     "arrival": 1.0,
+     "uncontrolled": 0.25
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "F-1": {
+    "level": 2,
+    "wait": {
+     "lifeline": 2.0,
+     "arrival": 16.0,
+     "uncontrolled": 17.8
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 0.25
+    }
+   },
+   "C-7": {
+    "level": 4,
+    "wait": {
+     "lifeline": 6.0,
+     "arrival": 6.0,
+     "uncontrolled": 12.55
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 0.8
+    }
+   },
+   "R-1": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 0.0,
+     "uncontrolled": 0.0
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-8": {
+    "level": 4,
+    "wait": {
+     "lifeline": 2.0,
+     "arrival": 3.0,
+     "uncontrolled": 1.65
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-3": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 6.0,
+     "uncontrolled": 9.1
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 0.7
+    }
+   },
+   "C-9": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 1.0,
+     "uncontrolled": 1.45
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-4": {
+    "level": 5,
+    "wait": {
+     "lifeline": 3.0,
+     "arrival": 3.0,
+     "uncontrolled": 2.6
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-10": {
+    "level": 4,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 0.0,
+     "uncontrolled": 0.0
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "MS-1": {
+    "level": 4,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 0.0,
+     "uncontrolled": 0.0
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-11": {
+    "level": 4,
+    "wait": {
+     "lifeline": 3.0,
+     "arrival": 3.0,
+     "uncontrolled": 2.75
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-12": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 2.0,
+     "uncontrolled": 1.05
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-5": {
+    "level": 1,
+    "wait": {
+     "lifeline": 4.0,
+     "arrival": 6.0,
+     "uncontrolled": 8.8
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 0.45
+    }
+   },
+   "C-13": {
+    "level": 5,
+    "wait": {
+     "lifeline": 6.0,
+     "arrival": 6.0,
+     "uncontrolled": 7.2
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 0.6
+    }
+   },
+   "C-14": {
+    "level": 4,
+    "wait": {
+     "lifeline": 2.0,
+     "arrival": 2.0,
+     "uncontrolled": 1.3
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-15": {
+    "level": 2,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 6.0,
+     "uncontrolled": 6.95
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 0.6
+    }
+   },
+   "R-2": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 0.0,
+     "uncontrolled": 0.0
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "F-2": {
+    "level": 2,
+    "wait": {
+     "lifeline": 5.0,
+     "arrival": 7.0,
+     "uncontrolled": 6.3
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": false,
+     "uncontrolled": 0.45
+    }
+   },
+   "C-16": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 6.0,
+     "uncontrolled": 5.2
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 0.15
+    }
+   },
+   "C-17": {
+    "level": 4,
+    "wait": {
+     "lifeline": 5.0,
+     "arrival": 5.0,
+     "uncontrolled": 2.35
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 0.8
+    }
+   },
+   "C-18": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 3.0,
+     "uncontrolled": 1.45
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 0.9
+    }
+   },
+   "C-19": {
+    "level": 4,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 0.0,
+     "uncontrolled": 0.0
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   }
+  }
+ },
+ "quake_mountain_valley": {
+  "requests": 15,
+  "status_reports": 4,
+  "updates": 9,
+  "incidents": [
+   {
+    "title": "Yaylakoy Clinic Incident",
+    "reports": [
+     "S-1",
+     "S-2"
+    ],
+    "networks": [
+     "satellite"
+    ]
+   },
+   {
+    "title": "Mountain Pass Landslide",
+    "reports": [
+     "R-1"
+    ],
+    "networks": [
+     "tetra"
+    ]
+   },
+   {
+    "title": "Yaylakoy School Gathering",
+    "reports": [
+     "M-1"
+    ],
+    "networks": [
+     "mesh"
+    ]
+   },
+   {
+    "title": "Father Injury on Main Road",
+    "reports": [
+     "C-4"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Missing Person in Ridge Hamlets",
+    "reports": [
+     "C-1"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Grandma Injury and Road Block in Ridge Hamlets",
+    "reports": [
+     "C-10"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Rescue from Buried Vehicle on Mountain Pass",
+    "reports": [
+     "R-2"
+    ],
+    "networks": [
+     "tetra"
+    ]
+   }
+  ],
+  "chains": [
+   [
+    "Landslide on Mountain Pass Road blocks road to town"
+   ],
+   [
+    "Fire station dispatcher reports radio console down"
+   ]
+  ],
+  "open_questions": [
+   "Is there a second vehicle under the debris?",
+   "Has F.Y. Lachoy been reached by any responder?"
+  ],
+  "changed_levels": [
+   "M-1 re-tiered T3 → T4: school teacher in Yaylakoy: routine population traffic"
+  ],
+  "interventions": [
+   {
+    "t": 21.0,
+    "label": "Bridge Yaylakoy Village mesh to SAT-A Clinic terminal",
+    "effect": "Yaylakoy Village: isolated → connected; sessions now routable: M-1"
+   }
+  ],
+  "sessions": {
+   "S-1": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 0.0,
+     "uncontrolled": 0.0
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-3": {
+    "level": 4,
+    "wait": {
+     "lifeline": 4.0,
+     "arrival": 4.0,
+     "uncontrolled": 5.6
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "R-1": {
+    "level": 1,
+    "wait": {
+     "lifeline": 42.0,
+     "arrival": 42.0,
+     "uncontrolled": 42.0
+    },
+    "connected": {
+     "lifeline": false,
+     "arrival": false,
+     "uncontrolled": 0.0
+    }
+   },
+   "M-1": {
+    "level": 4,
+    "wait": {
+     "lifeline": 15.0,
+     "arrival": 15.0,
+     "uncontrolled": 15.0
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-4": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 5.0,
+     "uncontrolled": 4.75
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-1": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 6.0,
+     "uncontrolled": 4.65
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-5": {
+    "level": 4,
+    "wait": {
+     "lifeline": 6.0,
+     "arrival": 6.0,
+     "uncontrolled": 4.65
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-6": {
+    "level": 4,
+    "wait": {
+     "lifeline": 6.0,
+     "arrival": 6.0,
+     "uncontrolled": 6.55
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-10": {
+    "level": 1,
+    "wait": {
+     "lifeline": 36.0,
+     "arrival": 36.0,
+     "uncontrolled": 36.0
+    },
+    "connected": {
+     "lifeline": false,
+     "arrival": false,
+     "uncontrolled": 0.0
+    }
+   },
+   "R-2": {
+    "level": 1,
+    "wait": {
+     "lifeline": 35.0,
+     "arrival": 35.0,
+     "uncontrolled": 35.0
+    },
+    "connected": {
+     "lifeline": false,
+     "arrival": false,
+     "uncontrolled": 0.0
+    }
+   },
+   "C-7": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 6.0,
+     "uncontrolled": 6.2
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "S-2": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 0.0,
+     "uncontrolled": 0.0
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-8": {
+    "level": 4,
+    "wait": {
+     "lifeline": 6.0,
+     "arrival": 6.0,
+     "uncontrolled": 5.1
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-2": {
+    "level": 4,
+    "wait": {
+     "lifeline": 6.0,
+     "arrival": 6.0,
+     "uncontrolled": 3.85
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-9": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 6.0,
+     "uncontrolled": 4.65
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   }
+  }
+ },
+ "quake_coastal_blackout": {
+  "requests": 14,
+  "status_reports": 5,
+  "updates": 10,
+  "incidents": [
+   {
+    "title": "Ferry Selin Star stranded with passengers, communications outage",
+    "reports": [
+     "F-1",
+     "R-1",
+     "C-3"
+    ],
+    "networks": [
+     "cellular",
+     "tetra"
+    ]
+   },
+   {
+    "title": "School shelter communication outage affecting 800 occupants",
+    "reports": [
+     "F-2",
+     "F-3"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Town centre power outage",
+    "reports": [
+     "C-4"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Woman in labor unable to contact hospital",
+    "reports": [
+     "C-5"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Tsunami siren rumors at East Beach",
+    "reports": [
+     "M-1"
+    ],
+    "networks": [
+     "mesh"
+    ]
+   },
+   {
+    "title": "Tsunami warning uncertainty at East Beach",
+    "reports": [
+     "C-1"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Restaurant freezer spoilage risk, generator request",
+    "reports": [
+     "C-6"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Elderly man collapsed at central pharmacy, ambulance line busy",
+    "reports": [
+     "C-2"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Dialysis need unmet due to clinic closure",
+    "reports": [
+     "C-8"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   }
+  ],
+  "chains": [
+   [
+    "FT-1 coastal fibre trunk loss of light eliminates data path.",
+    "AGG-1 grid failure forces sites onto batteries, further degrading services.",
+    "Resulting loss of data and phone lines prevents berthing coordination for the ferry."
+   ],
+   [
+    "P7 battery low, site expected off‑air within 15 minutes",
+    "Loss of P7 would reduce telemetry/communication coverage for incidents in zone Z‑EAST"
+   ]
+  ],
+  "open_questions": [
+   "Is there an immediate life threat to the passengers on the ferry?",
+   "Exact position of ferry Selin Star relative to harbour entrance.",
+   "Can medical assistance (e.g., insulin) be delivered to the 3 diabetics at the shelter?",
+   "What is the exact location of the woman in labor on Harbor Road?",
+   "Is there an official tsunami warning for the East Beach area?",
+   "Is there an operational dialysis facility or alternative treatment available for the patient in the central zone?",
+   "Will the loss of P7 affect the ability to verify the tsunami warning status for East Beach?"
+  ],
+  "changed_levels": [],
+  "interventions": [
+   {
+    "t": 9.0,
+    "label": "Extend P8 Hill coverage into School Shelter District",
+    "effect": "School Shelter District: isolated → degraded; sessions now routable: F-2"
+   },
+   {
+    "t": 12.0,
+    "label": "Activate SAT-P Port authority terminal for Port & Ferry Terminal",
+    "effect": "Port & Ferry Terminal: isolated → connected; sessions now routable: F-1"
+   },
+   {
+    "t": 21.0,
+    "label": "Bridge Town Centre mesh to SAT-P Port authority terminal",
+    "effect": "Town Centre: degraded → degraded; sessions now routable: M-1"
+   }
+  ],
+  "sessions": {
+   "F-1": {
+    "level": 2,
+    "wait": {
+     "lifeline": 10.0,
+     "arrival": 10.0,
+     "uncontrolled": 12.05
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "F-2": {
+    "level": 1,
+    "wait": {
+     "lifeline": 5.0,
+     "arrival": 96.0,
+     "uncontrolled": 73.25
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": false,
+     "uncontrolled": 0.25
+    }
+   },
+   "C-4": {
+    "level": 4,
+    "wait": {
+     "lifeline": 6.0,
+     "arrival": 6.0,
+     "uncontrolled": 15.7
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "M-1": {
+    "level": 4,
+    "wait": {
+     "lifeline": 15.0,
+     "arrival": 15.0,
+     "uncontrolled": 15.0
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-5": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 6.0,
+     "uncontrolled": 23.35
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-1": {
+    "level": 4,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 0.0,
+     "uncontrolled": 0.0
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-6": {
+    "level": 5,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 0.0,
+     "uncontrolled": 0.0
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-2": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 6.0,
+     "uncontrolled": 14.3
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-7": {
+    "level": 4,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 0.0,
+     "uncontrolled": 0.0
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "R-1": {
+    "level": 2,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 0.0,
+     "uncontrolled": 0.0
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-8": {
+    "level": 2,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 6.0,
+     "uncontrolled": 9.8
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-9": {
+    "level": 4,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 0.0,
+     "uncontrolled": 0.0
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "F-3": {
+    "level": 1,
+    "wait": {
+     "lifeline": 55.0,
+     "arrival": 55.0,
+     "uncontrolled": 55.0
+    },
+    "connected": {
+     "lifeline": false,
+     "arrival": false,
+     "uncontrolled": 0.0
+    }
+   },
+   "C-3": {
+    "level": 5,
+    "wait": {
+     "lifeline": 6.0,
+     "arrival": 6.0,
+     "uncontrolled": 3.05
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   }
+  }
+ },
+ "fibre_cut_outage": {
+  "requests": 10,
+  "status_reports": 2,
+  "updates": 5,
+  "incidents": [
+   {
+    "title": "Elm Park Care Home nurse call and telecare alarm platform offline",
+    "reports": [
+     "F-1",
+     "C-4"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Business District card payments and cellular service outage",
+    "reports": [
+     "C-1"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Riverside Pharmacy card machine failure",
+    "reports": [
+     "C-3"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Office VPN connectivity issue",
+    "reports": [
+     "C-2"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Traffic signals offline at King Street and Mill Lane junction",
+    "reports": [
+     "R-1"
+    ],
+    "networks": [
+     "tetra"
+    ]
+   },
+   {
+    "title": "Man collapsed at River Street bus stop, not breathing",
+    "reports": [
+     "C-5"
+    ],
+    "networks": [
+     "cellular"
+    ]
+   },
+   {
+    "title": "Traffic signals outage at King Street and Mill Lane caused by fibre cut",
+    "reports": [
+     "R-1",
+     "S-1"
+    ],
+    "networks": [
+     "satellite",
+     "tetra"
+    ]
+   }
+  ],
+  "chains": [
+   [
+    "Excavator strike at roadworks",
+    "Loss of light on FB-1 metro fibre at 10:05",
+    "Nurse call and telecare alarm platform offline"
+   ],
+   [
+    "Fibre cable severed at roadworks",
+    "Traffic signals at King Street and Mill Lane lose connectivity and go offline"
+   ]
+  ],
+  "open_questions": [
+   "What is the immediate impact on residents requiring emergency assistance, especially the 2 on remote oxygen monitoring?"
+  ],
+  "changed_levels": [],
+  "interventions": [],
+  "sessions": {
+   "F-1": {
+    "level": 1,
+    "wait": {
+     "lifeline": 43.0,
+     "arrival": 43.0,
+     "uncontrolled": 43.0
+    },
+    "connected": {
+     "lifeline": false,
+     "arrival": false,
+     "uncontrolled": 0.0
+    }
+   },
+   "C-1": {
+    "level": 5,
+    "wait": {
+     "lifeline": 2.0,
+     "arrival": 2.0,
+     "uncontrolled": 1.1
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-3": {
+    "level": 5,
+    "wait": {
+     "lifeline": 2.0,
+     "arrival": 2.0,
+     "uncontrolled": 1.0
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-2": {
+    "level": 5,
+    "wait": {
+     "lifeline": 2.0,
+     "arrival": 2.0,
+     "uncontrolled": 2.7
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-4": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 2.0,
+     "uncontrolled": 3.25
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "R-1": {
+    "level": 2,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 0.0,
+     "uncontrolled": 0.0
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-5": {
+    "level": 1,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 3.0,
+     "uncontrolled": 2.6
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-6": {
+    "level": 5,
+    "wait": {
+     "lifeline": 3.0,
+     "arrival": 3.0,
+     "uncontrolled": 2.7
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "C-7": {
+    "level": 5,
+    "wait": {
+     "lifeline": 3.0,
+     "arrival": 3.0,
+     "uncontrolled": 2.3
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   },
+   "S-1": {
+    "level": 5,
+    "wait": {
+     "lifeline": 0.0,
+     "arrival": 0.0,
+     "uncontrolled": 0.0
+    },
+    "connected": {
+     "lifeline": true,
+     "arrival": true,
+     "uncontrolled": 1.0
+    }
+   }
+  }
+ }
+}

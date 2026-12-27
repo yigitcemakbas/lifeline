@@ -1,0 +1,57 @@
+{
+ "rows": {
+  "from phone: INVITE": [
+   1,
+   353
+  ],
+  "from phone: 200 (MESSAGE)": [
+   2,
+   570
+  ],
+  "from phone: MESSAGE": [
+   1,
+   412
+  ],
+  "from phone: 200 (OPTIONS)": [
+   1,
+   285
+  ],
+  "from phone: ACK": [
+   1,
+   392
+  ],
+  "to phone: 100 (INVITE)": [
+   1,
+   235
+  ],
+  "to phone: 182 (INVITE)": [
+   3,
+   756
+  ],
+  "to phone: MESSAGE": [
+   2,
+   1028
+  ],
+  "to phone: 200 (MESSAGE)": [
+   1,
+   247
+  ],
+  "to phone: OPTIONS": [
+   1,
+   325
+  ],
+  "to phone: 180 (INVITE)": [
+   1,
+   284
+  ],
+  "to phone: 200 (INVITE)": [
+   1,
+   316
+  ]
+ },
+ "waiting_bytes": 3601,
+ "waiting_messages": 11,
+ "total_bytes": 5203,
+ "total_messages": 16,
+ "wait_s": 130
+}

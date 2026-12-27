@@ -1,0 +1,27 @@
+{
+ "ended_after": 179.97380447387695,
+ "code": "SIP/2.0 408 Request Timeout",
+ "before": [
+  [
+   1,
+   "my father is not breathing"
+  ],
+  [
+   5,
+   "calling my sister"
+  ]
+ ],
+ "after_redial": [
+  [
+   1,
+   "my father is not breathing"
+  ]
+ ],
+ "detail": {
+  "left_in_line": [],
+  "asked_again": false
+ },
+ "danger_connected": true,
+ "waited_s": 186.34593963623047,
+ "provisional": 4
+}

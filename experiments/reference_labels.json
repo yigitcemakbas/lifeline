@@ -1,0 +1,14 @@
+{
+  "criteria": {
+    "L": "The scripted text describes an identifiable person or group with acute symptoms, or exposed to a hazard, that could cause death without prompt help; or it adds facts about such an incident.",
+    "F": "The text comes from or concerns a critical facility or an emergency operation whose communication or essential supplies are impaired, without describing an individual in immediate danger.",
+    "R": "Everything else: welfare calls, information requests, routine business, damage without casualties, status reports."
+  },
+  "note": "Assigned from the scripted text alone, before the tiers produced by the system were tabulated. One pass, with AI assistance, no independent second annotator.",
+  "labels": {
+    "fibre_cut_outage": {"F-1":"F","C-1":"R","C-3":"R","C-2":"R","C-4":"R","R-1":"F","C-5":"L","C-6":"R","C-7":"R","S-1":"R"},
+    "quake_coastal_blackout": {"F-1":"F","F-2":"F","C-4":"R","M-1":"R","C-5":"L","C-1":"R","C-6":"R","C-2":"L","C-7":"R","R-1":"F","C-8":"L","C-9":"R","F-3":"F","C-3":"R"},
+    "quake_dense_city": {"C-1":"L","C-2":"L","C-6":"R","F-1":"F","C-7":"R","R-1":"L","C-8":"R","C-3":"L","C-9":"L","C-4":"R","C-10":"R","MS-1":"R","C-11":"R","C-12":"L","C-5":"L","C-13":"R","C-14":"R","C-15":"F","R-2":"L","F-2":"F","C-16":"L","C-17":"R","C-18":"L","C-19":"R"},
+    "quake_mountain_valley": {"S-1":"L","C-3":"R","R-1":"L","M-1":"R","C-4":"L","C-1":"R","C-5":"R","C-6":"R","C-10":"L","R-2":"L","C-7":"F","S-2":"L","C-8":"R","C-2":"R","C-9":"L"}
+  }
+}

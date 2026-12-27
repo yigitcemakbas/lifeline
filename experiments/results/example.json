@@ -1,0 +1,90 @@
+[
+ {
+  "user": "A",
+  "t": "14:02:05",
+  "text": "3 I want to tell my sister that I am fine",
+  "level": 5,
+  "described": false,
+  "review": "",
+  "em": false,
+  "role": "",
+  "place": 8
+ },
+ {
+  "user": "B",
+  "t": "14:02:11",
+  "text": "",
+  "level": 4,
+  "described": false,
+  "review": "",
+  "em": false,
+  "role": "",
+  "place": 6
+ },
+ {
+  "user": "C",
+  "t": "14:02:20",
+  "text": "1",
+  "level": 1,
+  "described": false,
+  "review": "",
+  "em": false,
+  "role": "",
+  "place": 3
+ },
+ {
+  "user": "D",
+  "t": "14:02:31",
+  "text": "2 my son broke his wrist",
+  "level": 3,
+  "described": false,
+  "review": "",
+  "em": false,
+  "role": "",
+  "place": 5
+ },
+ {
+  "user": "E",
+  "t": "14:02:40",
+  "text": "",
+  "level": 2,
+  "described": false,
+  "review": "",
+  "em": false,
+  "role": "facility",
+  "place": 4
+ },
+ {
+  "user": "F",
+  "t": "14:02:48",
+  "text": "1 I need a taxi to the airport",
+  "level": 4,
+  "described": false,
+  "review": "said a life is in danger; the words say otherwise",
+  "em": false,
+  "role": "",
+  "place": 7
+ },
+ {
+  "user": "G",
+  "t": "14:02:55",
+  "text": "my husband collapsed and does not wake up",
+  "level": 1,
+  "described": true,
+  "review": "",
+  "em": false,
+  "role": "",
+  "place": 1
+ },
+ {
+  "user": "H",
+  "t": "14:03:10",
+  "text": "",
+  "level": 1,
+  "described": true,
+  "review": "",
+  "em": true,
+  "role": "",
+  "place": 2
+ }
+]

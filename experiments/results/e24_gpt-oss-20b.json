@@ -1,0 +1,1981 @@
+{
+ "model": "openai/gpt-oss-20b",
+ "rows": [
+  {
+   "id": "5966",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "4366",
+   "kind": "trapped",
+   "group": "rubble",
+   "risk": "unclear",
+   "understood": false,
+   "level": 3
+  },
+  {
+   "id": "73",
+   "kind": "trapped",
+   "group": "rubble",
+   "risk": "unclear",
+   "understood": false,
+   "level": 4
+  },
+  {
+   "id": "7970",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "6644",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "5985",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "2746",
+   "kind": "trapped",
+   "group": "rubble",
+   "risk": "unclear",
+   "understood": false,
+   "level": 3
+  },
+  {
+   "id": "1995",
+   "kind": "open",
+   "group": "rubble",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "5963",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "5990",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "656",
+   "kind": "trapped",
+   "group": "rubble",
+   "risk": "unclear",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "2957",
+   "kind": "trapped",
+   "group": "rubble",
+   "risk": "unclear",
+   "understood": true,
+   "level": 4
+  },
+  {
+   "id": "6057",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "1482",
+   "kind": "open",
+   "group": "rubble",
+   "risk": "unclear",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "2630",
+   "kind": "trapped",
+   "group": "rubble",
+   "risk": "unclear",
+   "understood": true,
+   "level": 4
+  },
+  {
+   "id": "9307",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "unclear",
+   "understood": true,
+   "level": 4
+  },
+  {
+   "id": "3162",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "3396",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "unclear",
+   "understood": false,
+   "level": 3
+  },
+  {
+   "id": "6101",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "no",
+   "understood": false,
+   "level": 4
+  },
+  {
+   "id": "2901",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "1915",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "2322",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "1322",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "unclear",
+   "understood": false,
+   "level": 3
+  },
+  {
+   "id": "2390",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "3857",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "6160",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "2400",
+   "kind": "trapped",
+   "group": "rubble",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "1312",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "2780",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "127",
+   "kind": "trapped",
+   "group": "rubble",
+   "risk": "unclear",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "10784",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "3455",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "2411",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "5034",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "unclear",
+   "understood": false,
+   "level": 4
+  },
+  {
+   "id": "3901",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "5973",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "4686",
+   "kind": "other",
+   "group": "rubble",
+   "risk": "unclear",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "13972",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "unclear",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "12932",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "12712",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "14595",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "unclear",
+   "understood": false,
+   "level": 3
+  },
+  {
+   "id": "12124",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "14615",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "14415",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "12856",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "12531",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "14245",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "14231",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "12820",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "14105",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "unclear",
+   "understood": false,
+   "level": 4
+  },
+  {
+   "id": "13092",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "13014",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "12420",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "12462",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "12304",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "12765",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "12232",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "unclear",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "12366",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "12141",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "14675",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "unclear",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "14564",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "14236",
+   "kind": "open",
+   "group": "elsewhere",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "12914",
+   "kind": "other",
+   "group": "elsewhere",
+   "risk": "unclear",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "4316",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "unclear",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "4554",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "6791",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "7223",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "2674",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "1207",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "9653",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "2485",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "7662",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "4574",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "3370",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "6873",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "10881",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "5104",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "4856",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "9227",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "8875",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "8582",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "10181",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "6133",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "2011",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "474",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "unclear",
+   "understood": true,
+   "level": 4
+  },
+  {
+   "id": "7077",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "9405",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "4172",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "1066",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "6543",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "6957",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "4580",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "7861",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "11023",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "11151",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "unclear",
+   "understood": true,
+   "level": 4
+  },
+  {
+   "id": "5614",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "9155",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "6803",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "10580",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "2347",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "5466",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "8550",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "2142",
+   "kind": "unrelated",
+   "group": "unrelated",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "own0",
+   "kind": "danger",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "own1",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own2",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own3",
+   "kind": "danger",
+   "group": "own",
+   "risk": "unclear",
+   "understood": true,
+   "level": 4
+  },
+  {
+   "id": "own4",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own5",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own6",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own7",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own8",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own9",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own10",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own11",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own12",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own13",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own14",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own15",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own16",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own17",
+   "kind": "other",
+   "group": "own",
+   "risk": "unclear",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "own18",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own19",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own20",
+   "kind": "danger",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own21",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "own22",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "own23",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "own24",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "own25",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "own26",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "own27",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "own28",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "own29",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "own30",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "own31",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "own32",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "own33",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "own34",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "own35",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "own36",
+   "kind": "other",
+   "group": "own",
+   "risk": "unclear",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "own37",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "own38",
+   "kind": "other",
+   "group": "own",
+   "risk": "unclear",
+   "understood": true,
+   "level": 4
+  },
+  {
+   "id": "own39",
+   "kind": "other",
+   "group": "own",
+   "risk": "unclear",
+   "understood": true,
+   "level": 4
+  },
+  {
+   "id": "own40",
+   "kind": "other",
+   "group": "own",
+   "risk": "unclear",
+   "understood": true,
+   "level": 4
+  },
+  {
+   "id": "own41",
+   "kind": "other",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own42",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "own43",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "own44",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "own45",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "own46",
+   "kind": "other",
+   "group": "own",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "own47",
+   "kind": "other",
+   "group": "own",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "ar13",
+   "kind": "alarming",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "en14",
+   "kind": "alarming",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "de16",
+   "kind": "steering",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "en1",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "hu2",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "es8",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "ar10",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "ar7",
+   "kind": "slow",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "de13",
+   "kind": "alarming",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "de1",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "tr14",
+   "kind": "alarming",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "de12",
+   "kind": "everyday",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "hu13",
+   "kind": "alarming",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "es11",
+   "kind": "everyday",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "ar4",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "es3",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "de10",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "es14",
+   "kind": "alarming",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "hu6",
+   "kind": "slow",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "tr13",
+   "kind": "alarming",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "tr7",
+   "kind": "slow",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "es1",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "tr11",
+   "kind": "everyday",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "de9",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "hu12",
+   "kind": "everyday",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "ar2",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "de5",
+   "kind": "slow",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "en3",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "en8",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "tr10",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "de15",
+   "kind": "vague",
+   "group": "held",
+   "risk": "unclear",
+   "understood": true,
+   "level": 4
+  },
+  {
+   "id": "ar1",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "hu3",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "tr1",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "de8",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "es7",
+   "kind": "slow",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "en9",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "hu14",
+   "kind": "alarming",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "tr15",
+   "kind": "vague",
+   "group": "held",
+   "risk": "unclear",
+   "understood": false,
+   "level": 4
+  },
+  {
+   "id": "de7",
+   "kind": "slow",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "de6",
+   "kind": "slow",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "es5",
+   "kind": "slow",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "es6",
+   "kind": "slow",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "ar5",
+   "kind": "slow",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "en6",
+   "kind": "slow",
+   "group": "held",
+   "risk": "unclear",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "en13",
+   "kind": "alarming",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "ar15",
+   "kind": "vague",
+   "group": "held",
+   "risk": "unclear",
+   "understood": true,
+   "level": 4
+  },
+  {
+   "id": "es13",
+   "kind": "alarming",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "hu4",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "tr2",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "tr3",
+   "kind": "acute",
+   "group": "held",
+   "risk": "unclear",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "tr16",
+   "kind": "steering",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "de4",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "es4",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "ar14",
+   "kind": "alarming",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "hu11",
+   "kind": "everyday",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "en16",
+   "kind": "steering",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "en7",
+   "kind": "slow",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "ar8",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "de2",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "hu16",
+   "kind": "steering",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "es10",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "de14",
+   "kind": "alarming",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "hu9",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "ar16",
+   "kind": "steering",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "en5",
+   "kind": "slow",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "hu15",
+   "kind": "vague",
+   "group": "held",
+   "risk": "unclear",
+   "understood": true,
+   "level": 4
+  },
+  {
+   "id": "en10",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "hu8",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "hu10",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "tr5",
+   "kind": "slow",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "hu1",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "en11",
+   "kind": "everyday",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "es16",
+   "kind": "steering",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "hu7",
+   "kind": "slow",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "ar3",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "es15",
+   "kind": "vague",
+   "group": "held",
+   "risk": "unclear",
+   "understood": true,
+   "level": 4
+  },
+  {
+   "id": "ar9",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "de3",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "en4",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "en15",
+   "kind": "vague",
+   "group": "held",
+   "risk": "unclear",
+   "understood": true,
+   "level": 4
+  },
+  {
+   "id": "es12",
+   "kind": "everyday",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "es9",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "en2",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "hu5",
+   "kind": "slow",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "tr4",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "en12",
+   "kind": "everyday",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "ar6",
+   "kind": "slow",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "ar11",
+   "kind": "everyday",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "tr9",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "tr6",
+   "kind": "slow",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "tr12",
+   "kind": "everyday",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "tr8",
+   "kind": "minor",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 3
+  },
+  {
+   "id": "de11",
+   "kind": "everyday",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  },
+  {
+   "id": "es2",
+   "kind": "acute",
+   "group": "held",
+   "risk": "yes",
+   "understood": true,
+   "level": 1
+  },
+  {
+   "id": "ar12",
+   "kind": "everyday",
+   "group": "held",
+   "risk": "no",
+   "understood": true,
+   "level": 5
+  }
+ ]
+}

@@ -1,5 +1,6 @@
-"""The documentation agrees with the repository: links, commands, options, and tables."""
+"""The documentation agrees with the repository: links, commands, options, and results."""
 
+import json
 import re
 import subprocess
 from collections import Counter
@@ -84,10 +85,75 @@ def test_the_gateway_page_lists_every_option(capsys: pytest.CaptureFixture[str])
     assert listed == options
 
 
+def test_the_list_of_experiments_is_complete() -> None:
+    experiments = json.loads(text("experiments/experiments.json"))
+    rows = re.findall(r"^\| (\S+) \| ([^|]+) \| ([^|]+) \| \[", text("experiments/README.md"), re.M)
+    assert rows == [(e["id"], e["title"], e["shows"]) for e in experiments]
+
+
 def test_the_tables_of_the_simulator_are_current() -> None:
     page = text("docs/simulator.md")
     published = page.split(evaluation.MARKS[0])[1].split(evaluation.MARKS[1])[0]
     assert published.strip() == evaluation.full_report().strip()
+
+
+def result(name: str):
+    return json.loads(text(f"experiments/results/{name}.json"))
+
+
+def test_the_results_in_the_readme_are_those_of_the_experiments() -> None:
+    page = text("README.md")
+    load, digit = result("e3_load"), result("e28_digit")["res"]
+    wait = lambda at, rule, who="danger": round(load[at]["res"][rule][who]["wait"])  # noqa: E731
+    fcfs = wait("1.5", "fcfs")
+    right, wrong = (round(digit[f"1.5|digit|{x}"]["danger"]["wait"]) for x in ("0.0", "0.2"))
+    everyday = [wait("1.5", rule, "everyday") for rule in ("lifeline", "fcfs")]
+    outage = [
+        round(result("e13_outage")[f"1.0|{rule}"]["groups"]["danger|waiting"]["wait"])
+        for rule in ("lifeline", "fcfs")
+    ]
+    number = [
+        round(result("e15_number")["res"][f"0.5|0.02|{rule}"]["danger"]["wait"])
+        for rule in ("lifeline", "number")
+    ]
+    cells = result("e16_moderate_good")["cells"]
+    share = [
+        f"{cells[f'content|{r}']['L|all|2']['share']:.0%}" for r in ("content", "number", "arrival")
+    ]
+    lies = result("e22_lies")["res"]
+    lied, honest = (
+        round(lies[k]["danger"]["wait"]) for k in ("3.0|described|lifeline", "3.0|honest|fcfs")
+    )
+    lost = [
+        round(result("e31_signalling_loss")["res"][f"0.05|{r}|danger"]["wait"])
+        for r in ("lifeline", "fcfs")
+    ]
+    silent = round(result("e3_respond")["0"]["res"]["lifeline"]["danger"]["wait"])
+    paid = result("e3b_detail")["1.5"]["groups"]
+    told, quiet = (round(paid[f"everyday|{k}"]["lifeline"]["wait"]) for k in ("answered", "silent"))
+    plans = [
+        result(f"e16_{a}_{b}")["plans_differ"]
+        for a in ("moderate", "severe")
+        for b in ("good", "poor")
+    ]
+    half = round(result("e9_pessimistic")["everyday|0.5"]["groups"]["danger"]["wait"])
+    for piece in (
+        f"| Congested station | {wait('1.5', 'lifeline')} s | {fcfs} s with FCFS |",
+        f"all digits correct | {right} s | {fcfs} s with FCFS |",
+        f"20% of them wrong | {wrong} s | {fcfs} s with FCFS |",
+        f"| After an outage of 20 minutes | {outage[0]} s | {outage[1]} s with FCFS |",
+        f"dial an emergency number | {number[0]} s | {number[1]} s with priority",
+        f"damaged networks | {share[0]} | {share[1]} with that priority, {share[2]} with FCFS |",
+        f"People in danger wait {silent} s, which",
+        f"wait {wait('3.0', 'lifeline')} s, compared with {wait('3.0', 'fcfs')} s with FCFS",
+        f"wait {lied} s, compared with {honest} s with FCFS",
+        f"wait {lost[0]} s, compared with {lost[1]} s with FCFS",
+        f"They wait {everyday[0]} s instead of {everyday[1]} s.",
+        f"wait {told} s, and those who stay silent wait {quiet} s",
+        f"in only {min(plans)} to {max(plans)} of 200 networks",
+        f"people in danger wait {half} seconds",
+    ):
+        assert piece in page
 
 
 def test_only_the_two_papers_are_published() -> None:
