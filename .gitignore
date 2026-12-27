@@ -4,6 +4,7 @@ __pycache__/
 .env
 dist/
 build/
+!paper/build/
 *.egg-info/
 .mypy_cache/
 .ruff_cache/
@@ -11,3 +12,11 @@ build/
 .streamlit/secrets.toml
 .DS_Store
 .claude/
+paper/experiments/reproduced/
+paper/short/previous/
+*.log
+
+# Text of the pages, written by paper/build/topdf.py for the layout check
+paper/build/pages.json
+paper/build/short_pages.json
+paper/experiments/reproduced_*/

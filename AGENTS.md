@@ -14,6 +14,8 @@ make evaluate                           # replay recordings; compare with FCFS a
 make record                             # re-record Whisper + Groq outputs (needs GROQ_API_KEY)
 make audio                              # regenerate scenario audio from scripts (macOS + ffmpeg)
 make fmt                                # auto-format + autofix
+make check-claims                       # the papers state what the result files say
+make reproduce-quick                    # repeat the quick experiments of the papers (see REPRODUCING.md)
 ```
 Run `make check` before every commit. CI (`.github/workflows/ci.yml`) runs the same targets plus a wheel build.
 
@@ -21,6 +23,11 @@ Run `make check` before every commit. CI (`.github/workflows/ci.yml`) runs the s
 - **Conventional Commits**: `<type>(<scope>): <summary>`. Types: `feat fix docs refactor test chore ci perf`. Scope: the module (`ingestion`, `ai`, `optimization`, `simulation`, `dashboard`, `scenarios`) or `docs`/`ci`. The template is in `.gitmessage` (`git config commit.template .gitmessage`).
 - Small, self-contained commits may go straight to `main`. For larger work, open a branch and a PR using the template; the PR title must be a Conventional Commit (enforced in CI) and the PR is squash-merged.
 - Update docs in the same change: README (usage), `docs/architecture.md` (design), `scenarios/README.md` (scenario schema).
+
+## The papers
+- **Published results are never edited by hand.** `paper/experiments/results/` is written by the scripts, which `experiments.json` lists with their settings. A change under `lifeline/` that alters an exact experiment means that its results and the papers have to be updated in the same change.
+- **Every main claim is checked.** `check_claims.py` fills its numbers from the results and looks for the sentence in the papers. Run it with `--write` after changing a claim, and `paper/build/derivations.py` after changing a proof or an axiom.
+- **Do not commit texts of real people.** Result files store only the identifiers and readings of the Haiti messages (`docs/data.md`).
 
 ## The gateway comes first
 `lifeline/gateway.py`, `line/` and `sip/` handle real calls; the simulator is secondary. In the gateway:
