@@ -1,6 +1,6 @@
 # Limitations
 
-This list states what the project has not shown. It summarises Section 11 of the [extended paper](../paper/Lifeline_paper.pdf), which gives the reasons. Where a limit was measured, the experiment is named, so that it can be [repeated](../REPRODUCING.md).
+This list states what the project has not shown. It summarises Section 11 of the [extended paper](../paper/Lifeline_paper.pdf), which gives the reasons. Where a limit was measured, the experiment is named, and Sections 8 and 9 of the extended paper describe it.
 
 **In short:** Lifeline orders calls correctly in software. Whether people would answer its question, whether handsets and operators would work with it, and how well a language model recognises danger in real calls are open questions. It must not be used for real emergencies.
 

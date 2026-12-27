@@ -1,6 +1,6 @@
 # Axioms, model, propositions and proofs
 
-This page is copied from the [extended paper](../paper/Lifeline_paper.pdf) by `paper/build/derivations.py`; please edit the paper and not this page. Section, table and equation numbers are those of the extended paper, and sections that are not on this page are found there.
+This page is copied from the [extended paper](../paper/Lifeline_paper.pdf). Section, table and equation numbers are those of the extended paper, and sections that are not on this page are found there.
 
 The [short paper](../paper/Lifeline_short_paper.pdf) contains four of the propositions under other numbers:
 
@@ -13,7 +13,7 @@ The [short paper](../paper/Lifeline_short_paper.pdf) contains four of the propos
 | Backlog after an outage | Proposition 5 | Proposition 2 | E4 |
 | Users who give up, surges and outages | Proposition 6 | Proposition 3 | E23, E29 |
 
-The checks are programs that anyone can run (see [how to reproduce](../REPRODUCING.md)). A program can find a counterexample, but it does not replace a proof. An expert in queueing theory has not examined the proofs.
+E4, E9, E23, and E29 are experiments that Section 8 of the extended paper describes. A program can find a counterexample, but it does not replace a proof. An expert in queueing theory has not examined the proofs.
 
 ## Axioms
 
@@ -310,9 +310,7 @@ The proposition does not require Poisson arrivals or exponential durations. Its 
 
 In a damaged network the channels of a zone are not a single number. Towers cover several zones, and several towers share a transport link. Connecting a session in one zone can remove capacity from another, and traffic can sometimes be moved from one tower to another in order to make room. The simulator models this situation as a flow network. Figure 7 shows an excerpt.
 
-![Figure 7](../paper/figures/flow.png)
-
-*Figure 7. Excerpt of the capacity network for the dense urban scenario. A session is feasible if its demand can be routed from the source to its zone in addition to the sessions that were admitted before it.*
+*Figure 7 (in the extended paper). Excerpt of the capacity network for the dense urban scenario. A session is feasible if its demand can be routed from the source to its zone in addition to the sessions that were admitted before it.*
 
 A source feeds the core network, which feeds transport links, which feed towers and satellite terminals, which feed the zones that they cover. Every asset is split into an input node and an output node joined by an edge whose capacity equals that of the asset. A transport link therefore limits all towers behind it. TETRA sites and mesh nodes form separate branches. A session $`i`$ in zone $`z`$ is a terminal node that is connected to $`z`$ by an edge of capacity $`d_i`$. Capacities are stored as integers in units of one hundredth of a voice call, so that results do not depend on rounding.
 

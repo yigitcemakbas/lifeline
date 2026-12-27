@@ -9,4 +9,4 @@
 | [Data](data.md) | Origin, labels, and rights of every data set |
 | [Limitations](limitations.md) | What the project has not shown |
 
-The [papers](../paper/README.md) explain the research, and [REPRODUCING.md](../REPRODUCING.md) explains how to repeat the experiments.
+The [short paper](../paper/Lifeline_short_paper.pdf) and the [extended paper](../paper/Lifeline_paper.pdf) explain the research.

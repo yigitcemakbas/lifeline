@@ -8,7 +8,7 @@ When more people call than a network can carry, the network has to decide who is
 
 > **When a network cannot connect everybody, what is at stake should decide who is connected first, and not who called first. This order should be maintained however little of the network is left.**
 
-[Papers](#the-two-papers) · [Axioms](#the-six-axioms) · [Mathematics](#the-mathematical-framework) · [Architecture](#architecture) · [Results](#results) · [Limitations](#limitations) · [Getting started](#getting-started) · [Repository](#repository-guide) · [Reproduce the results](REPRODUCING.md)
+[Papers](#the-two-papers) · [Axioms](#the-six-axioms) · [Mathematics](#the-mathematical-framework) · [Architecture](#architecture) · [Results](#results) · [Limitations](#limitations) · [Getting started](#getting-started) · [Repository](#repository-guide)
 
 > [!IMPORTANT]
 > Lifeline is a research prototype. The papers have not been peer reviewed, and the results come from simulations and laboratory tests. Lifeline has not been tested with an operator, with a real radio cell, with mobile telephones, or with users, and it must not be used for real emergencies.
@@ -20,11 +20,20 @@ Both papers describe the same work and make the same main claims. They differ in
 | | Short paper | Extended paper |
 |---|---|---|
 | **Read** | [**PDF, 28 pages**](paper/Lifeline_short_paper.pdf) | [**PDF, 214 pages**](paper/Lifeline_paper.pdf) |
-| **Download** | [PDF](https://github.com/yigitcemakbas/lifeline/raw/main/paper/Lifeline_short_paper.pdf) (0.9 MB), [Word](https://github.com/yigitcemakbas/lifeline/raw/main/paper/Lifeline_short_paper.docx) | [PDF](https://github.com/yigitcemakbas/lifeline/raw/main/paper/Lifeline_paper.pdf) (8 MB), [Word](https://github.com/yigitcemakbas/lifeline/raw/main/paper/Lifeline_paper.docx) |
+| **Download** | [PDF](https://github.com/yigitcemakbas/lifeline/raw/main/paper/Lifeline_short_paper.pdf) (0.9 MB) | [PDF](https://github.com/yigitcemakbas/lifeline/raw/main/paper/Lifeline_paper.pdf) (8 MB) |
 | **Purpose** | The argument from the axioms to the main results, for readers who want to understand and assess the work | The complete documentation, for readers who want to examine, repeat, or extend a part of the work |
 | **Contains in addition** | – | The full literature review, all experiments with their parameters, further propositions, the design of the simulator, the technical documentation, and the commands of the experiments |
 
-The [guide to the papers](paper/README.md) states which section of each paper answers which question.
+| Question | Short paper | Extended paper |
+|---|---|---|
+| Why should content determine the order? | Sections 1 and 3 | Sections 1 and 3 |
+| What existed before, and what is new? | Section 2 | Section 2, Appendix G |
+| How does the system work? | Section 4 | Sections 5 to 7, Appendix C |
+| Under which conditions does the order help or harm? | Section 5 | Section 6.11, Appendix A |
+| How was it tested, and with which results? | Sections 6 and 7 | Sections 8 and 9, Appendix B |
+| What do the results mean, and what remains open? | Section 8 | Sections 10 to 12 |
+
+The papers number their propositions differently, and [the page with the proofs](docs/derivations.md) lists the corresponding numbers.
 
 ## The problem
 
@@ -88,7 +97,22 @@ Propositions 2, 4, 5, and 6 of the extended paper were compared with simulations
 
 ## Architecture
 
-![Lifeline learns what is at stake, sets the order, and keeps the order until the network can carry a call](paper/figures/short_overview.png)
+```mermaid
+flowchart LR
+    U["Calls and<br>short messages"]
+    N["Network: congested,<br>failed, or returning"]
+    subgraph Lifeline
+        direction LR
+        W["<b>1. Learn: words</b><br>read by the language model"]
+        D["<b>1. Learn: without words</b><br>digit, emergency number,<br>registered line, location"]
+        O["<b>2. Set the order</b><br>five levels, distance to help,<br>and waiting time"]
+        K["<b>3. Keep the order</b><br>hold calls, keep places,<br>notice failure and return"]
+    end
+    U --> W --> O
+    U --> D --> O
+    O --> K --> N
+    N -. "refusals and free channels" .-> K
+```
 
 If a channel is free, a call is connected immediately. Otherwise Lifeline performs three tasks:
 
@@ -152,9 +176,9 @@ All waits below are means from simulations that run the ordering code of the gat
 
 **Real messages are harder than invented ones.** Of 21 messages from the earthquake of 2010 in Haiti that mention rubble or trapped people, the language model placed 10 at the highest level, 8 at other levels above requests that can wait, and 3 last. Not every one of these messages describes a person in danger, but the result shows that the assumed recognition of 95% is too favourable. With a recognition of 50%, people in danger wait 156 seconds.
 
-**Tests of the gateway with real signalling.** In a [5G network that runs in software](paper/experiments/net5g), ten calls waited for one channel, and the two callers in danger, who had called last, were connected first. When the radio station failed for one minute, all waiting calls kept their places. [The gateway page](docs/gateway.md#what-has-been-tested) describes these tests and those with the software telephones baresip and PJSIP.
+**Tests of the gateway with real signalling.** In a 5G network that runs in software, ten calls waited for one channel, and the two callers in danger, who had called last, were connected first. When the radio station failed for one minute, all waiting calls kept their places. [The gateway page](docs/gateway.md#what-has-been-tested) describes these tests and those with the software telephones baresip and PJSIP.
 
-[Main claims and their evidence](paper/experiments/CLAIMS.md) connects each claim of the papers with its experiment and its result file.
+The numbers E3 to E31 denote the experiments, which Sections 8 and 9 of the [extended paper](paper/Lifeline_paper.pdf) describe with their settings, their results, and confidence intervals.
 
 ## Limitations
 
@@ -178,12 +202,10 @@ python3 -m venv .venv
 make install
 ```
 
-**Without any key or account**, the following commands check the software and the claims of the papers:
+**Without any key or account**, the following commands check the software:
 
 ```bash
 make check              # style, types, and all tests, including real SIP calls on this computer
-make check-claims       # do the papers state what the result files say?
-make reproduce-quick    # repeat the quick experiments and compare every number, about 8 minutes
 make evaluate           # compare the three admission policies in the simulator
 ```
 
@@ -197,22 +219,15 @@ make gateway ARGS="--next-hop 127.0.0.1:5080"
 
 The last command starts the gateway for SIP telephones that use `127.0.0.1:5060` as their outbound proxy, and `--next-hop` is the address of any SIP server. [The gateway page](docs/gateway.md#running-the-gateway) explains the options, the operator interface, and how to replace Groq by a model on your own server.
 
-## Reproducing the experiments
+## Data and experiments
 
-One command repeats every simulation and compares each value with the published one:
-
-```bash
-make reproduce          # about one hour on a laptop
-```
-
-[REPRODUCING.md](REPRODUCING.md) explains the way from a claim to its evidence and states which results cannot be repeated exactly, for example because they depend on an external language service. [Data](docs/data.md) lists the origin of every data set.
+The simulator can be repeated from this repository: `make evaluate` replays the four scenarios with the recorded outputs of the models and always gives the same tables, which [the simulator page](docs/simulator.md#results-in-the-scenarios) contains. The scripts and result files of the other experiments are not included. [Data](docs/data.md) lists the origin of every data set.
 
 ## Repository guide
 
 | Folder | Content |
 |---|---|
-| [`paper/`](paper) | Both papers with their sources and figures ([guide](paper/README.md)) |
-| [`paper/experiments/`](paper/experiments) | Scripts, settings, and results of all experiments ([guide](paper/experiments/README.md)) |
+| [`paper/`](paper) | The [short paper](paper/Lifeline_short_paper.pdf) and the [extended paper](paper/Lifeline_paper.pdf) as PDF files |
 | [`docs/`](docs) | [Gateway](docs/gateway.md), [simulator](docs/simulator.md), [architecture](docs/architecture.md), [axioms and proofs](docs/derivations.md), [data](docs/data.md), [limitations](docs/limitations.md) |
 | [`lifeline/line/`](lifeline/line), [`lifeline/sip/`](lifeline/sip) | The gateway: order, reading of answers, saved places, operator interface, SIP |
 | [`lifeline/optimization/`](lifeline/optimization), [`lifeline/simulation/`](lifeline/simulation), [`lifeline/ai/`](lifeline/ai), [`lifeline/ingestion/`](lifeline/ingestion), [`lifeline/dashboard/`](lifeline/dashboard) | The simulator: damaged networks, admission, clock, language and speech models, channels, user interface. The gateway shares the travel times and the list of danger words. |
@@ -227,4 +242,4 @@ The file [CITATION.cff](CITATION.cff) contains the citation, which GitHub also o
 
 A licence has not been chosen yet. The repository can be read and, under the terms of GitHub, forked, but any further use of the code or the papers requires the permission of the author. Some data have terms of their own, which [Data](docs/data.md#rights) states.
 
-Results that cannot be reproduced, errors in the proofs, and objections to an axiom are welcome as an [issue](https://github.com/yigitcemakbas/lifeline/issues). [CONTRIBUTING.md](CONTRIBUTING.md) describes how to report them and how to change the code.
+Errors in the proofs, claims that go beyond their evidence, and objections to an axiom are welcome as an [issue](https://github.com/yigitcemakbas/lifeline/issues). [CONTRIBUTING.md](CONTRIBUTING.md) describes how to report them and how to change the code.
