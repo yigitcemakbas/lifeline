@@ -82,7 +82,7 @@ The analysis asks when such an order helps people in danger and when it harms th
 G = \sum_{k=1}^{K-1} (S_k - Q_k)(W_{k+1} - W_k), \qquad G \ge 0 \;\text{ if }\; S_k \ge Q_k \text{ for every } k,
 ```
 
-and the share of them who give up decreases by $G / \tau$. This holds for any course of demand and capacity, including outages, and for any distribution of the call durations, but it requires that patience is exponentially distributed and that callers in danger do not call at other times than others.
+and the share of them who give up decreases by $G / \tau$. This holds for any course of demand and capacity, including outages, and for any distribution of the call durations, but it requires that patience is exponentially distributed, that the urgency is known at the time of the call, and that callers in danger do not differ from others in the times of their calls or in their distance to help.
 
 | Result | Extended paper | Short paper |
 |---|---|---|

@@ -37,7 +37,7 @@ This list states what the project has not shown. It summarises Section 11 of the
 20. **The eight messages about people who may be trapped (E24) were selected by the AI tool**, and nobody checked the selection.
 21. **The 48 answers were used during development**, so results with them are too favourable. The 96 held-out answers are not independent of the project either.
 22. **Nobody outside the project has reproduced the results yet**, and the papers have not been peer reviewed.
-23. **The proofs were checked with programs** and not by an expert in queueing theory. Proposition 6 of the extended paper requires that patience is exponentially distributed; with constant patience, its formula is wrong (E29). It also requires that users in danger do not call at other times than others. If they call at the beginning of a surge and few of them are recognised, they can wait longer than with the order of arrival (E36).
+23. **The proofs were checked with programs** and not by an expert in queueing theory. Proposition 6 of the extended paper requires that patience is exponentially distributed; with constant patience, its formula is wrong (E29). It also requires that the urgency is known at the time of the call and that users in danger do not differ from others in the times of their calls or in their distance to help. If they call at the beginning of a surge and few of them are recognised, they can wait longer than with the order of arrival (E36).
 
 ## The program
 

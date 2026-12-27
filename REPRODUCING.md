@@ -56,10 +56,9 @@ A test of the simulation by itself cannot show that its assumptions are right. T
 | Date | Computer | Python | Result |
 |---|---|---|---|
 | 27 December 2026 | Apple M3, macOS 15 | 3.14.4 | All 55 result files of the simulations that existed at this time had the published values (65,566 values). |
-| 27 December 2026 | Linux computers of GitHub, [run 52151764906](https://github.com/yigitcemakbas/lifeline/actions/runs/52151764906) | 3.14 | The same 55 files had the published values. |
-| 27 December 2026 | Apple M3, macOS 15 | 3.14.4 | The five files of the new experiments E33 to E37 had the published values. |
+| 27 December 2026 | Linux computers of GitHub, [run 52166386956](https://github.com/yigitcemakbas/lifeline/actions/runs/52166386956) | 3.14 | All 60 result files of the simulations have the published values (68,474 values). |
 
-After the first two repetitions, a rule of the gateway was changed: words that are not clear no longer lower a call whose caller has chosen the digit 1 or 2. The affected experiments were therefore calculated again. Of the 2,071 mean waits that changed, 2,025 changed by one second or less, and the largest change was 9 seconds. There are now 60 result files with 68,474 values.
+Between the two repetitions, a rule of the gateway was changed: words that are not clear no longer lower a call whose caller has chosen the digit 1 or 2. The affected experiments were therefore calculated again, and experiments E33 to E37 were added. Of the 2,071 mean waits that changed, 2,025 changed by one second or less, and the largest change was 9 seconds.
 
 GitHub also repeats the simulations on its own computers with Linux ([workflow](.github/workflows/reproduce.yml), [runs](https://github.com/yigitcemakbas/lifeline/actions/workflows/reproduce.yml)). These repetitions were started by the author of the project. A repetition by somebody else does not exist yet.
 
