@@ -50,6 +50,7 @@ jobs:
           - E15 E18 E32
           - E16
           - E17 E26 E27 E28 E29 E31
+          - E33 E34 E35 E36 E37
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

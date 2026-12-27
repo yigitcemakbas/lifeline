@@ -736,5 +736,80 @@
    }
   ],
   "seconds": 331
+ },
+ {
+  "id": "E33",
+  "title": "Restricted access to the cell",
+  "kind": "exact",
+  "shows": "How much the order still helps if a cell lets fewer calls than text messages through",
+  "runs": [
+   {
+    "command": "e33_access.py 40",
+    "writes": [
+     "e33_access"
+    ]
+   }
+  ],
+  "seconds": 51
+ },
+ {
+  "id": "E34",
+  "title": "Lines of an emergency centre",
+  "kind": "exact",
+  "shows": "Unfavourable in part: the order by answers if every caller has dialled an emergency number",
+  "runs": [
+   {
+    "command": "e34_centre.py 40",
+    "writes": [
+     "e34_centre"
+    ]
+   }
+  ],
+  "seconds": 114
+ },
+ {
+  "id": "E35",
+  "title": "Several unfavourable assumptions at once",
+  "kind": "exact",
+  "shows": "How much of the benefit remains if fewer callers answer, digits are wrong, callers lie and the model reads badly",
+  "runs": [
+   {
+    "command": "e35_unfavourable.py 40",
+    "writes": [
+     "e35_unfavourable"
+    ]
+   }
+  ],
+  "seconds": 200
+ },
+ {
+  "id": "E36",
+  "title": "Callers in danger who call early or late",
+  "kind": "exact",
+  "shows": "Unfavourable: the proposition on callers who give up fails if callers in danger call at other times than others",
+  "runs": [
+   {
+    "command": "e36_timing.py 1500",
+    "writes": [
+     "e36_timing"
+    ]
+   }
+  ],
+  "seconds": 19
+ },
+ {
+  "id": "E37",
+  "title": "Travel time and survival",
+  "kind": "exact",
+  "shows": "Unfavourable: the head start for distant callers can lower the number of survivors",
+  "runs": [
+   {
+    "command": "e37_survival.py 48",
+    "writes": [
+     "e37_survival"
+    ]
+   }
+  ],
+  "seconds": 13
  }
 ]

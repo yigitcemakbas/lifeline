@@ -15,7 +15,8 @@ def station(rng, load, by_urgency, channels=60, call=180.0, patience=1200.0, arr
             changes.append((t, {1: 1, 2: 3, 3: 5}[digit], 0))
             if rng.random() < .8:
                 seen = rng.random() < .95 if group == "danger" else lie or rng.random() < .03
-                changes.append((t + 3, 1, 1) if seen else (t + 3, 3 if group in ("danger", "injured") else 5, 0))
+                # Half of the dangers that the model misses are read as an illness. The others are unclear, which does not take back the digit 1.
+                changes.append((t + 3, 1, 1) if seen else (t + 3, 5 if group == "everyday" else 3 if group == "injured" or rng.random() < .5 else 1, 0))
         users.append([now, group, now + rng.expovariate(1 / patience), level, 0, changes])
     waiting, ends, waits, k, now = [], [], {g: [] for g, _ in GROUPS}, 0, 0.0
     while k < len(users) or waiting:

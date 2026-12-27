@@ -82,14 +82,14 @@ The analysis asks when such an order helps people in danger and when it harms th
 G = \sum_{k=1}^{K-1} (S_k - Q_k)(W_{k+1} - W_k), \qquad G \ge 0 \;\text{ if }\; S_k \ge Q_k \text{ for every } k,
 ```
 
-and the share of them who give up decreases by $G / \tau$. This holds for any course of demand and capacity, including outages, and for any distribution of the call durations, but it requires that patience is exponentially distributed.
+and the share of them who give up decreases by $G / \tau$. This holds for any course of demand and capacity, including outages, and for any distribution of the call durations, but it requires that patience is exponentially distributed and that callers in danger do not call at other times than others.
 
 | Result | Extended paper | Short paper |
 |---|---|---|
 | Admission over a damaged network produces the lexicographically largest set of requests that fits. | [Proposition 1](docs/derivations.md#68-admission-over-a-capacity-network) | – |
 | Below saturation, a classifier helps people in danger if and only if its sensitivity exceeds its false-alarm rate. | [Proposition 2](docs/derivations.md#6112-imperfect-classification) | Proposition 1 |
 | No order can protect silent people in danger without also rewarding silence. | [Proposition 3](docs/derivations.md#6114-silence-and-honesty) | – |
-| Connecting the smallest $a_i - \delta_i$ first makes the times until help as equal as possible. | [Proposition 4](docs/derivations.md#6115-order-within-a-level) | Proposition 4 |
+| Connecting the smallest $a_i - \delta_i$ first makes the times until help as equal as possible, which is not the same as the largest number of survivors. | [Proposition 4](docs/derivations.md#6115-order-within-a-level) | Proposition 4 |
 | The gain of people in danger in a backlog after an outage has a closed form. | [Proposition 5](docs/derivations.md#6116-overload-and-the-backlog-after-an-outage) | Proposition 2 |
 | The formula for $G$ above holds if callers give up. | [Proposition 6](docs/derivations.md#6117-callers-who-give-up) | Proposition 3 |
 
@@ -155,6 +155,8 @@ All waits below are means from simulations that run the ordering code of the gat
 | Only a digit gets through, all digits correct | 23 s | 278 s with FCFS | E28 |
 | Only a digit gets through, 20% of them wrong | 73 s | 278 s with FCFS | E28 |
 | After an outage of 20 minutes | 71 s | 292 s with FCFS | E13 |
+| Few answers, wrong digits, lies, and a poor reading of the words together | 102 s | 277 s with FCFS | E35 |
+| Full lines of an emergency centre, whose callers have all dialled the same number | 69 s | 278 s with FCFS | E34 |
 | Half of the people in danger dial an emergency number | 15 s | 149 s with priority for emergency numbers and registered lines | E15 |
 | Connected within two minutes, 200 random damaged networks | 75% | 60% with that priority, 36% with FCFS | E16 |
 
@@ -165,6 +167,9 @@ All waits below are means from simulations that run the ordering code of the gat
 | Nobody answers the question | People in danger wait 284 s, which is not better than FCFS. | E3 |
 | Demand is three times the capacity | People in danger wait 187 s, compared with 646 s with FCFS. | E3 |
 | Almost all answers of callers whose request can wait invent a danger, at three times the capacity | People in danger wait 673 s, compared with 643 s with FCFS. | E9 |
+| People in danger call mostly at the beginning of a surge | They wait 160 s instead of 205 s under the unfavourable assumptions of E35. If few of them are recognised, they can wait longer than with FCFS. | E35, E36 |
+| A cell lets 10% of the calls but most text messages through | People in danger wait 140 s, or 126 s if everybody who answers sends the text message first, compared with 299 s with FCFS. | E33 |
+| Survival, if it falls exponentially with time | The head start for distant callers lowers the share of survivors by up to 1.4 percentage points when few channels remain. | E37 |
 | Only 5% of the signalling messages get through | People in danger wait 277 s, compared with 320 s with FCFS. | E31 |
 | Everybody in danger dials an emergency number | Lifeline and priority for emergency numbers lead to equal waits. | E15 |
 | Callers whose request can wait | They wait 331 s instead of 277 s. Those who say so honestly wait 529 s, and those who stay silent wait 35 s. | E3 |
@@ -174,7 +179,7 @@ All waits below are means from simulations that run the ordering code of the gat
 
 **Tests of the gateway with real signalling.** In a [5G network that runs in software](experiments/net5g), ten calls waited for one channel, and the two callers in danger, who had called last, were connected first. When the radio station failed for one minute, all waiting calls kept their places. [The gateway page](docs/gateway.md#what-has-been-tested) describes these tests and those with the software telephones baresip and PJSIP.
 
-The numbers E3 to E31 denote the experiments. [The list of experiments](experiments/README.md) links each of them to its script, and [`experiments/results`](experiments/results) contains the numbers.
+The numbers E3 to E37 denote the experiments. [The list of experiments](experiments/README.md) links each of them to its script, and [`experiments/results`](experiments/results) contains the numbers.
 
 ## Limitations
 
@@ -203,7 +208,7 @@ make install
 ```bash
 make check              # style, types, and all tests, including real SIP calls on this computer
 make evaluate           # compare the three admission policies in the simulator
-make reproduce-quick    # repeat the quick experiments and compare every number, about 8 minutes
+make reproduce-quick    # repeat the quick experiments and compare every number, about 11 minutes
 ```
 
 **With a free key from [Groq](https://console.groq.com)**, the language and speech models run as well:

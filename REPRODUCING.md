@@ -49,13 +49,17 @@ New results are written to `experiments/reproduced/`, and the published files ar
 
 The simulations start from fixed random numbers, so they have to give the same numbers.
 
-A test of the simulation by itself cannot show that its assumptions are right. Three things help to judge them: experiment E30 is a second program that was written from the description alone, experiments E3, E9, E15, E26, E27 and E31 vary the assumptions, and [the limitations](docs/limitations.md) state which of them are not supported by data.
+A test of the simulation by itself cannot show that its assumptions are right. Three things help to judge them: experiment E30 is a second program that was written from the description alone, experiments E3, E9, E15, E26, E27, E31, and E33 to E37 vary the assumptions, and [the limitations](docs/limitations.md) state which of them are not supported by data.
 
 ### Record of repetitions
 
 | Date | Computer | Python | Result |
 |---|---|---|---|
-| 27 December 2026 | Apple M3, macOS 15 | 3.14.4 | All 55 result files of the simulations have the published values (65,566 values). |
+| 27 December 2026 | Apple M3, macOS 15 | 3.14.4 | All 55 result files of the simulations that existed at this time had the published values (65,566 values). |
+| 27 December 2026 | Linux computers of GitHub, [run 52151764906](https://github.com/yigitcemakbas/lifeline/actions/runs/52151764906) | 3.14 | The same 55 files had the published values. |
+| 27 December 2026 | Apple M3, macOS 15 | 3.14.4 | The five files of the new experiments E33 to E37 had the published values. |
+
+After the first two repetitions, a rule of the gateway was changed: words that are not clear no longer lower a call whose caller has chosen the digit 1 or 2. The affected experiments were therefore calculated again. Of the 2,071 mean waits that changed, 2,025 changed by one second or less, and the largest change was 9 seconds. There are now 60 result files with 68,474 values.
 
 GitHub also repeats the simulations on its own computers with Linux ([workflow](.github/workflows/reproduce.yml), [runs](https://github.com/yigitcemakbas/lifeline/actions/workflows/reproduce.yml)). These repetitions were started by the author of the project. A repetition by somebody else does not exist yet.
 

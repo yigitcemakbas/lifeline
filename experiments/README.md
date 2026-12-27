@@ -61,3 +61,8 @@ Experiments marked *exact* start from fixed random numbers and have to give the 
 | E30 | A second simulation | E3 again with a program written separately | [`e30_second_simulation.py`](e30_second_simulation.py) | exact |
 | E31 | Scarce signalling | How much of the benefit is lost when requests do not arrive | [`e31_signalling_loss.py`](e31_signalling_loss.py) | exact |
 | E32 | A stricter rule for the last place | Three rules for calls that the model reads as harmless | [`e32_confirmed.py`](e32_confirmed.py) | exact |
+| E33 | Restricted access to the cell | How much the order still helps if a cell lets fewer calls than text messages through | [`e33_access.py`](e33_access.py) | exact |
+| E34 | Lines of an emergency centre | Unfavourable in part: the order by answers if every caller has dialled an emergency number | [`e34_centre.py`](e34_centre.py) | exact |
+| E35 | Several unfavourable assumptions at once | How much of the benefit remains if fewer callers answer, digits are wrong, callers lie and the model reads badly | [`e35_unfavourable.py`](e35_unfavourable.py) | exact |
+| E36 | Callers in danger who call early or late | Unfavourable: the proposition on callers who give up fails if callers in danger call at other times than others | [`e36_timing.py`](e36_timing.py) | exact |
+| E37 | Travel time and survival | Unfavourable: the head start for distant callers can lower the number of survivors | [`e37_survival.py`](e37_survival.py) | exact |
