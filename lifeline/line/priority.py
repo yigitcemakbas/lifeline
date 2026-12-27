@@ -57,6 +57,9 @@ class Reading(BaseModel):
     summary: str = Field(description="what is wrong, in English, at most ten words")
 
 
+OPTION_1 = "says a life is in danger"
+
+
 @dataclass(frozen=True)
 class Place:
     level: int
@@ -96,7 +99,7 @@ def place(
         if danger_words:
             return Place(1, f"mentions {', '.join(danger_words)}; not read yet", described=True)
         if choice == 1:
-            return Place(1, "says a life is in danger" + ("; not read yet" if words else ""))
+            return Place(1, OPTION_1 + ("; not read yet" if words else ""))
         if known:
             return Place(2, "known hospital or rescue line")
         if lost_supply:
@@ -107,6 +110,9 @@ def place(
             return Place(5, "says it is something else")
         return Place(4, "answer not read yet" if words else "has not answered")
     what = reading.summary
+    unclear = reading.life_at_risk == "unclear" or not reading.understood
+    if choice == 1 and unclear:  # words can only take back a danger if they are understood
+        return Place(1, what or OPTION_1, review="said a life is in danger; the words are unclear")
     if known:
         return Place(2, what or "known hospital or rescue line")
     if danger_words:
@@ -115,10 +121,12 @@ def place(
         return Place(3, what, review=f"may be without {', '.join(lost_supply)}")
     if reading.injured_or_ill or reading.lacks_essentials:
         return Place(3, what)
+    if choice == 2 and unclear:
+        return Place(3, what, review="said someone is injured or ill; the words are unclear")
     if choice == 1:
         return Place(4, what, review="said a life is in danger; the words say otherwise")
     if choice == 2:
         return Place(4, what, review="said someone is injured or ill; the words say otherwise")
-    if reading.life_at_risk == "unclear" or not reading.understood:
+    if unclear:
         return Place(4, what)
     return Place(5, what)

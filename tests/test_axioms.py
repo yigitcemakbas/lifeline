@@ -61,7 +61,9 @@ def test_1_only_evidence_of_harm_counts() -> None:
 def test_2_a_threat_to_life_comes_before_every_lesser_harm() -> None:
     for k in KNOWLEDGE:
         _, _, digit, _, danger, reading, _ = k
-        threat = reading.life_at_risk == "yes" if reading else bool(danger) or digit == 1
+        unclear = reading and (reading.life_at_risk == "unclear" or not reading.understood)
+        read = reading and reading.life_at_risk == "yes"
+        threat = read or (digit == 1 and unclear) or (not reading and (danger or digit == 1))
         if threat:
             assert place(*k).level == 1, k
 
@@ -97,19 +99,40 @@ def test_3_equal_dangers_are_ordered_by_the_longest_wait_for_help() -> None:
     assert [c.caller for c in line.order("s")] == ["far", "early near", "late far"]
 
 
-def test_4_nobody_waits_behind_harmless_calls_for_lack_of_information() -> None:
-    last = 0
+def _known_to_be_able_to_wait(
+    role: SourceRole,
+    emergency: bool,
+    digit: int | None,
+    words: str,
+    danger: list[str],
+    reading: Reading | None,
+    supply: list[str],
+) -> bool:
+    """As the papers define it: the caller says so, and no other signal speaks against it."""
+    against = emergency or role in KNOWN or danger or supply or digit in (1, 2)
+    if reading is None:
+        says_so = digit == 3 and not words
+    else:
+        harm = reading.injured_or_ill or reading.lacks_essentials
+        says_so = reading.understood and reading.life_at_risk == "no" and not harm
+    return says_so and not against
+
+
+def test_4_only_what_is_known_to_be_able_to_wait_is_placed_behind_silence() -> None:
+    silent = place(SourceRole.CITIZEN, False, None, "", [], None).level
+    able = 0
     for k in KNOWLEDGE:
-        _, _, digit, words, danger, reading, supply = k
-        if place(*k).level == 5:
-            last += 1
-            assert not danger and not supply and digit in (None, 3)
-            if reading is None:
-                assert digit == 3 and not words
-            else:
-                assert reading.understood and reading.life_at_risk == "no"
-                assert not (reading.injured_or_ill or reading.lacks_essentials)
-    assert last
+        known = _known_to_be_able_to_wait(*k)
+        able += known
+        assert (place(*k).level > silent) == known, k
+    assert able
+
+
+def test_4_words_that_are_not_understood_never_lower_a_place() -> None:
+    for role, emergency, digit, words, danger, reading, supply in KNOWLEDGE:
+        if reading and (reading.life_at_risk == "unclear" or not reading.understood):
+            alone = place(role, emergency, digit, "", [], None).level
+            assert place(role, emergency, digit, words, danger, reading, supply).level <= alone
 
 
 @pytest.mark.parametrize("channels", [0, 1, 5])

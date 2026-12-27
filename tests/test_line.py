@@ -90,6 +90,10 @@ def test_every_rule_of_the_order() -> None:
     assert level(c, False, None, "x", ["trapped"], _reading("no")) == 3, "they disagree: review"
     assert level(f, False, None, "", [], None) == 2
     assert level(f, False, None, "x", [], _reading("yes")) == 1
+    for unsure in (_reading("unclear"), _reading("no").model_copy(update={"understood": False})):
+        assert level(c, False, 1, "x", [], unsure) == 1, "doubt does not take a danger back"
+        assert level(c, False, 2, "x", [], unsure) == 3
+    assert level(c, False, 1, "x", [], _reading("no")) == 4
     assert level(c, False, 2, "", [], None) == 3
     assert level(c, False, 2, "wrist", [], _reading("no", True)) == 3
     assert level(c, False, 2, "wifi", [], _reading("no")) == 4

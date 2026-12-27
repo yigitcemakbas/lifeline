@@ -32,7 +32,7 @@ from collections.abc import Callable, Coroutine
 from dataclasses import dataclass, field
 from typing import Any
 
-from lifeline.line.core import SHARED, Ask, Decision, Line, Read
+from lifeline.line.core import EMERGENCY, SHARED, Ask, Decision, Line, Read
 from lifeline.line.store import Talk
 from lifeline.sip.message import (
     Message,
@@ -74,6 +74,7 @@ ASKS_AGAIN = frozenset({401, 407, 420, 422, 494})
 AGAIN_S = 5.0  # how long the channel is kept for that
 MAX_AGAIN = 3
 NO_ROOM = 503
+BUSY = 486  # from a person this ends the call; from an emergency centre it means that it is full
 RECEIVE_BUFFER = 4 << 20  # a surge must not overflow the socket while Python is busy
 STEADY = time.time() - time.monotonic()
 
@@ -603,7 +604,9 @@ class Server(asyncio.DatagramProtocol):
         if code == 100:
             return
         learn = self.learn_channels and self.line.active
-        if code == NO_ROOM and learn and leg.state == "calling":
+        call = self.line.calls.get(leg.id)
+        busy = code == BUSY and call is not None and call.station == EMERGENCY
+        if (code == NO_ROOM or busy) and learn and leg.state == "calling":
             self._not_taken(leg, refused=True)
             return
         msg.remove_first("via")
@@ -713,6 +716,8 @@ class Server(asyncio.DatagramProtocol):
     def line_of(self, cell: str) -> str:
         if (map_ := self.line.distances) and (line := map_.station(cell)):
             return line
+        if cell == EMERGENCY:  # reached by dialling the number, not by naming the station
+            return SHARED
         return cell if self.trust_identity or cell in self.line.channels else SHARED
 
     def is_emergency(self, msg: Message) -> bool:

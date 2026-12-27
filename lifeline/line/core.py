@@ -21,6 +21,10 @@ How a call moves through it:
 * A text can get through where a call cannot. One from somebody without a place gives them one
   from that moment, on the same terms: it counts when their call arrives. Nobody is called back.
 
+The lines of an emergency centre can be the ones that are full. If the operator states how many
+there are, calls to emergency numbers form a line of their own for them. Everyone there has dialled
+the same number, so the place depends on what they say, by the same rules as anywhere else.
+
 The operator can switch all of this off (`set_active`). Every call then goes straight on, as if
 Lifeline were not there; calls in progress are still counted, so the numbers are right when it
 is switched on.
@@ -52,15 +56,18 @@ MAX_WORDS = 500  # longest answer kept per caller
 FREE_ANSWERS = 10  # after this many, a caller's answers are taken only every ANSWER_GAP_S
 ANSWER_GAP_S = 5.0
 SHARED = "default"  # the station of calls whose cell the operator has not listed
+# The lines of the emergency centre, once the operator has stated how many there are. Everyone in
+# this line has dialled an emergency number, so the number does not distinguish them.
+EMERGENCY = "emergency"
 # Each fits in a single text (160 characters of the GSM alphabet): in a damaged network, a second
 # part is one more thing that can get lost.
 QUESTION = (
-    "Network busy. You are in line and your call will connect. What is wrong? "
+    "Lines are busy. You are in line and your call will connect. What is wrong? "
     "Reply 1: life in danger, 2: injured or ill, 3: other. Add a few words if you can."
 )
 REMINDER = (
     "You are still in line. What is wrong? Reply 1: life in danger, 2: injured or ill, "
-    "3: other, and a few words. People in danger connect first."
+    "3: other. Add a few words if you can."
 )
 OPTIONS = {1: "a life is in danger", 2: "someone is injured or ill", 3: "something else"}
 
@@ -204,6 +211,8 @@ class Line:
         if person is None or self._expired(person, now):
             person = self._join(caller, now)
         person.left = None
+        if emergency and EMERGENCY in self.channels:
+            station = EMERGENCY
         self.calls[call] = Call(call, caller, station, emergency, now, cell=cell)
         self.calls[call].position = position
         self._calls_of.setdefault(caller, set()).add(call)
@@ -376,17 +385,23 @@ class Line:
         return [d for station in list(self._heaps) for d in self._pump(station, now)]
 
     def _list(self, station: str, now: float) -> list[Decision]:
-        """A cell becomes a station of its own: its calls move there from the shared one."""
+        """A cell, or the emergency centre, becomes a station of its own: its calls move there."""
+        left: set[str] = set()
         for c in self.calls.values():
-            if c.station != SHARED or c.cell != station:
+            if station == EMERGENCY:
+                moves = c.emergency and c.station != EMERGENCY
+            else:
+                moves = c.station == SHARED and c.cell == station
+            if not moves:
                 continue
-            c.station = station
+            left.add(c.station)
             if c.state == "connected":
-                self.in_use[SHARED].discard(c.id)
+                self.in_use[c.station].discard(c.id)
                 self.in_use.setdefault(station, set()).add(c.id)
-            elif c.state == "waiting":
+            c.station = station
+            if c.state == "waiting":
                 self._rank(c)
-        return self._pump(SHARED, now)
+        return [d for old in sorted(left) for d in self._pump(old, now)]
 
     def set_distances(
         self,
@@ -400,6 +415,10 @@ class Line:
         changed: set[str] = set()
         for c in self.calls.values():
             if c.state not in ("waiting", "connected"):
+                continue
+            if c.station == EMERGENCY:  # belongs to the centre, wherever the caller is
+                if c.state == "waiting":
+                    self._line_up(c, described=not c.key[1])
                 continue
             station = line_of(c.cell) if line_of and c.cell else c.station
             if station != c.station:
@@ -544,7 +563,7 @@ class Line:
         p = self.callers[c.caller]
         spot = place(
             p.role,
-            c.emergency,
+            c.emergency and c.station != EMERGENCY,
             p.choice,
             p.words,
             danger_words(p.words),

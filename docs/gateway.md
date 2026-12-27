@@ -22,7 +22,7 @@ This page describes the behaviour and the operation. [Architecture](architecture
 ### Learning what is at stake
 
 - **The language model states only what the words mean.** It does not learn which digit was chosen, and it does not set the order. If it fails or falls behind, the digit and a list of danger words determine the place until the words have been read.
-- **A text message counts without a call.** In a damaged network, a short message can get through when a call cannot. If a person without a waiting call sends a message to Lifeline, for example only `1`, a place is reserved from this moment for 30 minutes, and the next call of this person takes it. Lifeline does not call back and does not confirm the place. The person has to know the number, which the operator must direct to `sip:lifeline@…`.
+- **A text message counts without a call.** In a damaged network, a short message can get through when a call cannot. If a person without a waiting call sends a message to Lifeline, for example only `1`, a place is reserved from this moment for 30 minutes, and the next call of this person takes it. Lifeline does not call back and does not confirm the place. The person has to know the number, which the operator must direct to `sip:lifeline@…`. This helps in particular if a cell restricts calls more strictly than text messages, as LTE and 5G allow, but the call itself still has to pass the restriction.
 - **Some signals do not need an answer.** These are calls to 112, 911, 999, or a number that the operator has added, and calls from the registered lines of hospitals and rescue services.
 - **The location comes from the call.** It is the position that was sent with the call or the cell that serves the telephone. The words of the caller are not used to locate anybody.
 
@@ -30,13 +30,15 @@ This page describes the behaviour and the operation. [Architecture](architecture
 
 | Level | Calls |
 |---|---|
-| 1 | A life is at risk, or an emergency number was called. |
+| 1 | A life is at risk, or an emergency number was called. The digit 1 is sufficient, and unclear words do not take it back. |
 | 2 | The line of a hospital, a care home, or a rescue service that the operator has registered |
-| 3 | Somebody is injured or ill, or lacks water, food, shelter, or medicine. |
-| 4 | Unclear: no answer yet, words that the model does not fully understand, or words that contradict the chosen digit |
+| 3 | Somebody is injured or ill, or lacks water, food, shelter, or medicine. The digit 2 is sufficient, and unclear words do not take it back. |
+| 4 | Unclear: no answer yet, words without a digit that the model does not fully understand, or words that clearly contradict the chosen digit |
 | 5 | Not urgent |
 
 A call to an emergency number remains at level 1 whatever its caller answers. If the caller answers that nobody is in danger, the call is placed behind the dangers that others have described.
+
+**The lines of an emergency centre.** In a mobile network, calls to an emergency number usually take a separate route to the emergency centre (3GPP TS 23.167) and do not pass a gateway in the ordinary call path. If the lines of the centre are full, a gateway can be placed in front of the centre. With `--station emergency=30`, or `PUT /stations/emergency`, these calls form a line of their own for the 30 lines of the centre. Everybody in this line has dialled the same number, so the number does not count there, and the answers determine the order. If the centre answers with `486` (busy) or `503`, the call returns to its place. Without this setting, calls to an emergency number are placed at level 1 in the line of their station.
 
 At levels 1 and 3, the travel time of help counts as time already waited, up to 60 minutes. If two people in the same danger call together, the one who is farther from help is therefore connected first, and nobody is overtaken because of the distance by a person who called more than an hour later. At the other levels, and without a map, the call that has waited longest is connected first.
 
@@ -67,6 +69,7 @@ make gateway ARGS="--listen 192.0.2.10:5060 --next-hop 192.0.2.20:5060 --station
 | `--listen` | `127.0.0.1:5060` | Address for telephones, SIP over UDP |
 | `--next-hop` | required | Address to which calls are forwarded |
 | `--station` | – | Station and number of channels, for example `cell-17=60`; can be repeated |
+| `--station emergency=30` | – | Gives calls to emergency numbers a line of their own for the lines of the emergency centre |
 | `--channels` | 60 | Channels of the stations that are not listed, which share this number unless `--trust-identity` is set |
 | `--fixed-channels` | off | Uses the stated numbers and passes refusals on instead of learning from them |
 | `--known-line` | – | Registered line with its role, `<sip uri>=facility` or `<sip uri>=responder`; can be repeated |
@@ -122,7 +125,8 @@ The [results of the simulations](../README.md#results) show what the order achie
 
 - **It has not been used with a mobile telephone or in the network of an operator.**
 - **The questions are ordinary text messages.** A dialogue on the screen (USSD) would need the corresponding service of the operator.
-- **The request has to reach some station.** If nothing can hear the telephone, neither a call nor a text message can enter the line.
+- **The line of an emergency centre was tested only with software telephones and in a simulation (E34).** It is not known whether every telephone shows a text message during an emergency call.
+- **A call or a text message has to reach some station.** The gateway does not influence which telephones a cell admits. If a cell restricts calls but accepts text messages, a text message reserves the place (E33). If neither gets through, the request cannot enter the line.
 - **Telephones limit how long a call may keep trying.** The two that were tested wait for at least 10 minutes if the proxies allow it, and a mobile telephone may wait for a shorter time. For this reason, places are kept.
 - **A stated number of channels that is too low leaves channels unused.** A number that is too high is corrected if the network answers `503` when it is full.
 - **A silent telephone releases its channel early only if it has answered a check before.** For other telephones, the limit of 4 hours per call applies.
