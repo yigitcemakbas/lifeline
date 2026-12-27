@@ -13,7 +13,7 @@ The [short paper](../paper/Lifeline_short_paper.pdf) contains four of the propos
 | Backlog after an outage | Proposition 5 | Proposition 2 | E4 |
 | Users who give up, surges and outages | Proposition 6 | Proposition 3 | E23, E29 |
 
-E4, E9, E23, and E29 are experiments that Section 8 of the extended paper describes. A program can find a counterexample, but it does not replace a proof. An expert in queueing theory has not examined the proofs.
+The checks are programs that anyone can run (see [how to reproduce](../REPRODUCING.md)). A program can find a counterexample, but it does not replace a proof. An expert in queueing theory has not examined the proofs.
 
 ## Axioms
 
