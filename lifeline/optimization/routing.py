@@ -9,8 +9,7 @@ it.
 
 Travel times come from Dijkstra's algorithm with per-source start offsets, which lets one
 multi-source run answer "how long from the nearest hospital, clinic or rescue base" for every
-zone at once. Unreachable means no path in the graph after blocked roads are removed; the
-explanation names the blocked zones on the shortest path of the undamaged network.
+zone at once. Unreachable means no path in the graph after blocked roads are removed.
 """
 
 from __future__ import annotations
@@ -18,6 +17,8 @@ from __future__ import annotations
 import heapq
 import itertools
 from dataclasses import dataclass, field
+
+import numpy as np
 
 from lifeline.models import RoadAccess, Site, Zone
 from lifeline.optimization.network import distance_m
@@ -78,15 +79,13 @@ class RoadNetwork:
     def build(cls, zones: list[Zone]) -> RoadNetwork:
         zmap = {z.id: z for z in zones}
         ids = sorted(zmap)
-        dist = {
-            (a, b): distance_m(zmap[a].lat, zmap[a].lon, zmap[b].lat, zmap[b].lon)
-            for a, b in itertools.combinations(ids, 2)
-        }
-        pairs = _mst(ids, dist) | _knn(ids, dist, K_NEAREST)
+        dist = _distances([zmap[i] for i in ids])
+        pairs = {(ids[a], ids[b]) for a, b in _mst(dist) | _knn(dist, K_NEAREST)}
         net = cls(zones=zmap)
         for a, b in sorted(pairs):
             access = _worse(zmap[a].road_access, zmap[b].road_access)
-            net.roads.append(Road(a, b, dist[(a, b)], access))
+            metres = distance_m(zmap[a].lat, zmap[a].lon, zmap[b].lat, zmap[b].lon)
+            net.roads.append(Road(a, b, metres, access))
         for r in net.roads:
             if r.access == RoadAccess.BLOCKED:
                 continue
@@ -96,6 +95,11 @@ class RoadNetwork:
 
     def nearest_zone(self, lat: float, lon: float) -> Zone:
         return min(self.zones.values(), key=lambda z: (distance_m(lat, lon, z.lat, z.lon), z.id))
+
+    def last_leg(self, zone_id: str, lat: float, lon: float) -> float:
+        """Minutes between a point and the middle of its zone."""
+        z = self.zones[zone_id]
+        return _minutes(distance_m(lat, lon, z.lat, z.lon), z.road_access)
 
     def dijkstra(
         self, sources: dict[str, tuple[float, str]]
@@ -133,32 +137,6 @@ class RoadNetwork:
         access |= {(b, a): v for (a, b), v in access.items()}
         return sum(1 for a, b in itertools.pairwise(path) if access[(a, b)] == RoadAccess.LIMITED)
 
-    def blocked_on_direct_route(self, src: str, dst: str) -> list[str]:
-        """Zones with blocked roads on the shortest route of the undamaged network."""
-        undamaged = RoadNetwork.build(
-            [z.model_copy(update={"road_access": RoadAccess.OPEN}) for z in self.zones.values()]
-        )
-        _, prev, _ = undamaged.dijkstra({src: (0.0, "")})
-        path = undamaged._path(prev, dst)
-        return [z for z in path if self.zones[z].road_access == RoadAccess.BLOCKED]
-
-    def route(
-        self, lat: float, lon: float, target_zone: str, label: str
-    ) -> tuple[Route | None, str]:
-        """Route from a point (e.g. a depot) to a zone. Returns (route, explanation)."""
-        start = self.nearest_zone(lat, lon)
-        entry = _minutes(distance_m(lat, lon, start.lat, start.lon), start.road_access)
-        if start.id == target_zone:
-            return Route(entry, (start.id,), label, 0), "already in the zone"
-        dist, prev, _ = self.dijkstra({start.id: (entry, label)})
-        if target_zone not in dist:
-            blocked = self.blocked_on_direct_route(start.id, target_zone)
-            names = ", ".join(self.zones[z].name for z in blocked) or "the target zone"
-            return None, f"no open road: blocked at {names}"
-        path = self._path(prev, target_zone)
-        r = Route(dist[target_zone], path, label, self._limited(path))
-        return r, r.describe({z.id: z.name for z in self.zones.values()})
-
     def help_routes(self, sites: list[Site]) -> HelpTable:
         """One multi-source Dijkstra from every help site."""
         help_sites = [s for s in sites if s.kind in HELP_SITE_KINDS and s.zone_id in self.zones]
@@ -185,26 +163,38 @@ class HelpTable:
     def to(self, zone_id: str, lat: float | None = None, lon: float | None = None) -> Route | None:
         if zone_id not in self.dist:
             return None
-        z = self.net.zones[zone_id]
         last = 0.0
         if lat is not None and lon is not None:
-            last = _minutes(distance_m(lat, lon, z.lat, z.lon), z.road_access)
+            last = self.net.last_leg(zone_id, lat, lon)
         path = self.net._path(self.prev, zone_id)  # help site's zone first
         return Route(self.dist[zone_id] + last, path, self.origin[zone_id], self.net._limited(path))
 
 
-def _mst(ids: list[str], dist: dict[tuple[str, str], float]) -> set[tuple[str, str]]:
-    """Kruskal's algorithm with union-find on the complete distance graph."""
-    parent = {i: i for i in ids}
+def _distances(zones: list[Zone]) -> np.ndarray:
+    """Great-circle distances between all pairs, as angles: only compared with one another."""
+    lat, lon = np.radians([z.lat for z in zones]), np.radians([z.lon for z in zones])
+    a = np.sin((lat[:, None] - lat) / 2) ** 2
+    a += np.cos(lat)[:, None] * np.cos(lat) * np.sin((lon[:, None] - lon) / 2) ** 2
+    return np.arcsin(np.sqrt(np.minimum(a, 1.0)))
 
-    def find(x: str) -> str:
+
+def _mst(dist: np.ndarray) -> set[tuple[int, int]]:
+    """Kruskal's algorithm with union-find on the complete distance graph."""
+    n = len(dist)
+    parent = list(range(n))
+
+    def find(x: int) -> int:
         while parent[x] != x:
             parent[x] = parent[parent[x]]
             x = parent[x]
         return x
 
-    out: set[tuple[str, str]] = set()
-    for (a, b), _ in sorted(dist.items(), key=lambda kv: (kv[1], kv[0])):
+    out: set[tuple[int, int]] = set()
+    rows, cols = np.triu_indices(n, 1)
+    for k in np.argsort(dist[rows, cols], kind="stable"):
+        if len(out) == n - 1:
+            break
+        a, b = int(rows[k]), int(cols[k])
         ra, rb = find(a), find(b)
         if ra != rb:
             parent[ra] = rb
@@ -212,12 +202,9 @@ def _mst(ids: list[str], dist: dict[tuple[str, str], float]) -> set[tuple[str, s
     return out
 
 
-def _knn(ids: list[str], dist: dict[tuple[str, str], float], k: int) -> set[tuple[str, str]]:
-    def d(a: str, b: str) -> float:
-        return dist[(a, b)] if (a, b) in dist else dist[(b, a)]
-
-    out: set[tuple[str, str]] = set()
-    for a in ids:
-        near = sorted((x for x in ids if x != a), key=lambda x: (d(a, x), x))[:k]
+def _knn(dist: np.ndarray, k: int) -> set[tuple[int, int]]:
+    out: set[tuple[int, int]] = set()
+    for a, row in enumerate(dist):
+        near = [int(x) for x in np.argsort(row, kind="stable")[: k + 1] if x != a][:k]
         out |= {(min(a, x), max(a, x)) for x in near}
     return out

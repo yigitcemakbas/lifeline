@@ -13,24 +13,21 @@ from lifeline.models import (
     AssetStatus,
     CommNeed,
     Intervention,
+    NetworkFamily,
     NetworkSnapshot,
     Precondition,
-    RoadAccess,
     Service,
     Zone,
 )
 from lifeline.optimization.network import (
-    PRIORITY_MIN_RATIO,
     covers,
     distance_m,
     need_served,
     power_problem,
 )
-from lifeline.optimization.routing import DETOUR, SPEED_KMH, RoadNetwork
 
-SETUP_MIN = {"deploy_mobile_bs": 20.0, "activate_satellite": 10.0, "satellite_backhaul": 25.0}
+SETUP_MIN = {"activate_satellite": 10.0}
 BRIDGE_RANGE_M = 3000.0
-SAT_RELOCATE_RANGE_M = 6000.0
 VOICE_DATA = [Service.VOICE, Service.DATA, Service.TEXT]
 
 
@@ -43,49 +40,20 @@ def generate(
     assets: list[Asset],
     snap: NetworkSnapshot,
     needs: list[CommNeed],
-    priority_zones: set[str],
 ) -> list[Intervention]:
+    """Candidates for the zones where some intercepted session cannot be carried."""
     by_id = {a.id: a for a in assets}
     zmap = {z.id: z for z in zones}
-    open_needs = [n for n in needs if n.status == "open" and n.zone_id in zmap]
-    unserved = [n for n in open_needs if not need_served(n, snap)]
-    need_zones = sorted({n.zone_id for n in unserved if n.zone_id})
+    unserved = [n for n in needs if n.zone_id in zmap and not need_served(n, snap)]
+
+    def zones_of(family: NetworkFamily) -> list[str]:
+        return sorted({n.zone_id for n in unserved if n.zone_id and n.family == family})
+
+    need_zones = zones_of(NetworkFamily.CELLULAR)
+    mesh_zones = zones_of(NetworkFamily.MESH)
     out: list[Intervention] = []
-    roads = RoadNetwork.build(zones)
 
-    # 1. priority access (QoS) for urgent traffic
-    for zid in need_zones:
-        if zid in priority_zones:
-            continue
-        if not any(
-            n.zone_id == zid and n.category != "population" and n.service != Service.RESPONDER_RADIO
-            for n in unserved
-        ):
-            continue
-        zs = snap.zones[zid]
-        out.append(
-            Intervention(
-                id=f"QOS-{zid}",
-                kind="priority_access",
-                label=f"Priority access for emergency traffic in {zmap[zid].name}",
-                target_zone=zid,
-                asset_ids=[],
-                services=VOICE_DATA,
-                eta_min=2,
-                preconditions=[
-                    _pc("usable access capacity", zs.capacity > 0, f"{zs.capacity:.0f} units"),
-                    _pc(
-                        "residual capacity to protect",
-                        zs.ratio >= PRIORITY_MIN_RATIO,
-                        f"capacity is {min(zs.ratio, 9.99):.0%} of demand "
-                        f"(needs ≥{PRIORITY_MIN_RATIO:.0%})",
-                    ),
-                ],
-                effect="Reserve cell capacity for responders, facilities and emergency calls.",
-            )
-        )
-
-    # 2. traffic rebalancing from towers whose zones have headroom
+    # 1. traffic rebalancing from towers whose zones have headroom
     for zid in need_zones:
         z = zmap[zid]
         for a in assets:
@@ -121,7 +89,7 @@ def generate(
                 )
             )
 
-    # 3/4. satellite terminals: local access or tower backhaul
+    # 2. installed satellite terminals, switched on remotely
     for s in assets:
         if s.kind != AssetKind.SAT_TERMINAL or s.status != AssetStatus.STANDBY:
             continue
@@ -148,46 +116,8 @@ def generate(
                     effect=f"+{s.bandwidth:.0f} units satellite access (voice/data/text).",
                 )
             )
-        for t in assets:
-            if (
-                t.kind != AssetKind.CELL_TOWER
-                or t.status == AssetStatus.DOWN
-                or t.id in snap.usable_assets
-                or "backhaul" not in snap.unusable.get(t.id, "")
-            ):
-                continue
-            tzones = [z for z in zones if covers(t, z)]
-            if not any(z.id in need_zones for z in tzones):
-                continue
-            d = distance_m(s.lat, s.lon, t.lat, t.lon)
-            tp = power_problem(t)
-            out.append(
-                Intervention(
-                    id=f"SATBH-{s.id}-{t.id}",
-                    kind="satellite_backhaul",
-                    label=f"Restore {t.name} backhaul via {s.name}",
-                    target_zone=tzones[0].id,
-                    asset_ids=[s.id, t.id],
-                    scarce=[s.id],
-                    services=VOICE_DATA,
-                    capacity_added=min(t.capacity, s.bandwidth),
-                    eta_min=SETUP_MIN["satellite_backhaul"] + d / 1000 / 30 * 60,
-                    preconditions=[
-                        _pc("terminal power", pp is None, pp or "powered"),
-                        _pc("tower power", tp is None, tp or "powered"),
-                        _pc(
-                            "terminal within relocation range",
-                            d <= SAT_RELOCATE_RANGE_M,
-                            f"{d / 1000:.1f} km (max {SAT_RELOCATE_RANGE_M / 1000:.0f} km)",
-                        ),
-                    ],
-                    effect=f"{t.name} back online for "
-                    f"{', '.join(z.name for z in tzones)} at ≤{min(t.capacity, s.bandwidth):.0f}"
-                    " units.",
-                )
-            )
 
-    # 5. mesh bridging
+    # 3. mesh bridging
     mesh_islands = [
         a
         for a in assets
@@ -200,12 +130,11 @@ def generate(
             continue
         seen_clusters.add(cluster)
         czones = sorted({z.id for z in zones for nid in cluster if covers(by_id[nid], z)})
-        if not any(z in need_zones for z in czones):
+        if not any(z in mesh_zones for z in czones):
             continue
         for g in assets:
             gateway_ok = g.id in snap.usable_assets and g.kind in (
                 AssetKind.CELL_TOWER,
-                AssetKind.MOBILE_BS,
                 AssetKind.SAT_TERMINAL,
             )
             standby_sat = g.kind == AssetKind.SAT_TERMINAL and g.status == AssetStatus.STANDBY
@@ -237,69 +166,6 @@ def generate(
                     + ".",
                 )
             )
-
-    # 6. mobile base station deployment
-    for u in assets:
-        if u.kind != AssetKind.MOBILE_BS or u.status != AssetStatus.STANDBY:
-            continue
-        for zid in need_zones:
-            z = zmap[zid]
-            route, route_txt = roads.route(u.lat, u.lon, zid, u.depot or u.name)
-            drive = route.minutes if route else 0.0
-            out.append(
-                Intervention(
-                    id=f"MBS-{u.id}-{zid}",
-                    kind="deploy_mobile_bs",
-                    label=f"Deploy {u.name} to {z.name}",
-                    target_zone=zid,
-                    asset_ids=[u.id],
-                    scarce=[u.id],
-                    services=VOICE_DATA,
-                    capacity_added=u.capacity,
-                    eta_min=round(SETUP_MIN["deploy_mobile_bs"] + drive),
-                    preconditions=[
-                        _pc("road route (Dijkstra)", route is not None, route_txt),
-                        _pc("self-backhaul", True, "microwave/satellite backhaul on unit"),
-                        _pc("unit power", power_problem(u) is None, "generator on board"),
-                    ],
-                    effect=f"+{u.capacity:.0f} units cellular capacity in {z.name}.",
-                )
-            )
-
-    # 7. portable TETRA repeaters for responder radio gaps
-    radio_zones = sorted(
-        {n.zone_id for n in unserved if n.service == Service.RESPONDER_RADIO and n.zone_id}
-    )
-    for r in assets:
-        if r.kind != AssetKind.TETRA_SITE or r.status != AssetStatus.STANDBY:
-            continue
-        for zid in radio_zones:
-            z = zmap[zid]
-            route, route_txt = roads.route(r.lat, r.lon, zid, r.name)
-            if route is not None:
-                eta, how = 10 + route.minutes, f"vehicle: {route_txt}"
-            else:  # carried in on foot over the debris
-                walk = distance_m(r.lat, r.lon, z.lat, z.lon) * DETOUR / 1000
-                eta = 10 + walk / SPEED_KMH[RoadAccess.BLOCKED] * 60
-                how = f"carried in on foot ({walk:.1f} km): {route_txt}"
-            out.append(
-                Intervention(
-                    id=f"TETRA-{r.id}-{zid}",
-                    kind="tetra_relay",
-                    label=f"Deploy {r.name} as TETRA relay for {z.name}",
-                    target_zone=zid,
-                    asset_ids=[r.id],
-                    scarce=[r.id],
-                    services=[Service.RESPONDER_RADIO],
-                    capacity_added=r.capacity,
-                    eta_min=round(eta),
-                    preconditions=[
-                        _pc("transport", True, how),
-                        _pc("battery", power_problem(r) is None, "portable battery pack"),
-                    ],
-                    effect=f"Responder radio coverage in {z.name}.",
-                )
-            )
     return out
 
 
@@ -314,32 +180,18 @@ def _mesh_cluster(start: Asset, by_id: dict[str, Asset]) -> frozenset[str]:
     return frozenset(seen)
 
 
-def apply(
-    iv: Intervention, assets: list[Asset], zones: list[Zone], priority_zones: set[str]
-) -> tuple[list[Asset], set[str]]:
-    """Return copies of assets/priority zones with the intervention's simulated effect applied."""
+def apply(iv: Intervention, assets: list[Asset]) -> list[Asset]:
+    """Return copies of the assets with the intervention's simulated effect applied."""
     out = [a.model_copy(deep=True) for a in assets]
     by_id = {a.id: a for a in out}
-    pz = set(priority_zones)
-    zmap = {z.id: z for z in zones}
     core = next(a.id for a in out if a.kind == AssetKind.CORE)
-    if iv.kind == "priority_access":
-        pz.add(iv.target_zone)
-    elif iv.kind == "rebalance_traffic":
+    if iv.kind == "rebalance_traffic":
         by_id[iv.asset_ids[0]].extra_zones.append(iv.target_zone)
     elif iv.kind == "activate_satellite":
         s = by_id[iv.asset_ids[0]]
         s.status = AssetStatus.UP
         s.links = [core]
         s.coverage_zones = [iv.target_zone]
-    elif iv.kind == "satellite_backhaul":
-        s, t = by_id[iv.asset_ids[0]], by_id[iv.asset_ids[1]]
-        s.status = AssetStatus.UP
-        s.links = [core]
-        s.coverage_zones = []
-        s.lat, s.lon = t.lat, t.lon
-        t.links = [*t.links, s.id]
-        t.capacity = min(t.capacity, s.bandwidth)
     elif iv.kind == "bridge_mesh":
         g = by_id[iv.asset_ids[0]]
         if g.status == AssetStatus.STANDBY:  # terminal becomes the mesh gateway only
@@ -347,15 +199,4 @@ def apply(
             g.links = [core]
         node = by_id[iv.asset_ids[1]]
         node.links = [*node.links, g.id]
-    elif iv.kind == "deploy_mobile_bs":
-        u = by_id[iv.asset_ids[0]]
-        z = zmap[iv.target_zone]
-        u.status, u.lat, u.lon = AssetStatus.UP, z.lat, z.lon
-        u.coverage_zones = [z.id]
-        u.links = [core]
-    elif iv.kind == "tetra_relay":
-        r = by_id[iv.asset_ids[0]]
-        z = zmap[iv.target_zone]
-        r.status, r.lat, r.lon = AssetStatus.UP, z.lat, z.lon
-        r.coverage_zones = [z.id]
-    return out, pz
+    return out
