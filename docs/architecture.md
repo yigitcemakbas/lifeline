@@ -1,31 +1,67 @@
 # Lifeline architecture
 
-Two parts. **The gateway** (`lifeline/gateway.py`, `line/`, `sip/`) holds and orders real calls. **The simulator** (everything from "Pipeline" down) studies the ordering policy on synthetic disasters.
+**The idea:** when a network can't connect everyone, what is at stake decides who connects first, not who called first, and that order holds however little of the network is left. Every part below does one of three jobs: it learns what is at stake, sets the order, or keeps the order until there is room. If words get through, an AI reads them. If only a digit gets through, the fixed rules work alone. If the station is down, the order waits for its return.
+
+Two parts. **The gateway** (`lifeline/gateway.py`, `line/`, `sip/`) holds and orders real calls. **The simulator** (everything from "Pipeline" down) applies the same idea to other kinds of traffic, on synthetic disasters.
 
 ## The gateway
 
-| Part | Module | What it owns |
-|---|---|---|
-| The line | `line/core.py` | Who waits, who connects, who is asked. Pure logic: no network, no clock |
-| Order | `line/priority.py` | Five levels, first match wins |
-| Reading | `line/reading.py`, `line/reader.py` | Words to meaning, on the live model; retries |
-| Calls | `sip/message.py`, `sip/server.py` | A stateful SIP proxy (RFC 3261) that carries out the line's decisions |
-| Places | `line/store.py` | Survive a restart (SQLite, owner-readable, expire after 30 minutes) |
-| Operator | `line/api.py` | Channels in, state of the line out |
+| Part | Module | Job | What it owns |
+|---|---|---|---|
+| The line | `line/core.py` | keep | Who waits, who connects, who is asked. Pure logic: no network, no clock |
+| Order | `line/priority.py` | set | Five levels, first match wins |
+| Distance to help | `line/help.py` | set | The operator's map, travel times, and where the caller is |
+| Reading | `line/reading.py`, `line/reader.py` | learn | Words to meaning, on the live model; retries |
+| Calls | `sip/message.py`, `sip/server.py` | keep | A stateful SIP proxy (RFC 3261) that carries out the line's decisions |
+| Danger words | `ingestion/danger.py` | learn | Eight languages, accents and spelling folded; lost supplies such as insulin |
+| Places | `line/store.py` | keep | Places and calls in progress survive a restart (SQLite, owner-readable, places expire after 30 minutes) |
+| Operator | `line/api.py` | keep | Channels in, state of the line out |
 
-**A call's life.** `INVITE` → `100 Trying` → a free channel: forwarded at once. Otherwise `182 Queued`, repeated every minute so the phone and any proxy keep the call open. When the line decides, the same `INVITE` goes to the next hop with a `Record-Route`, so the `BYE` comes back through Lifeline and frees the channel. Failures, busy, cancel, ring timeout (3 minutes) and a longest-call limit (4 hours) free it too.
+**A call's life.** `INVITE` → `100 Trying` → a free channel: forwarded at once. Otherwise `182 Queued`, repeated every minute, counted from each call's own start so that a crowd is not told all at once, so the phone and any proxy keep the call open. When the line decides, the same `INVITE` goes to the next hop with a `Record-Route`, so the `BYE` comes back through Lifeline and frees the channel. Failures, busy, cancel, ring timeout (3 minutes) and a longest-call limit (4 hours) free it too.
 
 **Phones that vanish.** A flat battery sends no message. When a waiting call's turn comes, Lifeline sends the phone a SIP `OPTIONS` first; if nothing comes back in 2 seconds the next caller goes, and the silent phone is tried every 5 seconds and returns to its place. During a call the phone is checked every 20 seconds, and three missed checks in a row free the channel. Any response counts as alive, and only a phone that has responded before is judged by its silence, so a phone that ignores checks never loses a live call's channel.
 
-**The question** is a SIP `MESSAGE`, which is how texts travel on 4G and 5G. It is only sent to people who have to wait, and never twice to someone who answered.
+**The question** is a SIP `MESSAGE`, which is how texts travel on 4G and 5G. It is only sent to people who have to wait, and never twice to someone who answered. It and the reminder each fit in one text of 160 characters. A text from someone without a place starts one (`Line.answer`), which their call takes when it arrives; it is read by the AI before then if there is time. Such places are capped like calls, expire 30 minutes after the latest text, and are not given out in standby. Anything but plain text is refused with `415`, so the phone shows that it did not arrive.
 
-**Order.** Each station keeps a heap of waiting calls keyed by level, whether danger was described in words, and the start of the caller's place. An answer or a reading pushes a new entry; stale ones are skipped, so thousands can wait.
+**Order.** Each station keeps a heap of waiting calls keyed by level, whether danger was described in words, the start of the caller's place minus their head start, and the start of the place itself. An answer or a reading pushes a new entry; stale ones are skipped, so thousands can wait.
 
-**What the AI may do.** It gets the words and a short reference: no number, no option chosen, no place. It returns whether a life is at risk, whether someone is hurt, a quote and a summary. A judgement whose quote is not made of the caller's own words becomes "unclear". It never sees or sets the order. The option is kept from it because models tend to agree with "1: a life is in danger" whatever the words say.
+**Distance to help.** In levels 1 and 3, the minutes that help needs to reach the caller count as minutes already waited (at most 60). Among calls of one level this makes the longest time from a call to the arrival of help as short as any order can, as long as nobody gives up; it cannot shorten the average. Always taking the farthest caller first would let people near a hospital wait without limit. Level 4 is left out because most of its callers have an everyday call and have not said so yet: a head start for the far ones delayed people in danger who cannot answer.
+
+Travel times come from the road network the simulator uses (`optimization/routing.py`), worked out once per map with every hospital as a starting point. The location comes from the call, never from what the caller writes: the position sent with it (RFC 6442), if it is within twice the radius of its cell (or of any cell on the map, if its own is not listed), or else the cell. Otherwise the median of the cells counts. If no road leads there, 60 minutes count. The AI gets none of this.
+
+### The map
+
+```json
+{"cells":  [{"id": "cell-17", "lat": 47.50, "lon": 19.04, "station": "link-1", "roads": "limited"}],
+ "help":   [{"name": "General Hospital", "lat": 47.51, "lon": 19.08, "open": true}]}
+```
+
+`roads` is `open`, `limited` or `blocked`. `station` puts cells into one line; its channels are set like any other station's. `radius_m` (5000) is a cell's reach, and `minutes` replaces the estimated travel time of a cell. At most 2,000 points. A map with a mistake is refused as a whole and the old one stays. With `--state`, a map set while running survives a restart, unless the start file has changed since.
+
+**What the AI may do.** It gets the words and a short reference: no number, no option chosen, no place. It first writes what the answer means in English and says whether it understood all of it. Then it returns whether a life is at risk, whether someone is hurt, whether people lack water, food, shelter or medicine, a quote and a summary. An answer it did not fully understand is never placed as not urgent. A judgement whose quote is not made of the caller's own words becomes "unclear". Every answer goes out under a name that callers cannot guess, and two results for one name are both thrown away, so no answer can speak for another. An answer the model cannot handle is tried alone, three times in all, and then left to the operator; it never delays the others. It never sees or sets the order. The option is kept from it because models tend to agree with "1: a life is in danger" whatever the words say.
 
 **When things disagree.** Danger words found by rule but read as harmless, or an option the words contradict, are never dropped to the back: they go to level 3 or 4 with a note for the operator.
 
-**Trust.** Callers are identified by `P-Asserted-Identity` only with `--trust-identity` (behind the operator's proxy). Only the two ends of a call can end it. One caller can hold at most three calls. The HTTP interface binds to localhost unless a token is set.
+**Radio resources.** Holding a call only helps if it isn't using the radio yet. If a call arrives with its side of the connection already reserved (`a=curr:qos local sendrecv`, RFC 3312), Lifeline logs a warning and counts it in `GET /line` as `radio_reserved_early`.
+
+**The proxies around it.** Two settings of the operator's proxies matter:
+
+- *How long a call may stay unanswered.* RFC 3261 makes a proxy restart its timer at every `182 Queued`, but some products also have an absolute limit. Kamailio ends an unanswered call after 180 seconds (`max_inv_lifetime` in its `tm` module). The caller keeps the place and the answer and has to dial again. To hold calls for longer, raise the limit in every proxy that the call passes, for example `modparam("tm", "max_inv_lifetime", 1800000)` for 30 minutes. Do not set it to 0: that ends every call at once.
+- *The way back to the phone.* Lifeline sends the question, the reminder and its checks along the `Record-Route` of the call, so the proxy in front of the phones must add one (`record_route()`), as a P-CSCF does.
+
+`paper/experiments/net5g` holds a working pair of proxy configurations and a complete 5G network to try them in.
+
+**If Lifeline itself fails.** With `--state`, a new process takes over the places, the answers and the calls in progress; phones that were waiting have to call again. Channel numbers set through the interface are kept, unless the start options have changed since. If saving fails, calls go on and the failure is logged; a damaged file is set aside and a new one started. After a stop longer than 32 seconds, calls in progress are not counted, because nobody can say which have ended. Until then the operator's proxy should send calls straight on: it can check on Lifeline with a SIP `OPTIONS` to `sip:lifeline@…`.
+
+**If the next hop fails.** A call that gets no response in 32 seconds goes back to its own place, and the free channel goes to whoever is most urgent then, so nobody is thrown out and the attempts show when the next hop is back. If it wants the same call again with something added (401, 407, 420, 422, 494), the channel is kept 5 seconds for that. 
+
+**If a station carries less than stated.** A `503` also returns the call to the line, where it steps aside for 2 seconds (longer after every further refusal, up to a minute) while the next call is tried. If the network takes that one, the refusal is held against the call and says nothing about the station. After three refusals of different calls in a row, the limit is set to the calls in progress. It is then tested with one call every 30 seconds, or every 5 if the station carries less than half of what it did. After a successful test the limit grows by two with every accepted call, up to the operator's number, and calls that were refused because of the station take their places again. `GET /line` shows the limit as `limit_learned`. `--fixed-channels` passes a `503` on to the phone instead. The rules are in `lifeline/line/room.py`.
+
+**The switch.** `PUT /active {"active": false}`, or `--standby` at the start, turns Lifeline into a plain proxy: every call goes straight on, and refusals from the network reach the phone unchanged. Calls are still counted, so when the line is switched on it already knows how many channels are taken. Everyone who is waiting when it is switched off is sent on at once, the most urgent first. With `--state`, the setting survives a restart.
+
+**No channel stays lost.** Once a second, every channel in use is compared with the calls that exist, and one without a call is freed and logged. A fault while handling one message or one decision is logged and counted (`errors` in `GET /line`) and does not reach the others. Time is counted from a steady clock, so setting the system clock changes nothing.
+
+**Trust.** Callers are identified by `P-Asserted-Identity` only with `--trust-identity` (behind the operator's proxy). Otherwise a caller is the name together with the network address, and cells that the operator has not listed share one number of channels. An international number is one caller however it is written (`sip:`, `tel:`, with or without separators). After 10 answers, a caller's further answers are taken one every 5 seconds; the start and the end of the words are kept. Only the two ends of a call can end it. One caller can hold at most three calls. A made-up cell or position can gain at most an hour of waiting, inside one level. The HTTP interface binds to localhost unless a token is set.
 
 ## The simulator
 

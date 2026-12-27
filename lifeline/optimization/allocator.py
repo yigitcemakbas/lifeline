@@ -3,10 +3,11 @@ capacity at all. Every candidate plan is evaluated end to end: apply its simulat
 re-run the network analysis, then route every open session in queue order through the capacity
 network (lifeline.optimization.flow) to see which sessions it could carry. Searches combinations
 of scarce resources (satellite terminals) and picks
-the plan that carries the most T1 sessions, then T2, ..., T5 (lexicographic), preferring fewer
-scarce resources and then a shorter ETA. Non-scarce actions (traffic rebalancing, mesh bridging
-via existing gateways) are added where they help. Every candidate that is not chosen is
-reported with the reason.
+the plan that reaches the most T1 emergencies, then T2, ..., T5 (lexicographic), preferring more
+sessions, then fewer scarce resources and then a shorter ETA. Reports of the same incident count as
+one emergency, so an event that many people report does not outweigh several that few report.
+Non-scarce actions (traffic rebalancing, mesh bridging via existing gateways) are added where they
+help. Every candidate that is not chosen is reported with the reason.
 """
 
 from __future__ import annotations
@@ -49,6 +50,15 @@ def _vector(served: set[str], needs: list[PrioritizedNeed]) -> tuple[int, ...]:
     return tuple(sum(1 for p in needs if p.tier == t and p.need.id in served) for t in range(1, 6))
 
 
+def _emergencies(served: set[str], needs: list[PrioritizedNeed]) -> tuple[int, ...]:
+    """Distinct events per tier that at least one served session belongs to."""
+    events: list[set[str]] = [set() for _ in range(5)]
+    for p in needs:
+        if p.need.id in served:
+            events[p.tier - 1].add(p.need.incident_ids[0] if p.need.incident_ids else p.need.id)
+    return tuple(len(e) for e in events)
+
+
 def recommend(
     candidates: list[Intervention],
     assets: list[Asset],
@@ -87,10 +97,12 @@ def recommend(
     for o in options:
         n_combos *= len(o)
 
-    def score(plan: list[Intervention], s: set[str]) -> tuple[tuple[int, ...], int, float]:
+    def score(
+        plan: list[Intervention], s: set[str]
+    ) -> tuple[tuple[int, ...], tuple[int, ...], int, float]:
         scarce_used = sum(1 for p in plan if p.scarce)
         eta = max((p.eta_min for p in plan if p.scarce), default=0.0)
-        return (_vector(s, needs), -scarce_used, -eta)
+        return (_emergencies(s, needs), _vector(s, needs), -scarce_used, -eta)
 
     best_plan: list[Intervention] = list(non_scarce)
     best_served = served(best_plan)

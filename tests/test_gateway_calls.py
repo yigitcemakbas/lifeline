@@ -3,8 +3,10 @@
 from __future__ import annotations
 
 import asyncio
+import functools
 import json
 import re
+import time
 import urllib.request
 from collections.abc import AsyncIterator, Callable, Coroutine
 from contextlib import asynccontextmanager
@@ -26,6 +28,7 @@ async def running(
 ) -> AsyncIterator[tuple[Gateway, Network, Callable[..., Coroutine[Any, Any, Phone]]]]:
     net = network or Network()
     await net.open()
+    kw.setdefault("stations", {"cell-1": channels})
     probe = Phone("probe", ("", 0))  # borrow a free port for the gateway
     await probe.open()
     port = probe.port
@@ -58,6 +61,11 @@ async def running(
             x.close()
 
 
+def known_as(p: Phone) -> str:
+    """Without a trusted network, a caller is a name together with the address it calls from."""
+    return f"{p.uri}|{p.host}"
+
+
 async def eventually(check: Callable[[], bool], within: float = 5.0) -> None:
     end = asyncio.get_running_loop().time() + within
     while not check():
@@ -80,14 +88,11 @@ def http(gw: Gateway, method: str, path: str, body: Any = None) -> tuple[int, An
 
 
 def sync(coro: Callable[..., Coroutine[Any, Any, None]]) -> Callable[..., None]:
-    def test(**kw: Any) -> None:
-        asyncio.run(asyncio.wait_for(coro(**kw), 60))
+    @functools.wraps(coro)
+    def test(*args: Any, **kw: Any) -> None:
+        asyncio.run(asyncio.wait_for(coro(*args, **kw), 60))
 
-    test.__name__ = coro.__name__
-    test.__doc__ = coro.__doc__
-    if "tmp_path" in coro.__code__.co_varnames[: coro.__code__.co_argcount]:
-        return lambda tmp_path: test(tmp_path=tmp_path)
-    return lambda: test()
+    return test
 
 
 # ----------------------------------------------------------------------------- the point
@@ -137,7 +142,7 @@ async def test_an_unanswered_question_is_followed_by_a_text_answered_later() -> 
         await eventually(lambda: len(p.questions) == 2)
         assert p.questions[0] != p.questions[1] and "still in line" in p.questions[1]
         p.tell("our flat is on fire")
-        await eventually(lambda: gw.line.callers[p.uri].reading is not None)
+        await eventually(lambda: gw.line.callers[known_as(p)].reading is not None)
         assert gw.line.order("cell-1")[0].level == 1
 
 
@@ -147,18 +152,18 @@ async def test_hanging_up_keeps_the_place_and_the_answer() -> None:
         a = await phone("a", says="2 my wrist is broken")
         a.call()
         await eventually(lambda: gw.reader.read == 1)
-        since = gw.line.callers[a.uri].since
+        since = gw.line.callers[known_as(a)].since
         b = await phone("b", says="2 I cut my hand, bleeding a little")
         b.call()
         await eventually(lambda: gw.reader.read == 2)
         a.hang_up()
         await asyncio.wait_for(a.finished.wait(), 3)
         assert a.statuses[-1] == 487
-        assert [c.caller for c in gw.line.order("cell-1")] == [b.uri]
+        assert [c.caller for c in gw.line.order("cell-1")] == [known_as(b)]
         a.call()
         await eventually(lambda: 182 in a.statuses)
-        assert gw.line.callers[a.uri].since == since
-        assert "wrist" in gw.line.callers[a.uri].words
+        assert gw.line.callers[known_as(a)].since == since
+        assert "wrist" in gw.line.callers[known_as(a)].words
         assert len(a.questions) == 1, "not asked again"
 
 
@@ -211,7 +216,7 @@ async def test_emergency_numbers_and_known_lines_go_ahead_of_ordinary_calls() ->
         h.call()
         e.call("sip:112@home.example")
         await eventually(lambda: len(gw.line.order("cell-1")) == 3)
-        assert [c.caller for c in gw.line.order("cell-1")] == [e.uri, h.uri, a.uri]
+        assert [c.caller for c in gw.line.order("cell-1")] == [known_as(p) for p in (e, h, a)]
 
 
 # ----------------------------------------------------------------------------- calls end
@@ -305,7 +310,7 @@ async def test_a_phone_that_dies_in_a_call_gives_its_channel_back() -> None:
             await asyncio.wait_for(waiting.asked.wait(), 3)
             dies.lose_signal()
             await asyncio.wait_for(waiting.connected.wait(), 10)
-            assert gw.line.callers["sip:dies@phones.example"].left is not None
+            assert gw.line.callers["sip:dies@phones.example|127.0.0.1"].left is not None
             waiting.hang_up()
             await asyncio.wait_for(waiting.finished.wait(), 3)
             mute.call()
@@ -369,8 +374,73 @@ async def test_the_ai_failing_delays_nobody_and_is_retried() -> None:
         p.call()
         q.call()
         await eventually(lambda: gw.reader.last_error != "")
-        assert gw.line.order("cell-1")[0].caller == q.uri, "ranked by the answer alone"
+        assert gw.line.order("cell-1")[0].caller == known_as(q), "ranked by the answer alone"
         await eventually(lambda: gw.reader.read == 1, 8)
+
+
+@sync
+async def test_an_answer_the_ai_cannot_read_delays_nobody_and_is_given_up() -> None:
+    class Omits(KeywordAnswers):
+        def read(self, answers: dict[str, str]) -> dict[str, Any]:
+            readable = {i: w for i, w in answers.items() if "poison" not in w}
+            self.requests.append(answers)
+            return KeywordAnswers().read(readable)
+
+    ai = Omits()
+    async with running(channels=0, ai=ai) as (gw, _, phone):
+        p = await phone("p", says="1 fire poison")
+        p.call()
+        await eventually(lambda: gw.reader.unreadable == 1)
+        assert len(ai.requests) == 3, "tried a few times, not for ever"
+        assert not gw.reader.pending
+        call = gw.line.order("cell-1")[0]
+        assert call.level == 1 and "could not read" in call.review, "its place is kept"
+        q = await phone("q", says="1 my son is choking")
+        q.call()
+        await eventually(lambda: gw.reader.read == 1, 1.5)
+
+
+@sync
+async def test_a_proxy_can_ask_whether_lifeline_is_there() -> None:
+    async with running(channels=0) as (gw, net, phone):
+        p = await phone("p")
+        p.tag, p.call_id = "t", "ping"
+        ask = p._request("OPTIONS", "sip:lifeline@gateway.example", 1, branch="z9hG4bKping")
+        p.send(ask, p.gateway)
+        await eventually(lambda: any(m.startswith("SIP/2.0 200") for m in p.log), 1)
+        assert not net.other, "answered by Lifeline itself, not by the server behind it"
+
+
+@sync
+async def test_what_lifeline_sends_takes_the_way_the_call_came() -> None:
+    """An operator's proxy adds itself to the route and drops requests that do not carry it."""
+    async with running(channels=0) as (_, _, phone):
+        p = await phone("p")
+        p.tag, p.call_id, p.branch = "t", "routed", "z9hG4bKrouted"
+        way = "\r\nRecord-Route: <sip:a.example;lr>\r\nRecord-Route: <sip:b.example;lr>\r\nCSeq"
+        invite = p._request("INVITE", "sip:help@home.example", 1, branch=p.branch)
+        p.send(invite.replace("\r\nCSeq", way), p.gateway)
+        await eventually(lambda: any(m.startswith("MESSAGE") for m in p.log))
+        question = next(m for m in p.log if m.startswith("MESSAGE"))
+        assert re.findall(r"^Route: (.*?)\r?$", question, re.M) == [
+            "<sip:a.example;lr>",
+            "<sip:b.example;lr>",
+        ]
+
+
+@sync
+async def test_a_call_that_already_holds_radio_resources_is_reported() -> None:
+    async with running(channels=0) as (gw, _, phone):
+        plain, early = await phone("plain"), await phone("early")
+        plain.call()
+        early.call()
+        early._dial.cancel()
+        sdp = "v=0\r\nm=audio 9 RTP/AVP 0\r\na=curr:qos local sendrecv\r\n"
+        early.send(
+            early._request("INVITE", early.to, 1, branch=early.branch, body=sdp), early.gateway
+        )
+        await eventually(lambda: len(gw.line.order("cell-1")) == 2)
+        assert gw.view()["radio_reserved_early"] == 1
 
 
 @sync
@@ -380,7 +450,7 @@ async def test_a_restart_loses_nobodys_place(tmp_path: Path) -> None:
         p = await phone("p", says="2 fell off a ladder")
         p.call()
         await eventually(lambda: gw.reader.read == 1)
-        since = gw.line.callers[p.uri].since
+        since = gw.line.callers[known_as(p)].since
         gw._save(p.uri)
     assert state.stat().st_mode & 0o077 == 0, "only the owner can read what people said"
     async with running(channels=0, state=state) as (gw, _, phone):
@@ -389,9 +459,51 @@ async def test_a_restart_loses_nobodys_place(tmp_path: Path) -> None:
         p = await phone("p")
         p.call()
         await eventually(lambda: len(gw.line.order("cell-1")) == 2)
-        assert gw.line.callers[p.uri].since == since
-        assert "ladder" in gw.line.callers[p.uri].words
+        assert gw.line.callers[known_as(p)].since == since
+        assert "ladder" in gw.line.callers[known_as(p)].words
         assert not p.questions
+
+
+@sync
+async def test_a_restart_still_counts_the_calls_in_progress(tmp_path: Path) -> None:
+    net, state = Network(), tmp_path / "places.db"
+    async with running(channels=1, network=net, state=state) as (gw, _, phone):
+        talking = await phone("talking")
+        talking.call()
+        await asyncio.wait_for(talking.connected.wait(), 5)
+        assert gw.store is not None
+        gw.store.alive(time.time())
+        port = gw.config.listen[1]
+    config = Config(
+        ("127.0.0.1", port),
+        (net.host, net.port),
+        stations={"cell-1": 1},
+        api=("127.0.0.1", 0),
+        state=state,
+    )
+    net2 = Network()  # the first run closed the phones' sockets with it
+    await net2.open()
+    config.next_hop = (net2.host, net2.port)
+    gw2 = Gateway(config, KeywordAnswers())
+    await gw2.start()
+    try:
+        assert len(gw2.line.in_use["cell-1"]) == 1, "its channel is still taken"
+        other, same = Phone("other", ("127.0.0.1", port)), Phone("talking", ("127.0.0.1", port))
+        await other.open()
+        await same.open()
+        other.call()
+        await eventually(lambda: 182 in other.statuses)
+        same.call_id, same.tag = talking.call_id, talking.tag
+        bye = same._request("BYE", talking.remote, 2, branch="z9hG4bKend", to=talking.to_header)
+        same.send(bye, same.gateway)
+        await asyncio.wait_for(other.connected.wait(), 5)
+        assert gw2.store is not None
+        assert [t.caller for t in gw2.store.talks(time.time(), 60)] == [known_as(other)]
+        for x in (other, same):
+            x.close()
+    finally:
+        await gw2.stop()
+        net2.close()
 
 
 # ----------------------------------------------------------------------------- its manners

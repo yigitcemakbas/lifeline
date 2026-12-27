@@ -104,6 +104,8 @@ class Phone(Endpoint):
         self.acks: set[str] = set()
         self.answers_checks = True
         self.checked = 0
+        self.lifeline = "sip:lifeline@gateway"  # the number people can write to
+        self.tag, self.call_id = "none", ""  # until the first call
 
     @property
     def uri(self) -> str:

@@ -446,11 +446,7 @@ class Engine:
             detail=reason or f"approved by operator, ETA {iv.eta_min:.0f} min",
             actor=actor,
         )
-        p = Pending(iv, self.t, self.t + iv.eta_min)
-        if iv.eta_min <= 5:
-            self._activate(p)
-        else:
-            self.pending.append(p)
+        self.pending.append(Pending(iv, self.t, self.t + iv.eta_min))
         self.recompute()
 
     def reject(self, iv_id: str) -> None:

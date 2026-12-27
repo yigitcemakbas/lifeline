@@ -81,6 +81,10 @@ def test_every_rule_of_the_order() -> None:
     level = lambda *a: place(*a).level  # noqa: E731
     assert level(c, True, None, "", [], None) == 1
     assert level(c, True, 3, "x", [], _reading("no")) == 1, "an emergency number stays first"
+    assert not place(c, True, 3, "", [], None).described, "but it goes behind described dangers"
+    assert not place(c, True, 3, "x", [], _reading("no")).described
+    assert place(c, True, 3, "x", ["trapped"], _reading("no")).described, "danger words count"
+    assert place(c, True, None, "x", [], _reading("no", True)).described, "someone is hurt"
     assert level(c, False, 1, "", [], None) == 1
     assert level(c, False, None, "x", ["trapped"], None) == 1
     assert level(c, False, None, "x", ["trapped"], _reading("no")) == 3, "they disagree: review"
@@ -93,6 +97,14 @@ def test_every_rule_of_the_order() -> None:
     assert level(c, False, None, "help", [], _reading("unclear")) == 4
     assert level(c, False, 3, "", [], None) == 5
     assert level(c, False, None, "hi mum", [], _reading("no")) == 5
+
+
+def test_what_a_reading_is_unsure_of_or_people_lack_is_never_called_not_urgent() -> None:
+    c = SourceRole.CITIZEN
+    unsure = _reading("no").model_copy(update={"understood": False})
+    assert place(c, False, None, "gen moun", [], unsure).level == 4
+    thirsty = _reading("no").model_copy(update={"lacks_essentials": True})
+    assert place(c, False, None, "no water since monday", [], thirsty).level == 3
 
 
 def test_a_judgement_needs_the_callers_own_words() -> None:

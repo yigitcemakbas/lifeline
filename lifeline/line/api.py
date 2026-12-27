@@ -2,7 +2,9 @@
 
     GET  /line                      who is waiting, in order, for every station
     GET  /health
+    PUT  /active                    {"active": true}   switch the waiting line on or off
     PUT  /stations/<id>             {"channels": 60}   how many calls it can carry; 0 = down
+    PUT  /map                       cells, roads and where help comes from (help.py)
 
 With a token set, every request needs `Authorization: Bearer <token>`.
 """
@@ -19,6 +21,8 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import Any
 from urllib.parse import unquote
 
+from lifeline.line.help import MAX_MAP_BYTES, Distances, read_map
+
 MAX_BODY = 4096
 
 
@@ -30,6 +34,8 @@ class Api:
         loop: asyncio.AbstractEventLoop,
         view: Callable[[], dict[str, Any]],
         set_channels: Callable[[str, int], None],
+        set_map: Callable[[bytes, Distances], None],
+        set_active: Callable[[bool], None],
         token: str = "",
     ) -> None:
         def on_loop(fn: Callable[[], Any]) -> Any:
@@ -45,7 +51,11 @@ class Api:
             loop.call_soon_threadsafe(call)
             return done.result(timeout=5)
 
+        one_map = threading.Lock()
+
         class Handler(BaseHTTPRequestHandler):
+            timeout = 10  # a connection that says nothing must not hold a thread
+
             def _send(self, code: int, body: dict[str, Any]) -> None:
                 data = json.dumps(body).encode()
                 self.send_response(code)
@@ -78,12 +88,35 @@ class Api:
                 prefix = "/stations/"
                 station = unquote(self.path[len(prefix) :])
                 length = self.headers.get("Content-Length", "")
-                if not self.path.startswith(prefix) or not station:
+                is_map, is_switch = self.path == "/map", self.path == "/active"
+                known = is_map or is_switch
+                if not known and (not self.path.startswith(prefix) or not station):
                     return self._send(404, {"error": "not found"})
-                if not length.isdigit() or int(length) > MAX_BODY:
+                most = MAX_MAP_BYTES if is_map else MAX_BODY
+                if not (length.isascii() and length.isdigit()) or int(length) > most:
                     return self._send(400, {"error": "bad length"})
+                body = self.rfile.read(int(length))
+                if is_map:
+                    with one_map:  # the last map sent is the one that stays
+                        try:
+                            distances = read_map(body)  # in this thread: calls go on meanwhile
+                        except ValueError as e:
+                            return self._send(400, {"error": str(e)})
+                        on_loop(lambda: set_map(body, distances))
+                    stated = distances.stated
+                    n = {"cells": len(stated.cells), "help_open": sum(h.open for h in stated.help)}
+                    return self._send(200, n)
+                if is_switch:
+                    try:
+                        active = json.loads(body)["active"]
+                        if not isinstance(active, bool):
+                            raise ValueError
+                    except (ValueError, KeyError, TypeError):
+                        return self._send(400, {"error": 'send {"active": true} or false'})
+                    on_loop(lambda: set_active(active))
+                    return self._send(200, {"active": active})
                 try:
-                    channels = json.loads(self.rfile.read(int(length)))["channels"]
+                    channels = json.loads(body)["channels"]
                     if isinstance(channels, bool) or not isinstance(channels, int) or channels < 0:
                         raise ValueError
                 except (ValueError, KeyError, TypeError):

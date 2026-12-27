@@ -7,7 +7,8 @@ PJSIP phone picks up. There is one channel, so everyone but the first has to wai
     python scripts/check_phones.py        # about 90 seconds; needs GROQ_API_KEY
 
 Checks that calls are held and not refused, that callers are asked and can answer, that the same
-calls connect in order of urgency, and that phones that die do not take a channel with them.
+calls connect in order of urgency, that a text sent before the call counts, and that phones that
+die do not take a channel with them.
 """
 
 from __future__ import annotations
@@ -150,9 +151,9 @@ async def main() -> int:
         return 1
     with tempfile.TemporaryDirectory() as tmp:
         home = Path(tmp)
-        names = ("anna", "wifi", "ben", "cara", "dan")
+        names = ("anna", "wifi", "ben", "cara", "dan", "eve")
         phones = [Phone(n, i, home) for i, n in enumerate(names)]
-        anna, wifi, ben, cara, dan = phones
+        anna, wifi, ben, cara, dan, eve = phones
         quiet = {"stdout": asyncio.subprocess.DEVNULL, "stderr": asyncio.subprocess.DEVNULL}
         callee = await asyncio.create_subprocess_exec(
             *("pjsua", "--null-audio", "--auto-answer=200", f"--local-port={CALLEE}", "--no-tcp"),
@@ -170,19 +171,29 @@ async def main() -> int:
             await asyncio.gather(*(p.start() for p in phones))
             anna.call()
             await until(lambda: anna.talking, 8, "anna connects at once: there is room")
+            eve.text("1 the stairs have collapsed and I am trapped")
+            await until(lambda: view()["places_without_call"], 5, "eve only writes: place saved")
             for p in (wifi, ben, cara, dan):
                 p.call()
                 await until(lambda p=p: "182 Queued" in p.log, 5, f"{p.name} is held in line")
                 await until(lambda p=p: "What is wrong?" in p.log, 5, f"{p.name} is asked")
             wifi.text("1 my wifi is down and I need it for work")
             cara.text("my husband has crushing pain in his chest")
-            await until(lambda: view()["ai"]["answers_read"] >= 2, 30, "the live AI read both")
+            await until(lambda: view()["ai"]["answers_read"] >= 3, 30, "the live AI read all three")
             await until(lambda: "still in line" in ben.log, 10, "ben, who said nothing, is texted")
             wifi.die()
             print("  --  wifi's phone dies while waiting")
             anna.do("hangup")
             await until(lambda: cara.talking, 5, "cara called third and connects first: chest pain")
+            eve.call()
+            await until(lambda: "182 Queued" in eve.log, 5, "eve's call gets through and is held")
             cara.do("hangup")
+            await until(
+                lambda: eve.talking, 5, "eve called last and connects next: the text counted"
+            )
+            if "What is wrong?" in eve.log:
+                raise SystemExit("FAILED: eve was asked although the text had said it")
+            eve.do("hangup")
             await until(lambda: ben.talking, 6, "ben connects: the dead phone is passed over")
             ben.die()
             print("  --  ben's phone dies during the call")

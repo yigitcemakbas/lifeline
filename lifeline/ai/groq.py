@@ -24,12 +24,17 @@ INTERPRET_MODEL = "openai/gpt-oss-20b"
 SYNTHESIS_MODEL = "openai/gpt-oss-120b"
 STT_MODEL = "whisper-large-v3-turbo"
 DEFAULT_TPM = 8000
+LOCAL_TPM = 10_000_000  # the operator's own server sets no limit per minute
 CHARS_PER_TOKEN = 3.5  # conservative: JSON-heavy prompts measure about 3.9 characters per token
 MAX_ATTEMPTS = 5
 
 
 class LLMError(RuntimeError):
     pass
+
+
+class BadOutput(LLMError):
+    """The model responds, but not with a usable result for this input."""
 
 
 class QuotaExhausted(LLMError):
@@ -113,7 +118,8 @@ class GroqBackend:
     def __init__(self, model: str, client: Any, tpm: int | None = None) -> None:
         self.model = model
         self.client = client
-        self.bucket = TokenBucket(tpm or int(os.getenv("LIFELINE_GROQ_TPM", DEFAULT_TPM)))
+        usual = LOCAL_TPM if os.getenv("LIFELINE_AI_URL") else DEFAULT_TPM
+        self.bucket = TokenBucket(tpm or int(os.getenv("LIFELINE_GROQ_TPM", usual)))
         self.json_schema_ok = True
         self.waited_s = 0.0  # total time spent waiting for rate-limit budget
         self.tokens_used = 0
@@ -142,6 +148,7 @@ class GroqBackend:
         ]
         budget = output_tokens
         last_err = ""
+        failure: type[LLMError] = LLMError
         for _ in range(MAX_ATTEMPTS):
             # A truncated answer is retried with a larger budget, up to what the per-minute
             # limit allows; constrained decoding occasionally loops, so a retry at the same
@@ -185,13 +192,14 @@ class GroqBackend:
                     self.json_schema_ok = False
                     continue
                 if "json_validate_failed" in last_err:
+                    failure = BadOutput
                     if "max completion tokens" in last_err:
                         last_err = "output truncated"
                     budget = int(budget * 1.5)
                     continue
                 raise LLMError(last_err) from e
             except groq.APIError as e:
-                last_err = str(e)
+                last_err, failure = str(e), LLMError
                 self._wait(3)
                 continue
             self.bucket.sync(raw.headers)
@@ -200,6 +208,7 @@ class GroqBackend:
             self.tokens_used += resp.usage.total_tokens if resp.usage else 0
             choice = resp.choices[0]
             text = choice.message.content or ""
+            failure = BadOutput
             if choice.finish_reason == "length":
                 last_err = "output truncated"
                 budget = int(budget * 1.6)
@@ -217,7 +226,7 @@ class GroqBackend:
                         f"the full corrected JSON only:\n{last_err}",
                     },
                 ]
-        raise LLMError(
+        raise failure(
             f"{self.model}: no valid response after {MAX_ATTEMPTS} attempts: {last_err[:300]}"
         )
 
@@ -273,9 +282,28 @@ class GroqSpeech:
         raise LLMError(f"{self.model}: transcription failed: {last_err[:300]}")
 
 
+def local_client(url: str) -> Any:
+    """The same models on the operator's own server: anything that speaks the common
+    `/v1/chat/completions` protocol, such as vLLM or llama.cpp. Nothing leaves the network."""
+    import httpx
+    from groq import Groq
+
+    base = httpx.URL(url.rstrip("/").removesuffix("/v1"))
+
+    def redirect(request: httpx.Request) -> None:
+        path = base.path.rstrip("/") + request.url.path.removeprefix("/openai")
+        request.url = base.copy_with(path=path)
+        request.headers["host"] = base.netloc.decode()
+
+    http = httpx.Client(event_hooks={"request": [redirect]}, trust_env=False)
+    return Groq(api_key="local", max_retries=0, http_client=http)
+
+
 def groq_client(api_key: str | None = None) -> Any:
     from groq import Groq  # imported lazily so the package imports without the key
 
+    if url := os.getenv("LIFELINE_AI_URL"):
+        return local_client(url)
     key = api_key or os.getenv("GROQ_API_KEY")
     if not key:
         raise LLMError("GROQ_API_KEY is not set")

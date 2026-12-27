@@ -1,5 +1,7 @@
 """Road routing (Dijkstra), evidence fusion (Bayes + Marzullo), urgency-ordered min-cost flow."""
 
+import numpy as np
+
 from lifeline.models import (
     CommNeed,
     Communication,
@@ -25,9 +27,8 @@ def _zone(zid: str, lon: float, access: RoadAccess = RoadAccess.OPEN, pop: int =
 
 
 def test_mst_connects_every_zone_with_n_minus_one_roads() -> None:
-    ids = ["A", "B", "C", "D"]
-    dist = {(a, b): abs(ord(a) - ord(b)) * 1000.0 for a in ids for b in ids if a < b}
-    assert _mst(ids, dist) == {("A", "B"), ("B", "C"), ("C", "D")}
+    dist = np.array([[abs(a - b) * 1000.0 for b in range(4)] for a in range(4)])
+    assert _mst(dist) == {(0, 1), (1, 2), (2, 3)}
 
 
 def test_dijkstra_takes_the_open_detour_over_the_damaged_shortcut() -> None:

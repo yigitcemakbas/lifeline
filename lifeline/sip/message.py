@@ -148,14 +148,21 @@ def parse(data: bytes) -> Message:
         if not msg.get(need):
             raise SipError(f"no {need}")
     msg.cseq  # noqa: B018 - validates
+    if not re.match(r"SIP ?/ ?2\.0 ?/ ?\w+ +[^\s;,]", msg.get("via")):
+        raise SipError("bad via")
     if length := msg.get("content-length"):
-        if not length.isdigit() or int(length) > len(body):
+        if not is_number(length) or int(length) > len(body):
             raise SipError("bad Content-Length")
         msg.body = body[: int(length)]
     return msg
 
 
 # --------------------------------------------------------------------------- values
+
+
+def is_number(value: str) -> bool:
+    """`isdigit` alone also accepts characters such as a superscript 2, which `int` refuses."""
+    return value.isascii() and value.isdigit() and len(value) <= 10
 
 
 def param(value: str, name: str) -> str:
@@ -173,17 +180,45 @@ def uri_in(value: str) -> str:
 
 
 def identity(value: str) -> str:
-    """A stable name for whoever a URI points at: 'sip:+4477@ims.example;x=1' ->
-    'sip:+4477@ims.example'."""
-    uri = uri_in(value).split(";")[0].split("?")[0]
+    """A stable name for whoever a URI points at: 'sip:ann@Home.example;x=1' ->
+    'sip:ann@home.example'. One phone may call as sip:+4477...@ims.example and text as
+    tel:+44-77..., so an international number is always written as 'tel:+4477...'."""
+    uri = uri_in(value)
+    number = re.sub(r"[-.()]", "", user(uri))
+    if re.fullmatch(r"\+[0-9]{5,15}", number):
+        return f"tel:{number}"
+    uri = uri.split(";")[0].split("?")[0]
     scheme, _, rest = uri.partition(":")
-    user, at, host = rest.partition("@")
-    return f"{scheme.lower()}:{user}{at}{host.lower()}"
+    name, at, host = rest.partition("@")
+    return f"{scheme.lower()}:{name}{at}{host.lower()}"
+
+
+_PIDF = re.compile(rb"application/pidf\+xml", re.I)
+_POS = re.compile(
+    rb"<(?:\w{1,20}:)?pos\b[^<>]{0,200}>\s*(-?\d{1,3}(?:\.\d{1,15})?)\s+(-?\d{1,3}(?:\.\d{1,15})?)[\s<]"
+)
+
+
+def position(msg: Message) -> tuple[float, float] | None:
+    """Latitude and longitude from a location object sent with the call (RFC 6442, RFC 5491).
+    Only the one element is looked for: the XML of strangers is not parsed."""
+    if not msg.get("geolocation") or not (
+        _PIDF.search(msg.body) or _PIDF.search(msg.get("content-type").encode())
+    ):
+        return None
+    found = _POS.search(msg.body)
+    if found is None:
+        return None
+    lat, lon = float(found[1]), float(found[2])
+    return (lat, lon) if abs(lat) <= 90 and abs(lon) <= 180 else None
 
 
 def user(uri: str) -> str:
-    rest = uri.partition(":")[2].split(";")[0]
-    return rest.split("@")[0] if "@" in rest else ""
+    """Who or what number: '112' for sip:112@home, tel:112 and sip:112;phone-context=+44@home."""
+    scheme, _, rest = uri.partition(":")
+    if scheme.lower() == "tel":
+        return rest.split(";")[0]
+    return re.split(r"[;:]", rest.split("@")[0])[0] if "@" in rest else ""
 
 
 def address(uri: str, default_port: int = 5060) -> tuple[str, int] | None:

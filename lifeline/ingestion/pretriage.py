@@ -7,8 +7,7 @@ never downgraded by AI uncertainty.
 
 from __future__ import annotations
 
-import re
-
+from lifeline.ingestion.danger import find, foreign_danger, lost_supply
 from lifeline.models import Channel, Communication, SourceRole, TriageFloor
 
 LIFE_SAFETY_TERMS = [
@@ -55,14 +54,10 @@ ELEVATED_TERMS = [
 ]
 
 
-def _matches(text: str, terms: list[str]) -> list[str]:
-    low = text.lower()
-    return [t for t in terms if re.search(r"\b" + re.escape(t), low)]
-
-
 def pretriage(comm: Communication) -> Communication:
-    life = _matches(comm.text, LIFE_SAFETY_TERMS)
-    elevated = _matches(comm.text, ELEVATED_TERMS)
+    life = find(comm.text, LIFE_SAFETY_TERMS, whole_words=False) + foreign_danger(comm.text)
+    life += [f"no {s}" for s in lost_supply(comm.text)]
+    elevated = find(comm.text, ELEVATED_TERMS, whole_words=False)
     floor = TriageFloor.NONE
     if life:
         floor = TriageFloor.LIFE_SAFETY

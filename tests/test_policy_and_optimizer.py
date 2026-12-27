@@ -1,12 +1,19 @@
 from lifeline.models import (
+    Asset,
+    AssetKind,
+    AssetStatus,
     CommNeed,
     Communication,
     ConnState,
     EvidenceRef,
+    Intervention,
+    PrioritizedNeed,
     Scenario,
     Service,
     TriageFloor,
+    Zone,
 )
+from lifeline.optimization.allocator import recommend
 from lifeline.optimization.prioritizer import assign_tier
 from tests.conftest import engine, run
 from tests.fakes import make_comm
@@ -84,3 +91,55 @@ def test_operator_rejection_is_logged_and_respected(valley: Scenario) -> None:
     assert e.timeline[-1].actor == "operator" or any(
         t.kind == "decision" and t.actor == "operator" for t in e.timeline
     )
+
+
+def _cut_off(i: int, zone: str, incident: str) -> PrioritizedNeed:
+    need = CommNeed(
+        id=f"n{i}",
+        who="x",
+        purpose="p",
+        service=Service.VOICE,
+        category="life_safety",
+        zone_id=zone,
+        incident_ids=[incident],
+    )
+    return PrioritizedNeed(
+        need=need, tier=1, tier_rule="", criteria=[], connectivity=ConnState.ISOLATED
+    )
+
+
+def test_many_reports_of_one_event_do_not_outweigh_two_events() -> None:
+    zones = [
+        Zone(id=z, name=z, lat=i, lon=0, radius_m=500, population=1000)
+        for i, z in enumerate(("one event", "two events"))
+    ]
+    assets = [
+        Asset(id="CORE", name="core", kind=AssetKind.CORE, lat=0, lon=0),
+        Asset(
+            id="SAT",
+            name="terminal",
+            kind=AssetKind.SAT_TERMINAL,
+            lat=0,
+            lon=0,
+            status=AssetStatus.STANDBY,
+            bandwidth=60,
+            serves=[Service.VOICE],
+        ),
+    ]
+    needs = [_cut_off(i, "one event", "collapse") for i in range(3)]
+    needs += [_cut_off(3, "two events", "fire"), _cut_off(4, "two events", "flood")]
+    options = [
+        Intervention(
+            id=z.id,
+            kind="activate_satellite",
+            label=z.id,
+            target_zone=z.id,
+            asset_ids=["SAT"],
+            scarce=["SAT"],
+            services=[Service.VOICE],
+            eta_min=10,
+        )
+        for z in zones
+    ]
+    plan = recommend(options, assets, zones, needs, 0.0).plan
+    assert [i.intervention.target_zone for i in plan] == ["two events"]
