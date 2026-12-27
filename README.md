@@ -1,249 +1,230 @@
 # Lifeline
 
-**When a network can't connect everyone, what is at stake should decide who connects first, not who called first. Lifeline keeps that order however little of the network is left.**
+**Content-based admission ordering for congested emergency communications**
 
-Today a busy network refuses your call, and whoever redials at the right moment gets through. Someone with chest pain competes on equal terms with someone ordering a pizza. Lifeline is software in the operator's call path that changes this. There is no app and no hardware.
+[![CI](https://github.com/yigitcemakbas/lifeline/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yigitcemakbas/lifeline/actions/workflows/ci.yml)
 
-## One order, whatever is left of the network
+When more people call than a network can carry, the network has to decide who is connected first. Today it generally connects calls in the order in which they arrive, so a call on which a life depends waits behind a call that could be made hours later. Lifeline is a research project that examines a different rule and implements it for voice calls.
 
-A disaster can leave a network busy, barely working or dead. The less gets through, the less Lifeline knows about each caller, but the same rules order the calls every time:
+> **When a network cannot connect everybody, what is at stake should decide who is connected first, and not who called first. This order should be maintained however little of the network is left.**
 
-| State of the network | What gets through | What sets your place | People in danger wait |
+[Papers](#the-two-papers) · [Axioms](#the-six-axioms) · [Mathematics](#the-mathematical-framework) · [Architecture](#architecture) · [Results](#results) · [Limitations](#limitations) · [Getting started](#getting-started) · [Repository](#repository-guide) · [Reproduce the results](REPRODUCING.md)
+
+> [!IMPORTANT]
+> Lifeline is a research prototype. The papers have not been peer reviewed, and the results come from simulations and laboratory tests. Lifeline has not been tested with an operator, with a real radio cell, with mobile telephones, or with users, and it must not be used for real emergencies.
+
+## The two papers
+
+Both papers describe the same work and make the same main claims. They differ in their length and purpose.
+
+| | Short paper | Extended paper |
+|---|---|---|
+| **Read** | [**PDF, 28 pages**](paper/Lifeline_short_paper.pdf) | [**PDF, 214 pages**](paper/Lifeline_paper.pdf) |
+| **Download** | [PDF](https://github.com/yigitcemakbas/lifeline/raw/main/paper/Lifeline_short_paper.pdf) (0.9 MB), [Word](https://github.com/yigitcemakbas/lifeline/raw/main/paper/Lifeline_short_paper.docx) | [PDF](https://github.com/yigitcemakbas/lifeline/raw/main/paper/Lifeline_paper.pdf) (8 MB), [Word](https://github.com/yigitcemakbas/lifeline/raw/main/paper/Lifeline_paper.docx) |
+| **Purpose** | The argument from the axioms to the main results, for readers who want to understand and assess the work | The complete documentation, for readers who want to examine, repeat, or extend a part of the work |
+| **Contains in addition** | – | The full literature review, all experiments with their parameters, further propositions, the design of the simulator, the technical documentation, and the commands of the experiments |
+
+The [guide to the papers](paper/README.md) states which section of each paper answers which question.
+
+## The problem
+
+After the Great East Japan Earthquake of 2011, voice traffic in the network of NTT DoCoMo rose to 50 to 60 times its usual volume, and operators restricted up to 70% to 95% of voice calls, as the Japanese Ministry of Internal Affairs and Communications reported. A disaster thus increases demand while it damages the network that has to meet it.
+
+Networks already give preference to emergency numbers and to users who were registered in advance. However, people in danger also call relatives, neighbours, or colleagues who could help them, and these calls do not receive any preference. The network cannot recognise their urgency, because it decides before anybody has said what the call is about.
+
+The proposition has to hold in every state of a damaged network. The less gets through, the less Lifeline knows about each call, but the same rules determine the order:
+
+| State of the network | What can reach Lifeline | What determines the place of a call |
+|---|---|---|
+| Capacity for everybody | Call requests | An order is not needed, and the call is connected immediately |
+| Congested | Call requests, and answers in words | A language model reads the words, and fixed rules determine the place |
+| Hardly anything gets through | Short messages, for example a single digit | The fixed rules alone |
+| Station failed | Requests that arrived earlier or on another path | The same rules, and the order is kept until the station returns |
+| Telephone without any contact | Nothing | Lifeline cannot help |
+
+## The six axioms
+
+The order is derived from six axioms, which state principles that any prioritization of emergency calls should fulfil, whichever system performs it. The axioms are value judgements. They cannot be proved, and a reader who rejects one of them can see in the table which part of the order would lose its reason.
+
+| Axiom | Statement, abridged | Consequence for the order |
+|---|---|---|
+| 1. Relevance | Priority depends on the harm that waiting can cause, and not on status, payment, or the time of arrival. | The content of a request determines its priority. |
+| 2. Primacy of life | An immediate threat to life takes precedence over every lesser harm, and lesser harms cannot be added up to outweigh it. | The order consists of levels and not of a weighted score. |
+| 3. Equal claims | Among people whose need is equally severe, whoever would otherwise wait longest for *help* takes precedence. | The travel time of help counts as time already waited. |
+| 4. Precaution | Missing information about a danger is not evidence that there is no danger. | Silence and doubt are placed above calls that are known to be able to wait. |
+| 5. Constancy | The claim of one request relative to another does not depend on the capacity of the network. | The same rules apply during congestion and outages. |
+| 6. Accountability | The order is decided by rules that are fixed in advance, and every reason is open to inspection. | A language model may provide evidence, but it does not determine the order. |
+
+The full statements, their justification, and an order that violates each axiom are in [Axioms, model, propositions and proofs](docs/derivations.md#32-the-six-axioms).
+
+## The mathematical framework
+
+The gateway connects the waiting call with the smallest key, whose entries are compared from left to right:
+
+```math
+k_i = (\ell_i,\; 1 - e_i,\; a_i - \delta_i,\; a_i)
+```
+
+Here $\ell_i$ is the level of call $i$ from 1 to 5, $e_i$ is 1 if a danger was described in words, or if an emergency number was dialled and the caller did not deny a danger, and 0 otherwise, $a_i$ is the time of the call, and $\delta_i$ is the time that help needs to reach the caller.
+
+The analysis asks when such an order helps people in danger and when it harms them. Let $S_k$ be the share of callers in danger who are placed at level $k$ or a higher one, $Q_k$ the same share of all callers, $W_k$ the mean wait at level $k$, and $\tau$ the mean patience. In comparison with first come, first served (FCFS), callers in danger then wait less by
+
+```math
+G = \sum_{k=1}^{K-1} (S_k - Q_k)(W_{k+1} - W_k), \qquad G \ge 0 \;\text{ if }\; S_k \ge Q_k \text{ for every } k,
+```
+
+and the share of them who give up decreases by $G / \tau$. This holds for any course of demand and capacity, including outages, and for any distribution of the call durations, but it requires that patience is exponentially distributed.
+
+| Result | Extended paper | Short paper |
+|---|---|---|
+| Admission over a damaged network produces the lexicographically largest set of requests that fits. | [Proposition 1](docs/derivations.md#68-admission-over-a-capacity-network) | – |
+| Below saturation, a classifier helps people in danger if and only if its sensitivity exceeds its false-alarm rate. | [Proposition 2](docs/derivations.md#6112-imperfect-classification) | Proposition 1 |
+| No order can protect silent people in danger without also rewarding silence. | [Proposition 3](docs/derivations.md#6114-silence-and-honesty) | – |
+| Connecting the smallest $a_i - \delta_i$ first makes the times until help as equal as possible. | [Proposition 4](docs/derivations.md#6115-order-within-a-level) | Proposition 4 |
+| The gain of people in danger in a backlog after an outage has a closed form. | [Proposition 5](docs/derivations.md#6116-overload-and-the-backlog-after-an-outage) | Proposition 2 |
+| The formula for $G$ above holds if callers give up. | [Proposition 6](docs/derivations.md#6117-callers-who-give-up) | Proposition 3 |
+
+Propositions 2, 4, 5, and 6 of the extended paper were compared with simulations, a Markov chain, or all possible orders in small cases. An expert in queueing theory has not examined the proofs.
+
+## Architecture
+
+![Lifeline learns what is at stake, sets the order, and keeps the order until the network can carry a call](paper/figures/short_overview.png)
+
+If a channel is free, a call is connected immediately. Otherwise Lifeline performs three tasks:
+
+1. **Learn what is at stake.** The call is held and not refused, and the caller receives a text message that asks for the reason for the call. The answer can be the digit 1, 2, or 3, a few words in any language, or both. A language model reads the words, whereas a digit alone is never sent to a model.
+2. **Set the order.** Fixed rules assign the call to one of five levels: a life is at risk, a registered line of a hospital or rescue service, an injury or a lack of essentials, an unclear or missing answer, and a call that can wait. Within the levels for dangers and injuries, the travel time of help counts as time already waited.
+3. **Keep the order.** The same call is connected when its turn comes. The gateway notices by itself that a station has failed or returned, and places survive a telephone that hangs up, an outage, and a restart. Connected calls are not interrupted.
+
+The language model states what words mean. It does not learn which digit was chosen, and it neither sees nor sets the order. If it fails or falls behind, the digit and the rules determine the place.
+
+The project consists of two programs, which should not be confused:
+
+| | Gateway | Simulator |
+|---|---|---|
+| What it orders | Voice calls | Calls, messages, data links, and rescue radio |
+| Network | Real signalling (SIP, which 4G and 5G voice calls use) | Simulated, with invented disasters |
+| Status | Works with software telephones and in a 5G network that runs in software | A research tool with a dashboard |
+| Documentation | [The gateway](docs/gateway.md) | [The simulator](docs/simulator.md) |
+
+[Architecture](docs/architecture.md) describes the design of both programs and the reasons for it.
+
+## Implementation
+
+The software is written in Python 3.12 with type annotations.
+
+| Part | Code | Tests |
+|---|---|---|
+| Levels and key of the order | [`lifeline/line/priority.py`](lifeline/line/priority.py) | [`test_axioms.py`](tests/test_axioms.py), all 4,040 combinations of signals |
+| Waiting line, places, answers | [`lifeline/line/core.py`](lifeline/line/core.py) | [`test_line.py`](tests/test_line.py) |
+| Travel time of help | [`lifeline/line/help.py`](lifeline/line/help.py) | [`test_help.py`](tests/test_help.py) |
+| Reading of answers, protection against manipulation | [`lifeline/line/reading.py`](lifeline/line/reading.py) | [`test_reading.py`](tests/test_reading.py) |
+| Detection of failed and returning stations | [`lifeline/line/room.py`](lifeline/line/room.py) | [`test_room.py`](tests/test_room.py) |
+| SIP server | [`lifeline/sip/`](lifeline/sip) | [`test_gateway_calls.py`](tests/test_gateway_calls.py), with real SIP calls |
+| Admission over a damaged network (simulator) | [`lifeline/optimization/admission.py`](lifeline/optimization/admission.py) | [`test_admission.py`](tests/test_admission.py) |
+
+## Results
+
+All waits below are means from simulations that run the ordering code of the gateway. The demand is 1.5 times the capacity unless stated otherwise, 60% of the callers answer the question, and the language model is assumed to recognise 95% of the dangers. These shares are assumptions and not measurements. The random networks (E16) were calculated with the simulator and a recognition of 90%.
+
+**When Lifeline helps people in danger**
+
+| Situation | Lifeline | Compared with | Experiment |
 |---|---|---|---|
-| Room for everyone | Your call | Nothing: it connects at once | – |
-| Overloaded | Your call and your words | The AI reads your words, fixed rules set your place | 25 s instead of 278 s |
-| Barely working | One digit: 1, 2 or 3 | The fixed rules alone, no AI | 23 s instead of 278 s (73 s if one digit in five is wrong) |
-| Station down | What arrived earlier or gets in another way | The same rules; the order is kept for the station's return | 71 s instead of 292 s after it returns |
-| Nothing hears your phone | Nothing | Lifeline can't help until something gets through | – |
+| Congested station | 25 s | 278 s with FCFS | E3 |
+| Only a digit gets through, all digits correct | 23 s | 278 s with FCFS | E28 |
+| Only a digit gets through, 20% of them wrong | 73 s | 278 s with FCFS | E28 |
+| After an outage of 20 minutes | 71 s | 292 s with FCFS | E13 |
+| Half of the people in danger dial an emergency number | 15 s | 149 s with priority for emergency numbers and registered lines | E15 |
+| Connected within two minutes, 200 random damaged networks | 75% | 60% with that priority, 36% with FCFS | E16 |
 
-"Instead of" compares with connecting calls in the order they came. The waits are averages from simulations that run the gateway's own ordering code, with 1.5 times as many calls as the station can carry and 60% of callers answering. The third row assumes the station is overloaded and only digits arrive; if it was down for 20 minutes as well, the wait after its return is 66 seconds instead of 292.
+**When the benefit shrinks or disappears**
 
-To keep that order, Lifeline does three jobs: it **learns what is at stake**, **sets the order**, and **keeps the order** until there is room.
+| Situation | Result | Experiment |
+|---|---|---|
+| Nobody answers the question | People in danger wait 284 s, which is not better than FCFS. | E3 |
+| Demand is three times the capacity | People in danger wait 187 s, compared with 646 s with FCFS. | E3 |
+| Almost all answers of callers whose request can wait invent a danger, at three times the capacity | People in danger wait 673 s, compared with 643 s with FCFS. | E9 |
+| Only 5% of the signalling messages get through | People in danger wait 277 s, compared with 320 s with FCFS. | E31 |
+| Everybody in danger dials an emergency number | Lifeline and priority for emergency numbers lead to equal waits. | E15 |
+| Callers whose request can wait | They wait 331 s instead of 277 s. Those who say so honestly wait 529 s, and those who stay silent wait 35 s. | E3 |
+| Choice of the area that is reconnected first | Knowing the content of requests changed the choice in only 3 to 6 of 200 networks. | E16 |
 
-**What is real and what is simulated:** the [gateway](#the-gateway) orders real phone calls. Ordering messages, data links and rescue radio, and combining reports into one picture of the disaster, exists only in the [simulator](#the-simulator-the-same-idea-beyond-phone-calls).
+**Real messages are harder than invented ones.** Of 21 messages from the earthquake of 2010 in Haiti that mention rubble or trapped people, the language model placed 10 at the highest level, 8 at other levels above requests that can wait, and 3 last. Not every one of these messages describes a person in danger, but the result shows that the assumed recognition of 95% is too favourable. With a recognition of 50%, people in danger wait 156 seconds.
 
-## What happens to a call
+**Tests of the gateway with real signalling.** In a [5G network that runs in software](paper/experiments/net5g), ten calls waited for one channel, and the two callers in danger, who had called last, were connected first. When the radio station failed for one minute, all waiting calls kept their places. [The gateway page](docs/gateway.md#what-has-been-tested) describes these tests and those with the software telephones baresip and PJSIP.
 
-1. **You press call.** If there is a free channel, your call connects at once and nobody asks you anything.
-2. **If there is not, you wait in line.** Your phone keeps calling. The call is not refused.
-3. **You get a text:** "What is wrong? 1: a life is in danger, 2: someone is injured or ill, 3: something else." If you do not answer, a second one follows that you can answer whenever you can.
-4. **You answer with a digit, with words, or both.** The AI reads words in any language. A digit alone needs no AI. Fixed rules set your place.
-5. **When a channel frees up, the same call connects,** most urgent first. Calls already connected are never cut off.
+[Main claims and their evidence](paper/experiments/CLAIMS.md) connects each claim of the papers with its experiment and its result file.
 
-## Job 1: learn what is at stake
+## Limitations
 
-- **A question by text,** sent only to people who have to wait. It can be answered with a digit, a few words, or both.
-- **Words are read by an AI** that says only what they mean. It never sees the digit you chose and never sets the order. If it fails or falls behind, the digit and a list of danger words hold your place until your words are read.
-- **A digit is enough.** `1`, `2` or `3` by itself goes straight to the rules. Nothing is sent to the AI.
-- **A text on its own counts.** In a damaged network a short text can get out when a call cannot. If someone texts Lifeline without having a call in line, even just `1`, that saves their place from that moment. When their call gets through, it takes that place and they are not asked again. The place lasts 30 minutes from their latest text. Lifeline does not call back, keeps no channel free for them and does not confirm the place. People have to know the number, which the operator must point at `sip:lifeline@…`. `GET /line` shows how many people have a place but no call (`places_without_call`).
-- **Local emergency numbers:** `--emergency-number 110`, on top of 112, 911 and 999. Hospitals and rescue lines can be registered in advance.
-- **Your location comes from the call itself:** the position sent with it, or else the cell it is on. Nothing you write is used to locate you.
-- **Your own AI server.** Set `LIFELINE_AI_URL` to any server with `/v1/chat/completions` (vLLM, llama.cpp) that serves gpt-oss, and nobody's words leave your network. It then sends 4 requests at a time (`--parallel-reads`).
+- **There was no test in a real network or with people.** How many people would answer, and how honestly, is unknown, although the benefit depends on it more than on anything else.
+- **Radio channels were not tested.** If an operator reserves the radio resources before the request reaches the gateway, the order does not have any benefit.
+- **Lifeline does not create capacity.** Every second that a person in danger gains is lost by other callers.
+- **Silence is rewarded, and lies can remove the benefit,** as the table above shows.
+- **A danger that the language model confidently reads as harmless is placed last,** and the rules do not detect this error.
+- **One author designed, built, and evaluated the system with the help of an AI tool.** The scenarios, the invented answers, and the labels were prepared with this tool and were not checked by a second person. Nobody outside the project has repeated the experiments yet.
 
-## Job 2: set the order
-
-| Order | Who |
-|---|---|
-| 1 | A life is at risk, or an emergency number was called |
-| 2 | A hospital, care home or rescue line the operator registered |
-| 3 | Someone is injured or ill, or without water, food, shelter or medicine |
-| 4 | Unclear: no answer yet, words the AI does not fully understand, or words that do not match the option chosen |
-| 5 | Not urgent |
-
-A call to an emergency number stays at level 1 whatever its caller answers. If they answer that nobody is hurt, it goes behind the dangers that others have described.
-
-Inside levels 1 and 3, **whoever is farthest from help goes first**. The AI may give two people the same answer, "a life is at risk", but one is beside the hospital and the other behind a damaged road. Fixed rules, not the AI, work out how long help would take to reach each of them and count those minutes as time already waited. So of two people who call together, the farther one connects first, and nobody is overtaken because of distance by someone who called more than an hour later. In the other levels, and without a map, whoever has waited longest goes first.
-
-Silence, an answer the AI is unsure about and an AI failure never put anyone behind calls that are not urgent. A danger that the AI confidently misreads as harmless can still end up last; [how often that happened](#what-has-been-tested) is measured below.
-
-- **Distance to help.** Give it a map with `--help-map <file>`: cells, hospitals and rescue bases, and the state of the roads. Replace it while calls wait with `PUT /map` when a road closes or a hospital fills up, and the line reorders at once. An unknown location counts as average, so hiding it gains nothing. The map can also join several cells into one line, for example behind one damaged link. [Format](docs/architecture.md#the-map).
-- **See the line** at `GET /line`: who is waiting, in what order, and why, including how far help is. Callers appear under a reference, never a phone number.
-
-## Job 3: keep the order until there is room
-
-- **Calls are held, not refused.** The call you placed is the one that connects. Calls already connected are never cut off.
-- **Your place is kept.** If your phone is silent when your turn comes, the next person goes and you are back in your place as soon as it is heard again. If you hang up or your phone gives up, your place and your answer are kept for 30 minutes. Call again and you are back in it.
-- **A station that is down** has zero channels, whether the operator says so or Lifeline finds out. Calls that still reach Lifeline for it, through another station or by satellite, wait in line and connect in order when channels open.
-- **It finds out by itself what a station can carry.** Nobody has to report an outage. When the network answers `503`, the caller goes back in line and the next call is tried. Three refused calls in a row mean that the station is full or down; it is then tested with one call at a time, and a station that comes back fills up again within seconds, in the order of the line. A call that is refused while others get through is taken to be at fault itself, so people who dial a dead line cannot close the station for everyone. `--fixed-channels` turns this off.
-- **If the network behind it goes silent,** callers stay in line and are tried again in order of urgency. `GET /line` shows how long it has been silent.
-- **Restarts lose nobody's place** with `--state <file>`. Calls in progress keep their channels, and channel numbers set while running are kept.
-
-## The gateway
-
-4G, 5G and internet calls are set up with SIP. `lifeline-gateway` is a SIP server that sits between the phones and the operator's own SIP server:
-
-```
-phone ──INVITE──► Lifeline ──INVITE──► operator's network ──► the person being called
-          ◄── 182 Queued
-          ◄── text: what is wrong?
-          ──► answer ──► AI ──► place in line
-```
-
-```bash
-lifeline-gateway --listen 192.0.2.10:5060 --next-hop 192.0.2.20:5060 --station cell-17=60
-```
-
-- **Stations.** The phone's station is read from the header 4G and 5G phones already send. The operator lists the stations and sets how many calls each can carry, live: `PUT /stations/cell-17 {"channels": 0}` when it goes down, and a higher number when it returns. Cells that are not listed share one number of channels (`--channels`), because a phone could make a cell name up; with `--trust-identity`, each cell the network names gets its own.
-- **Switched on for a disaster.** Start it with `--standby` and it lets every call through and asks nobody anything. `PUT /active {"active": true}` switches the waiting line on when a disaster strikes, and `false` switches it off again. Calls in progress are counted either way, so it knows at once how many channels are taken. Switching it off sends everyone who is still waiting on, the most urgent first, and the network decides whom it can carry. The setting survives a restart. Without `--standby` it is on from the start, and it still holds a call only when no channel is free.
-- **Your proxy can go around it.** Lifeline answers a SIP `OPTIONS` sent to `sip:lifeline@…`, so the proxy before it can check that it is alive and send calls straight on if it is not.
-- **Everything else passes through:** registrations, texts to other people, and calls in progress. Voice never passes through Lifeline.
-
-### What has been tested
-
-**With phone software other people wrote.** `make check-phones` runs the real program with the live AI, and calls through it with [baresip](https://github.com/baresip/baresip) and [PJSIP](https://www.pjsip.org) phones. With one channel, the person who writes about chest pain calls third and connects first. Someone who could only text at first calls last and connects next. (This last step was run with a stand-in for the AI, because the day's free quota was used up.) A phone that dies in line costs the next person 2 seconds. A phone that dies during a call gives its channel back in under a minute. In a separate run, both kinds of phone waited in line for 10 minutes and then connected.
-
-**In a 5G network that runs in software.** [`paper/experiments/net5g`](paper/experiments/net5g) starts a 5G core (Open5GS), a simulated radio cell with handsets (UERANSIM) and two SIP proxies (Kamailio) in Docker, with Lifeline between the proxies and baresip phones on the handsets. Ten people wait for one channel: the two in danger call last and connect first. Handsets that sleep while they wait are woken when their turn comes. The cell fails for a minute with five calls in line, and all five connect in order when it returns. It also showed that Kamailio ends an unanswered call after 180 seconds unless told otherwise; the place in line survives, and [the setting](docs/architecture.md) is documented. The radio waves, the operator's own servers and real handsets are not part of this.
-
-**With many calls at once.** The test suite places real SIP calls over the network with its own phones, written separately from the server:
-
-- 300 calls into 20 channels: all 30 people in danger connect before the other 270, and never more than 20 calls run at once.
-- Every call completes on a network that loses a third of round trips.
-- Hanging up, busy, no answer, cancelling while it rings, and either side ending the call all free the channel.
-- Junk, forged hang-ups and header smuggling change nothing. Neither do 8,000 randomly damaged messages.
-- A stranger who uses someone's name can neither answer for them nor use up their calls, and inventing cell names opens no channels.
-- A caller who sends thousands of texts does not fill the line, and what they said first is kept.
-- A full disk, a damaged state file, a changed system clock or a fault while handling one message does not stop calls or lose a channel.
-- When the line is full (50,000 calls, or `--max-calls`), only emergency numbers are still taken.
-- If the process is killed with 200 people waiting and 20 talking, a new one takes over with every answer and place, and still runs only 20 calls.
-- Of two people in the same danger, the one farther from the hospital connects first. Blocking a road or closing the hospital while they wait changes the order. On random small cases, no other order got help to the worst-off person sooner.
-- If the AI fails, callers keep the place their option gives them, and the words are read when it recovers.
-- If the AI is slower than the answers come in, those that could still move someone up are read first. In simulation with an AI at about three quarters of the needed speed, people in danger wait 29 seconds instead of 193 with the oldest answer first.
-- 10,000 phones calling in the same instant all get a place, 99% of them a response within 1.6 seconds. When 100 stations then come back together, 3,000 calls go out within 0.6 seconds.
-
-The live AI is measured on 48 answers people might type (`make check-ai`): misspelled, panicked, exaggerated, in six languages, and some written to trick it. With the current prompt, the main model misses none of the 20 dangers and the smaller fallback model misses 2. That set was used while the prompt was written. On 96 further answers, the main model reads all 24 immediate dangers as danger and the fallback model 23. Readings vary: with an earlier prompt, the main model read 21 and then 23 of these 24. One of the fallback model's misses was a man with crushing chest pain, which it then read correctly five times out of five. After such a slip, even a caller who chose 1 is placed only level with those who have not answered. Both sets were written for this project, so treat them as checks, not proof.
-
-**With messages from a real disaster.** 305 texts that people in Haiti sent after the 2010 earthquake, mostly in Haitian Creole ([published by Robert Munro](https://github.com/rmunro/disaster_response_messages), CC BY 4.0), none of them seen while the prompt was written. Of 21 that mention rubble or trapped people, 10 go to the highest level, 8 more stay ahead of calls that can wait, and 3 are placed last. None of 60 unrelated messages reaches the highest level. Real messages are harder than invented ones. After the rule about rubble was added, the prompt was tried on 37 more of these messages that all mention rubble or trapped people. Of the 8 about people who may be trapped, the main model puts 5 at the highest level and the fallback model 1; none goes behind calls that can wait. That is too few to claim an improvement, and the rule has a price: the main model also puts 5 of the other 27 at the top, such as one about a passport under the rubble. Ordinary texts are not affected that way: of 40 unrelated messages, neither model puts any at the top.
-
-**Against what networks can do today.** Giving calls to an emergency number priority works only for those who dial it. In simulation, if half of the people in danger dial it, they wait 149 seconds on average under that rule and 15 under Lifeline, which includes the same rule. If everyone in danger dials it, both are equal.
-
-**When only a digit gets through.** In simulation, with no AI at all, people in danger wait 23 seconds at an overloaded station if every digit is right, and 48, 73 or 101 seconds if 10%, 20% or 30% of people press a wrong one. In the order of arrival it is 278. Nobody knows how often people in distress press the wrong key.
-
-**In networks nobody designed for it.** In 200 random networks with moderate damage, 75% of life-threatening requests connect within two minutes, against 60% with priority for registered lines and emergency numbers and 36% in order of arrival. The same runs show a limit: knowing what requests are about did not lead to better choices of which area to reconnect first.
-
-### What it does not do yet
-
-- **It has not been tried with a mobile phone's own dialler or on an operator's network.** Only with the phone software above, on one computer.
-- **Both questions go out as ordinary texts,** each short enough for a single one (160 characters). A true on-screen pop-up (USSD) needs the operator's USSD service, which Lifeline does not connect to yet.
-- **The phone's request has to reach some station or satellite.** If nothing can hear the phone, neither a call nor a text can put it in line.
-- **Phones set their own limit on how long a call may keep trying.** The two tested wait at least 4 minutes; a mobile phone may not. That is why places are kept.
-- A channel is only taken back from a silent phone that has answered a check before. For others, the 4-hour limit on a call applies.
-- **It pays to stay silent.** Someone whose call is not urgent who doesn't answer is placed ahead of someone who honestly says so, because silence may mean they can't answer. In simulation that is 35 seconds against 529. No ordering rule fixes this without hurting people who really can't answer.
-- **A stated number of channels that is too low leaves channels empty.** One that is too high corrects itself, provided that the network answers `503` when it is full. This is tested with simulated phones and in simulation only.
-- **Distance to help moves waiting time around; it does not create any.** In simulation it makes no difference while few people in danger wait at once. With a sixth of the channels left and 40% of callers in danger, the longest time until help arrives falls from 52 to 41 minutes, but people near the hospital get through less often (47% have help within 45 minutes instead of 67%; for people far away it is 94% instead of 53%). Travel times are estimated from positions, not real road maps, and the location is that of the phone, so someone calling for a relative in another town is placed where they are calling from.
-- **Without `--trust-identity`, a caller is a name plus a network address.** Someone whose address changes while they wait has to call again and starts a new place. Names of registered lines can be forged in this mode, so use it only for tests or behind a network that checks callers.
-- **The danger-word list is a stopgap.** It covers eight languages, but recognised none of the 24 new immediate dangers. The option chosen and the AI do the work.
-- IPv4 over UDP only, unencrypted; one process, with takeover by restart; calls coming *into* an area are not queued.
-- The free AI plan reads about 40 answers a minute and 1,000 a day per model. Callers are placed by option and danger words until theirs is read.
+The [complete list](docs/limitations.md) contains 28 points and names the experiment that measured each limit, if there is one.
 
 ## Getting started
 
-Requires Python 3.12+ and a free [Groq](https://console.groq.com) API key.
+The software was tested on macOS and Linux. It requires Python 3.12 or later, `git`, and `make`.
 
 ```bash
+git clone https://github.com/yigitcemakbas/lifeline.git
+cd lifeline
 python3 -m venv .venv
 make install
-cp .env.example .env   # add GROQ_API_KEY
+```
+
+**Without any key or account**, the following commands check the software and the claims of the papers:
+
+```bash
+make check              # style, types, and all tests, including real SIP calls on this computer
+make check-claims       # do the papers state what the result files say?
+make reproduce-quick    # repeat the quick experiments and compare every number, about 8 minutes
+make evaluate           # compare the three admission policies in the simulator
+```
+
+**With a free key from [Groq](https://console.groq.com)**, the language and speech models run as well:
+
+```bash
+cp .env.example .env    # enter the key as GROQ_API_KEY
+make run                # dashboard of the simulator, in the browser
 make gateway ARGS="--next-hop 127.0.0.1:5080"
 ```
 
-Point any SIP phone at Lifeline as its outbound proxy, and `--next-hop` at any SIP server.
+The last command starts the gateway for SIP telephones that use `127.0.0.1:5060` as their outbound proxy, and `--next-hop` is the address of any SIP server. [The gateway page](docs/gateway.md#running-the-gateway) explains the options, the operator interface, and how to replace Groq by a model on your own server.
 
-## The simulator: the same idea beyond phone calls
+## Reproducing the experiments
 
-People don't only call. `make run` opens a dashboard that applies the same three jobs to a whole damaged network with texts, hospital data links, rescue radio, mesh and satellite messages:
-
-- **Learn what is at stake:** it transcribes speech, reads every message, and joins reports of the same event, so someone who doesn't mention the danger benefits from what others reported.
-- **Set the order:** the same idea of levels, distance to help and evidence from independent sources, over links that many places share.
-- **Keep the order:** when an area is cut off, it works out which equipment that is still standing could reconnect it, and gives the new connection to the most urgent first. Which area to reconnect first is a separate question: knowing what the requests were about did not improve that choice.
-
-It is a research tool and separate from the gateway. The network, the calls and their audio are synthetic; transcription and analysis run live.
-
-> **Known flaw:** the simulator still assumes it can hear what every caller says, even seven sessions from places with no working network. The gateway makes no such assumption. Read the results below as "if the words are known", not as what a network would achieve.
-
-![The policy simulator, city scenario](docs/dashboard.png)
-
-<!-- evaluation:start -->
-**Scenario replay.** Mean wait until connected (share connected within 2 minutes; number of people in each group in brackets):
-
-| | Lifeline | First come, first served | No gateway (today) |
-|---|---|---|---|
-| Dense urban environment: life safety (10) | 0.4 min (90%) | 3.2 min (50%) | 7.8 min (50%) |
-| Dense urban environment: facility and operations (3) | 1.0 min (100%) | 17.7 min (0%) | 15.9 min (0%) |
-| Dense urban environment: routine (11) | 2.5 min (55%) | 2.6 min (45%) | 3.1 min (55%) |
-| Mountainous and isolated communities: life safety (9) | 12.6 min (67%) | 15.1 min (22%) | 14.8 min (22%) |
-| Mountainous and isolated communities: routine (6) | 7.2 min (0%) | 7.2 min (0%) | 6.8 min (0%) |
-| Coastal infrastructure blackout: life safety (4) | 14.0 min (75%) | 40.8 min (0%) | 41.8 min (0%) |
-| Coastal infrastructure blackout: facility and operations (3) | 3.3 min (67%) | 5.3 min (33%) | 8.3 min (33%) |
-| Coastal infrastructure blackout: routine (7) | 3.9 min (57%) | 3.9 min (57%) | 5.2 min (57%) |
-| Metro fibre cut (non-disaster): life safety (3) | 14.3 min (67%) | 16.0 min (33%) | 16.3 min (0%) |
-| Metro fibre cut (non-disaster): facility and operations (1) | 0.0 min (100%) | 0.0 min (100%) | 0.0 min (100%) |
-| Metro fibre cut (non-disaster): routine (6) | 2.0 min (67%) | 2.0 min (67%) | 1.6 min (50%) |
-
-**Load sweep.** 100 seeded trials per load on one congested cell. Life-safety mean wait / 90th percentile:
-
-| | Lifeline | First come, first served | No gateway (today) |
-|---|---|---|---|
-| background 1.2x capacity | 0.0 / 0 min | 4.9 / 6 min | 4.4 / 12 min |
-| background 1.5x capacity | 0.0 / 0 min | 5.6 / 6 min | 6.7 / 18 min |
-| background 2.0x capacity | 0.0 / 0 min | 5.9 / 6 min | 10.4 / 27 min |
-
-Some life-safety waits stay long under every policy because nothing can carry a call there until service returns; ordering cannot change that.
-<!-- evaluation:end -->
-
-### Algorithms
-
-| Problem | Approach |
-|---|---|
-| Which held session gets the next free channel? | Lexicographic maximum flow over a node-split capacity graph (core → backhaul → towers → zones, plus TETRA, mesh and satellite networks). Sessions are inserted in queue order and each is routed by augmenting paths (Edmonds–Karp) in the residual network, which may reroute already-admitted traffic between towers but never reduces it. Large urgent sessions get freed capacity held back for them until they fit; connected calls are never pre-empted. |
-| Is the life threat real? | Bayesian update in log-odds: each independent source adds evidence weighted by its reliability (rescuer > facility > citizen). Repeated messages from one phone count once; disagreements between the AI and the rules are neutralised and flagged. |
-| How many people? | Marzullo's interval-intersection algorithm finds the count most reports agree on and flags outliers; ranking still uses the conservative maximum. |
-| How far is help? | Road graph derived from zone geometry (Kruskal minimum spanning tree plus k-nearest neighbours), damaged roads slowed, blocked roads removed. One multi-source Dijkstra gives every zone its travel time from the nearest hospital or rescue base. |
-| Is "Lail Apartments" the same place as "Lale Apartments"? | Correlation hints by union-find over sessions close in space and time or naming the same place, matched through a consonant skeleton plus edit distance, because speech recognition misspells unfamiliar names. |
-| Free-tier rate limits | A client-side token bucket per model, synchronised from Groq's rate-limit headers; requests wait for budget instead of failing, and live mode batches whatever is pending once budget is available. |
-
-## Research papers
-
-The idea, the rules, the proofs and every measurement are written up in two papers with the same claims:
-
-- [Short paper](paper/Lifeline_short_paper.pdf): the proposition, the six axioms, the system and the main results.
-- [Extended paper](paper/Lifeline_paper.pdf): the same work with the full literature review, all experiments, further settings and the commands that reproduce them.
-
-Neither paper has been peer reviewed. Nothing has to be taken on trust:
-
-| Question | Where |
-|---|---|
-| Which evidence supports which claim? | [Main claims](paper/experiments/CLAIMS.md), including the unfavourable ones |
-| How do I run the experiments again? | [How to reproduce](REPRODUCING.md): one command repeats the simulations and compares every number with the published one |
-| Do the proofs hold? | [Axioms, model, propositions and proofs](docs/derivations.md) |
-| Where do the data come from? | [Data](docs/data.md) |
-| What has not been shown? | [Limitations](docs/limitations.md) |
-
-## Development
+One command repeats every simulation and compares each value with the published one:
 
 ```bash
-make check      # lint, format, types and tests, including real calls over the network
-make check-phones # real calls with baresip and PJSIP phones (needs both, and GROQ_API_KEY)
-make check-ai   # measure the live AI on real-looking answers (needs GROQ_API_KEY)
-make check-claims    # papers: do they state what the result files say?
-make reproduce-quick # papers: repeat the quick simulations and compare (make reproduce: all of them)
-make evaluate   # simulator: ordering policy against baselines
-make record     # simulator: re-record Whisper and Groq outputs
-make audio      # simulator: regenerate scenario audio (macOS + ffmpeg)
+make reproduce          # about one hour on a laptop
 ```
 
-```
-lifeline/
-  gateway.py      run Lifeline in the path of real calls
-  line/           the line: order, rules, AI reading, saved places, operator interface
-  sip/            SIP messages and the server calls pass through
-  ai/             Groq client, rate limits, model fallback; simulator transcription and analysis
-  optimization/   simulator: capacity network, routing, evidence fusion, policy
-  simulation/     simulator: scenarios and clock
-  dashboard/      simulator: Streamlit interface
-evaluation/       answers the live AI is measured on
-scenarios/        simulator data
-tests/            including phones that place real calls
-paper/            both papers, the experiments behind them and their results
-```
+[REPRODUCING.md](REPRODUCING.md) explains the way from a claim to its evidence and states which results cannot be repeated exactly, for example because they depend on an external language service. [Data](docs/data.md) lists the origin of every data set.
 
-Conventions for contributors are in [AGENTS.md](AGENTS.md); design details are in [docs/architecture.md](docs/architecture.md).
+## Repository guide
+
+| Folder | Content |
+|---|---|
+| [`paper/`](paper) | Both papers with their sources and figures ([guide](paper/README.md)) |
+| [`paper/experiments/`](paper/experiments) | Scripts, settings, and results of all experiments ([guide](paper/experiments/README.md)) |
+| [`docs/`](docs) | [Gateway](docs/gateway.md), [simulator](docs/simulator.md), [architecture](docs/architecture.md), [axioms and proofs](docs/derivations.md), [data](docs/data.md), [limitations](docs/limitations.md) |
+| [`lifeline/line/`](lifeline/line), [`lifeline/sip/`](lifeline/sip) | The gateway: order, reading of answers, saved places, operator interface, SIP |
+| [`lifeline/optimization/`](lifeline/optimization), [`lifeline/simulation/`](lifeline/simulation), [`lifeline/ai/`](lifeline/ai), [`lifeline/ingestion/`](lifeline/ingestion), [`lifeline/dashboard/`](lifeline/dashboard) | The simulator: damaged networks, admission, clock, language and speech models, channels, user interface. The gateway shares the travel times and the list of danger words. |
+| [`scenarios/`](scenarios) | The four invented scenarios, their synthetic voices, and recorded model outputs ([format](scenarios/README.md)) |
+| [`evaluation/`](evaluation) | 48 labelled answers with which `make check-ai` measures the language model |
+| [`tests/`](tests) | Test suite, including independent SIP telephones that place real calls |
+| [`scripts/`](scripts) | Checks with real telephones and the live model, and the recording of scenarios |
+
+## Citing, licence, and contributing
+
+The file [CITATION.cff](CITATION.cff) contains the citation, which GitHub also offers under *Cite this repository*.
+
+A licence has not been chosen yet. The repository can be read and, under the terms of GitHub, forked, but any further use of the code or the papers requires the permission of the author. Some data have terms of their own, which [Data](docs/data.md#rights) states.
+
+Results that cannot be reproduced, errors in the proofs, and objections to an axiom are welcome as an [issue](https://github.com/yigitcemakbas/lifeline/issues). [CONTRIBUTING.md](CONTRIBUTING.md) describes how to report them and how to change the code.

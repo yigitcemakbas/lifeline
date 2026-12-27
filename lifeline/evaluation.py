@@ -19,15 +19,18 @@ Two experiments:
    at random over 30 minutes while background traffic offers 1.2x to 2x the cell's capacity.
    This isolates the policy from the particular scenarios.
 
-Usage: `make evaluate` or `python -m lifeline.evaluation`.
+Usage: `make evaluate`, or `python -m lifeline.evaluation --write docs/simulator.md` to update
+the tables on that page as well.
 """
 
 from __future__ import annotations
 
+import argparse
 import math
 import random
 import statistics
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from lifeline.ai.cache import AICache
 from lifeline.ai.interpreter import CachedInterpreter
@@ -54,6 +57,7 @@ POLICY_TITLES = {
 GROUPS = {"Life safety": (1,), "Facility and operations": (2,), "Routine": (4, 5)}
 SEEDS = 20  # uncontrolled baseline seeds per scenario
 QUICK_MIN = 2.0  # "connected within" threshold
+MARKS = ("<!-- evaluation:start -->", "<!-- evaluation:end -->")
 
 # load sweep
 SWEEP_LOADS = (1.2, 1.5, 2.0)
@@ -262,10 +266,24 @@ def report(results: list[ScenarioResult], sweep: dict[float, dict[str, Waits]]) 
     return "\n".join(lines)
 
 
-def main() -> int:
+def full_report() -> str:
     results = [evaluate_scenario(recorded_engine(s)) for s in list_scenarios()]
-    sweep = {load: load_sweep(load) for load in SWEEP_LOADS}
-    print(report(results, sweep))
+    return report(results, {load: load_sweep(load) for load in SWEEP_LOADS})
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Compare the admission policies.")
+    parser.add_argument("--write", type=Path, help="page whose evaluation tables are replaced")
+    page = parser.parse_args().write
+    text = full_report()
+    print(text)
+    if page:
+        head, _, rest = page.read_text(encoding="utf-8").partition(MARKS[0])
+        _, end, tail = rest.partition(MARKS[1])
+        if not end:
+            parser.error(f"{page} has no evaluation marks")
+        new = f"{head}{MARKS[0]}\n{text}\n{MARKS[1]}{tail}"
+        page.write_text(new, encoding="utf-8")
     return 0
 
 

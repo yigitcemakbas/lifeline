@@ -20,9 +20,10 @@ make reproduce-quick                    # repeat the quick experiments of the pa
 Run `make check` before every commit. CI (`.github/workflows/ci.yml`) runs the same targets plus a wheel build.
 
 ## Commits, branches, PRs
-- **Conventional Commits**: `<type>(<scope>): <summary>`. Types: `feat fix docs refactor test chore ci perf`. Scope: the module (`ingestion`, `ai`, `optimization`, `simulation`, `dashboard`, `scenarios`) or `docs`/`ci`. The template is in `.gitmessage` (`git config commit.template .gitmessage`).
+- **Conventional Commits**: `<type>(<scope>): <summary>`. Types: `feat fix docs refactor test chore ci perf`. Scope: the module (`line`, `sip`, `gateway`, `ingestion`, `ai`, `optimization`, `simulation`, `dashboard`, `scenarios`) or `paper`/`docs`/`ci`. The template is in `.gitmessage` (`git config commit.template .gitmessage`).
 - Small, self-contained commits may go straight to `main`. For larger work, open a branch and a PR using the template; the PR title must be a Conventional Commit (enforced in CI) and the PR is squash-merged.
-- Update docs in the same change: README (usage), `docs/architecture.md` (design), `scenarios/README.md` (scenario schema).
+- Update docs in the same change: `README.md` (introduction and main results), `docs/gateway.md` and `docs/simulator.md` (behaviour, options, tests), `docs/architecture.md` (design), `scenarios/README.md` (scenario schema). `tests/test_documentation.py` checks links, commands, options, and the results in the README.
+- After a change of the simulator's order, update its tables with `python -m lifeline.evaluation --write docs/simulator.md`.
 
 ## The papers
 - **Published results are never edited by hand.** `paper/experiments/results/` is written by the scripts, which `experiments.json` lists with their settings. A change under `lifeline/` that alters an exact experiment means that its results and the papers have to be updated in the same change.

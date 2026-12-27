@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "If you refer to this work, please cite the short paper, or the extended paper if you use its details."
+title: "Lifeline: Content-Based Admission Ordering for Congested Emergency Communications"
+type: software
+authors:
+  - family-names: Akbas
+    given-names: "Yigit Cem"
+repository-code: "https://github.com/yigitcemakbas/lifeline"
+url: "https://github.com/yigitcemakbas/lifeline"
+date-released: "2026-12-27"
+keywords:
+  - emergency communications
+  - admission control
+  - content-based priority
+  - network congestion
+  - network outage
+  - priority queueing
+  - large language models
+preferred-citation:
+  type: unpublished
+  title: "Lifeline: Content-Based Admission Ordering for Congested Emergency Communications"
+  authors:
+    - family-names: Akbas
+      given-names: "Yigit Cem"
+  date-released: "2026-12-27"
+  year: 2026
+  month: 12
+  url: "https://github.com/yigitcemakbas/lifeline/blob/main/paper/Lifeline_short_paper.pdf"
+  notes: "Not peer reviewed. An extended version is in the same repository."

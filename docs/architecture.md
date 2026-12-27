@@ -1,8 +1,10 @@
-# Lifeline architecture
+# Architecture
+
+This page describes the design of both programs. [The gateway](gateway.md) and [the simulator](simulator.md) have pages of their own that explain how to use them.
 
 **The idea:** when a network can't connect everyone, what is at stake decides who connects first, not who called first, and that order holds however little of the network is left. Every part below does one of three jobs: it learns what is at stake, sets the order, or keeps the order until there is room. If words get through, an AI reads them. If only a digit gets through, the fixed rules work alone. If the station is down, the order waits for its return.
 
-Two parts. **The gateway** (`lifeline/gateway.py`, `line/`, `sip/`) holds and orders real calls. **The simulator** (everything from "Pipeline" down) applies the same idea to other kinds of traffic, on synthetic disasters.
+The project has two parts. **The gateway** (`lifeline/gateway.py`, `line/`, `sip/`) holds and orders real calls. **The simulator** (everything from "Pipeline" down) applies the same idea to other kinds of traffic, on synthetic disasters.
 
 ## The gateway
 
