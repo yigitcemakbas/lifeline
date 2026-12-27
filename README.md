@@ -98,20 +98,16 @@ Propositions 2, 4, 5, and 6 of the extended paper were compared with simulations
 ## Architecture
 
 ```mermaid
-flowchart LR
-    U["Calls and<br>short messages"]
-    N["Network: congested,<br>failed, or returning"]
-    subgraph Lifeline
-        direction LR
-        W["<b>1. Learn: words</b><br>read by the language model"]
-        D["<b>1. Learn: without words</b><br>digit, emergency number,<br>registered line, location"]
-        O["<b>2. Set the order</b><br>five levels, distance to help,<br>and waiting time"]
-        K["<b>3. Keep the order</b><br>hold calls, keep places,<br>notice failure and return"]
-    end
+flowchart TB
+    U["Calls and short messages"]
+    W["<b>1. Learn from words</b><br>read by the language model"]
+    D["<b>1. Learn without words</b><br>digit, number, line, location"]
+    O["<b>2. Set the order</b><br>level, distance to help, waiting time"]
+    K["<b>3. Keep the order</b><br>hold calls and notice failure and return"]
+    N["Congested, failed, or returning network"]
     U --> W --> O
     U --> D --> O
     O --> K --> N
-    N -. "refusals and free channels" .-> K
 ```
 
 If a channel is free, a call is connected immediately. Otherwise Lifeline performs three tasks:
