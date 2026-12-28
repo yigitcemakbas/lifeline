@@ -53,7 +53,7 @@ Experiments marked *exact* start from fixed random numbers and have to give the 
 | E20 | Every telephone calls at once | Time until every call has a place | [`e20_storm.py`](e20_storm.py) | depends on the computer |
 | E23 | Users who give up | Proposition on abandonment, by simulation | [`e23_theorem.py`](e23_theorem.py) | exact |
 | E24 | Further messages, extended instruction | Messages about rubble or trapped people that nobody had read before | [`e24_unseen.py`](e24_unseen.py), [`e24b_repeat.py`](e24b_repeat.py) | external service |
-| E25 | A 5G network in software | Order, timers, sleeping handsets and a failed cell in Open5GS, UERANSIM and Kamailio | [`e25_core.py`](e25_core.py) | Docker |
+| E25 | A 5G network in software | Order by the readings of the language model, timers, sleeping handsets and a failed cell in Open5GS, UERANSIM and Kamailio | [`e25_core.py`](e25_core.py) | Docker |
 | E26 | Other distributions | Durations and patience that are not exponential | [`e26_shapes.py`](e26_shapes.py) | exact |
 | E27 | Silence against false claims | Where the benefit disappears | [`e27_map.py`](e27_map.py) | exact |
 | E28 | Only a digit gets through | 23 s with correct digits, 73 s if one in five is wrong | [`e28_digit.py`](e28_digit.py) | exact |

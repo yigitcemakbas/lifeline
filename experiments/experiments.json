@@ -589,9 +589,10 @@
   "id": "E25",
   "title": "A 5G network in software",
   "kind": "docker",
-  "shows": "Order, timers, sleeping handsets and a failed cell in Open5GS, UERANSIM and Kamailio",
+  "shows": "Order by the readings of the language model, timers, sleeping handsets and a failed cell in Open5GS, UERANSIM and Kamailio",
   "needs": [
-   "docker"
+   "docker",
+   "GROQ_API_KEY"
   ],
   "runs": [
    {

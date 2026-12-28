@@ -1,0 +1,56 @@
+{
+ "command": "e20_storm.py 10000 0.3",
+ "unit": "seconds after the return of the stations until half of the calls and all calls were forwarded",
+ "wait_5_s": [
+  {
+   "held": 9996,
+   "forwarded": 3000,
+   "half_s": 0.51,
+   "all_s": 15.7
+  },
+  {
+   "held": 9999,
+   "forwarded": 3000,
+   "half_s": 0.52,
+   "all_s": 18.6
+  },
+  {
+   "held": 9999,
+   "forwarded": 3000,
+   "half_s": 0.52,
+   "all_s": 13.7
+  },
+  {
+   "held": 9996,
+   "forwarded": 3000,
+   "half_s": 0.52,
+   "all_s": 15.0
+  }
+ ],
+ "wait_2_s": [
+  {
+   "held": 9997,
+   "forwarded": 3000,
+   "half_s": 0.57,
+   "all_s": 9.8
+  },
+  {
+   "held": 9996,
+   "forwarded": 3000,
+   "half_s": 0.51,
+   "all_s": 8.2
+  },
+  {
+   "held": 9997,
+   "forwarded": 3000,
+   "half_s": 0.52,
+   "all_s": 8.1
+  },
+  {
+   "held": 10000,
+   "forwarded": 3000,
+   "half_s": 0.52,
+   "all_s": 8.7
+  }
+ ]
+}

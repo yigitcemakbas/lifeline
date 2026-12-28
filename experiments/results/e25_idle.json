@@ -1,71 +1,71 @@
 [
  {
-  "asked_s": 0.01735520362854004,
+  "asked_s": 0.01290440559387207,
   "state_before_turn": "CM-IDLE",
-  "connected_s": 0.1316831111907959,
+  "connected_s": 0.09008431434631348,
   "state_after": "CM-CONNECTED",
   "answers_to_paging": 1
  },
  {
-  "asked_s": 0.0028226375579833984,
+  "asked_s": 0.005077362060546875,
   "state_before_turn": "CM-IDLE",
-  "connected_s": 0.11313033103942871,
+  "connected_s": 0.09957289695739746,
   "state_after": "CM-CONNECTED",
   "answers_to_paging": 1
  },
  {
-  "asked_s": 0.0028913021087646484,
+  "asked_s": 0.006644248962402344,
   "state_before_turn": "CM-CONNECTED",
-  "connected_s": 0.10598587989807129,
+  "connected_s": 0.08583927154541016,
   "state_after": "CM-CONNECTED",
   "answers_to_paging": 0
  },
  {
-  "asked_s": 0.0031728744506835938,
+  "asked_s": 0.001957416534423828,
   "state_before_turn": "CM-IDLE",
-  "connected_s": 0.11213469505310059,
+  "connected_s": 0.0936288833618164,
   "state_after": "CM-CONNECTED",
   "answers_to_paging": 1
  },
  {
-  "asked_s": 0.008044242858886719,
+  "asked_s": 0.0026671886444091797,
   "state_before_turn": "CM-IDLE",
-  "connected_s": 0.14037299156188965,
+  "connected_s": 0.11747980117797852,
   "state_after": "CM-CONNECTED",
   "answers_to_paging": 1
  },
  {
-  "asked_s": 0.004619121551513672,
+  "asked_s": 0.002175569534301758,
   "state_before_turn": "CM-IDLE",
-  "connected_s": 0.11585497856140137,
+  "connected_s": 0.1340796947479248,
   "state_after": "CM-CONNECTED",
   "answers_to_paging": 1
  },
  {
-  "asked_s": 0.008746147155761719,
+  "asked_s": 0.003353595733642578,
   "state_before_turn": "CM-IDLE",
-  "connected_s": 0.10234785079956055,
+  "connected_s": 0.11510920524597168,
   "state_after": "CM-CONNECTED",
   "answers_to_paging": 1
  },
  {
-  "asked_s": 0.0024755001068115234,
+  "asked_s": 0.004086017608642578,
   "state_before_turn": "CM-IDLE",
-  "connected_s": 0.14092636108398438,
+  "connected_s": 0.10700249671936035,
   "state_after": "CM-CONNECTED",
   "answers_to_paging": 1
  },
  {
-  "asked_s": 0.0044901371002197266,
+  "asked_s": 0.004621982574462891,
   "state_before_turn": "CM-IDLE",
-  "connected_s": 0.09697318077087402,
+  "connected_s": 0.09584307670593262,
   "state_after": "CM-CONNECTED",
   "answers_to_paging": 1
  },
  {
-  "asked_s": 0.007810115814208984,
+  "asked_s": 0.001989603042602539,
   "state_before_turn": "CM-IDLE",
-  "connected_s": 0.09178519248962402,
+  "connected_s": 0.0731666088104248,
   "state_after": "CM-CONNECTED",
   "answers_to_paging": 1
  }

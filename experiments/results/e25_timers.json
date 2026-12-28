@@ -1,5 +1,5 @@
 {
- "ended_after": 179.97380447387695,
+ "ended_after": 179.97318530082703,
  "code": "SIP/2.0 408 Request Timeout",
  "before": [
   [
@@ -22,6 +22,6 @@
   "asked_again": false
  },
  "danger_connected": true,
- "waited_s": 186.34593963623047,
+ "waited_s": 186.3463478088379,
  "provisional": 4
 }

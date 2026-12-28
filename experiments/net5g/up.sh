@@ -14,7 +14,9 @@ for (let i = 1; i <= $N; i++) { const a = {downlink: {value: 1, unit: 3}, uplink
     access_restriction_data: 32, network_access_mode: 0, subscriber_status: 0, operator_determined_barring: 0, subscribed_rau_tau_timer: 12}); }" >/dev/null
 run core 10 --user root --privileged -e DB_URI=mongodb://172.30.0.11/open5gs -v $PWD:/x:ro --entrypoint /bin/bash gradiant/open5gs:2.7.2 /x/core.sh
 run ims 30 --cap-add NET_ADMIN -v $PWD:/x:ro $I sh -c "ip route add 10.45.0.0/16 via 172.30.0.10; kamailio -DD -E -f /x/registrar.cfg ${3:+-A KEEP} & exec kamailio -DD -E -f /x/edge.cfg ${3:+-A KEEP}"
-run lifeline 40 -v $ROOT:/r:ro -e PYTHONDONTWRITEBYTECODE=1 $I python3 -u /r/experiments/net5g/lifeline_child.py $CH
+SP=(${ROOT:a}/.venv/lib/python3*/site-packages); DEPS=()  # the client of the language model consists of Python files only, so the container can use them
+for d in groq httpx httpcore h11 anyio sniffio certifi idna distro; do DEPS+=(-v $SP[1]/${d}:/deps/${d}:ro); done
+run lifeline 40 -v $ROOT:/r:ro $DEPS --env-file $ROOT/.env -e PYTHONDONTWRITEBYTECODE=1 $I python3 -u /r/experiments/net5g/lifeline_child.py $CH
 sleep 7
 cat > /tmp/l5g-gnb.yaml <<X
 {mcc: '999', mnc: '70', nci: '0x000000010', idLength: 32, tac: 1, linkIp: 172.30.0.20, ngapIp: 172.30.0.20, gtpIp: 172.30.0.20, ignoreStreamIds: true,

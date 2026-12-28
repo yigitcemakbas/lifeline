@@ -1,80 +1,75 @@
-{
- "before": [
-  [
-   1,
-   "my father is not breathing"
+[
+ {
+  "seed": 101,
+  "places_kept": 5,
+  "read_before_failure": 0,
+  "read": 4,
+  "addresses_kept": true,
+  "radio_back_s": 1.3211755752563477,
+  "connected": [],
+  "left_in_line": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "de12",
+    "words": "wann gibt es wieder strom in unserer strasse",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "hu14",
+    "words": "a tavalyi tűz miatt keresem a biztosítót",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "hu8",
+    "words": "kificamodott a bokám, kicsit fel van dagadva",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "de3",
+    "words": "meine tochter hat tabletten genommen und ich krieg sie nicht wach",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
   ],
-  [
-   3,
-   "broken wrist"
-  ],
-  [
-   4,
-   ""
-  ],
-  [
-   5,
-   "calling my sister"
-  ],
-  [
-   5,
-   "i need a taxi"
-  ]
- ],
- "during": [
-  [
-   1,
-   "my father is not breathing",
-   false
-  ],
-  [
-   3,
-   "broken wrist",
-   false
-  ],
-  [
-   4,
-   "",
-   false
-  ],
-  [
-   5,
-   "calling my sister",
-   false
-  ],
-  [
-   5,
-   "i need a taxi",
-   false
-  ]
- ],
- "addresses_kept": [
-  true,
-  true,
-  true,
-  true,
-  true,
-  true,
-  true
- ],
- "radio_back_s": 2.333373785018921,
- "connected": [],
- "line_after": [],
- "refused": {
-  "2": [
-   "SIP/2.0 404 Not Found"
-  ],
-  "3": [
-   "SIP/2.0 404 Not Found"
-  ],
-  "4": [
-   "SIP/2.0 404 Not Found"
-  ],
-  "5": [
-   "SIP/2.0 404 Not Found"
-  ],
-  "6": [
-   "SIP/2.0 404 Not Found"
-  ]
+  "refused": {
+   "2": [
+    "SIP/2.0 404 Not Found"
+   ],
+   "3": [
+    "SIP/2.0 404 Not Found"
+   ],
+   "4": [
+    "SIP/2.0 404 Not Found"
+   ],
+   "5": [
+    "SIP/2.0 404 Not Found"
+   ],
+   "6": [
+    "SIP/2.0 404 Not Found"
+   ]
+  }
  }
-}
+]

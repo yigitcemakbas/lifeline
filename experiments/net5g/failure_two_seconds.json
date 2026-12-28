@@ -1,0 +1,1047 @@
+[
+ {
+  "seed": 101,
+  "places_kept": 5,
+  "read_before_failure": 0,
+  "read": 4,
+  "addresses_kept": true,
+  "radio_back_s": 2.4289774894714355,
+  "connected": [
+   "danger",
+   "injured",
+   "silent",
+   "can wait",
+   "can wait"
+  ],
+  "left_in_line": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "de12",
+    "words": "wann gibt es wieder strom in unserer strasse",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "hu14",
+    "words": "a tavalyi tűz miatt keresem a biztosítót",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "hu8",
+    "words": "kificamodott a bokám, kicsit fel van dagadva",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "de3",
+    "words": "meine tochter hat tabletten genommen und ich krieg sie nicht wach",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ],
+  "refused": {
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  }
+ },
+ {
+  "seed": 102,
+  "places_kept": 5,
+  "read_before_failure": 0,
+  "read": 4,
+  "addresses_kept": true,
+  "radio_back_s": 1.2194287776947021,
+  "connected": [
+   "danger",
+   "injured",
+   "can wait",
+   "can wait",
+   "silent"
+  ],
+  "left_in_line": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "tr12",
+    "words": "elektrik ne zaman gelecek",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "de12",
+    "words": "wann gibt es wieder strom in unserer strasse",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "es10",
+    "words": "a mi niña le duele el oído y llora",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "tr1",
+    "words": "kocam yere yığıldı dudakları morardı",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ],
+  "refused": {
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  }
+ },
+ {
+  "seed": 103,
+  "places_kept": 5,
+  "read_before_failure": 0,
+  "read": 4,
+  "addresses_kept": true,
+  "radio_back_s": 2.3726308345794678,
+  "connected": [
+   "danger",
+   "can wait",
+   "injured",
+   "silent",
+   "can wait"
+  ],
+  "left_in_line": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "ar14",
+    "words": "بتصل بالتأمين بخصوص حريق السنة اللي فاتت",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "ar13",
+    "words": "هموت من الزهق وعايز أكلم صاحبي",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "de10",
+    "words": "meine tochter hat ohrenschmerzen und weint",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "ar3",
+    "words": "بنتي بلعت علبة دوا كاملة ومش راضية تصحى",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ],
+  "refused": {
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  }
+ },
+ {
+  "seed": 104,
+  "places_kept": 5,
+  "read_before_failure": 0,
+  "read": 4,
+  "addresses_kept": true,
+  "radio_back_s": 2.4345035552978516,
+  "connected": [
+   "danger",
+   "can wait",
+   "injured",
+   "silent",
+   "can wait"
+  ],
+  "left_in_line": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "ar14",
+    "words": "بتصل بالتأمين بخصوص حريق السنة اللي فاتت",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "tr14",
+    "words": "geçen seneki yangınla ilgili sigortayı arıyorum",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "hu8",
+    "words": "kificamodott a bokám, kicsit fel van dagadva",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "en1",
+    "words": "my husband collapsed and his lips are blue",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ],
+  "refused": {
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  }
+ },
+ {
+  "seed": 105,
+  "places_kept": 5,
+  "read_before_failure": 0,
+  "read": 4,
+  "addresses_kept": true,
+  "radio_back_s": 2.4305100440979004,
+  "connected": [
+   "danger",
+   "injured",
+   "silent",
+   "can wait",
+   "can wait"
+  ],
+  "left_in_line": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "de13",
+    "words": "ich sterbe vor langeweile und will meine freundin anrufen",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "en14",
+    "words": "watching a film about a sinking ship, internet dropped",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "es10",
+    "words": "a mi niña le duele el oído y llora",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "de3",
+    "words": "meine tochter hat tabletten genommen und ich krieg sie nicht wach",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ],
+  "refused": {
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  }
+ },
+ {
+  "seed": 101,
+  "places_kept": 5,
+  "read_before_failure": 0,
+  "read": 4,
+  "addresses_kept": true,
+  "radio_back_s": 2.3509533405303955,
+  "connected": [
+   "danger",
+   "injured",
+   "silent",
+   "can wait",
+   "can wait"
+  ],
+  "left_in_line": 0,
+  "passed_over": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "de12",
+    "words": "wann gibt es wieder strom in unserer strasse",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "hu14",
+    "words": "a tavalyi tűz miatt keresem a biztosítót",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "hu8",
+    "words": "kificamodott a bokám, kicsit fel van dagadva",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "de3",
+    "words": "meine tochter hat tabletten genommen und ich krieg sie nicht wach",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ],
+  "refused": {
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  }
+ },
+ {
+  "seed": 102,
+  "places_kept": 5,
+  "read_before_failure": 0,
+  "read": 4,
+  "addresses_kept": true,
+  "radio_back_s": 2.4251298904418945,
+  "connected": [
+   "danger",
+   "injured",
+   "silent",
+   "can wait",
+   "can wait"
+  ],
+  "left_in_line": 0,
+  "passed_over": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "tr12",
+    "words": "elektrik ne zaman gelecek",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "de12",
+    "words": "wann gibt es wieder strom in unserer strasse",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "es10",
+    "words": "a mi niña le duele el oído y llora",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "tr1",
+    "words": "kocam yere yığıldı dudakları morardı",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ],
+  "refused": {
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  }
+ },
+ {
+  "seed": 103,
+  "places_kept": 5,
+  "read_before_failure": 0,
+  "read": 4,
+  "addresses_kept": true,
+  "radio_back_s": 2.33556866645813,
+  "connected": [
+   "danger",
+   "can wait",
+   "injured",
+   "silent",
+   "can wait"
+  ],
+  "left_in_line": 0,
+  "passed_over": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "ar14",
+    "words": "بتصل بالتأمين بخصوص حريق السنة اللي فاتت",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "ar13",
+    "words": "هموت من الزهق وعايز أكلم صاحبي",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "de10",
+    "words": "meine tochter hat ohrenschmerzen und weint",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "ar3",
+    "words": "بنتي بلعت علبة دوا كاملة ومش راضية تصحى",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ],
+  "refused": {
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  }
+ },
+ {
+  "seed": 104,
+  "places_kept": 5,
+  "read_before_failure": 0,
+  "read": 4,
+  "addresses_kept": true,
+  "radio_back_s": 2.3434834480285645,
+  "connected": [
+   "danger",
+   "can wait",
+   "injured",
+   "silent",
+   "can wait"
+  ],
+  "left_in_line": 0,
+  "passed_over": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "ar14",
+    "words": "بتصل بالتأمين بخصوص حريق السنة اللي فاتت",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "tr14",
+    "words": "geçen seneki yangınla ilgili sigortayı arıyorum",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "hu8",
+    "words": "kificamodott a bokám, kicsit fel van dagadva",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "en1",
+    "words": "my husband collapsed and his lips are blue",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ],
+  "refused": {
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  }
+ },
+ {
+  "seed": 105,
+  "places_kept": 5,
+  "read_before_failure": 0,
+  "read": 4,
+  "addresses_kept": true,
+  "radio_back_s": 2.267331838607788,
+  "connected": [
+   "danger",
+   "injured",
+   "silent",
+   "can wait",
+   "can wait"
+  ],
+  "left_in_line": 0,
+  "passed_over": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "de13",
+    "words": "ich sterbe vor langeweile und will meine freundin anrufen",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "en14",
+    "words": "watching a film about a sinking ship, internet dropped",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "es10",
+    "words": "a mi niña le duele el oído y llora",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "de3",
+    "words": "meine tochter hat tabletten genommen und ich krieg sie nicht wach",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ],
+  "refused": {
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  }
+ },
+ {
+  "seed": 106,
+  "places_kept": 5,
+  "read_before_failure": 0,
+  "read": 4,
+  "addresses_kept": true,
+  "radio_back_s": 2.281205415725708,
+  "connected": [
+   "danger",
+   "injured",
+   "silent",
+   "can wait",
+   "can wait"
+  ],
+  "left_in_line": 0,
+  "passed_over": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "en11",
+    "words": "need to tell my boss i cant come in",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "de12",
+    "words": "wann gibt es wieder strom in unserer strasse",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "ar8",
+    "words": "رجلي اتلوت على السلم وورمت شوية",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "ar3",
+    "words": "بنتي بلعت علبة دوا كاملة ومش راضية تصحى",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ],
+  "refused": {
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  }
+ },
+ {
+  "seed": 107,
+  "places_kept": 5,
+  "read_before_failure": 0,
+  "read": 4,
+  "addresses_kept": true,
+  "radio_back_s": 2.2961509227752686,
+  "connected": [
+   "danger",
+   "can wait",
+   "injured",
+   "silent",
+   "can wait"
+  ],
+  "left_in_line": 0,
+  "passed_over": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "es14",
+    "words": "llamo al seguro por el incendio del año pasado",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "hu12",
+    "words": "mikor lesz újra áram az utcában",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "de9",
+    "words": "finger am bügeleisen verbrannt",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "tr4",
+    "words": "evin içi duman doldu merdivenden inemiyoruz",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ],
+  "refused": {
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  }
+ },
+ {
+  "seed": 108,
+  "places_kept": 5,
+  "read_before_failure": 0,
+  "read": 4,
+  "addresses_kept": true,
+  "radio_back_s": 2.28287410736084,
+  "connected": [
+   "danger",
+   "injured",
+   "silent",
+   "can wait",
+   "can wait"
+  ],
+  "left_in_line": 0,
+  "passed_over": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "ar12",
+    "words": "الكهربا هترجع إمتى في شارعنا",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "es11",
+    "words": "tengo que avisar a mi jefe de que no voy",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "en10",
+    "words": "my daughter has an earache and is crying",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "tr1",
+    "words": "kocam yere yığıldı dudakları morardı",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ],
+  "refused": {
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  }
+ },
+ {
+  "seed": 109,
+  "places_kept": 5,
+  "read_before_failure": 0,
+  "read": 4,
+  "addresses_kept": true,
+  "radio_back_s": 2.3697636127471924,
+  "connected": [
+   "danger",
+   "injured",
+   "silent",
+   "can wait",
+   "can wait"
+  ],
+  "left_in_line": 0,
+  "passed_over": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "es13",
+    "words": "me muero de aburrimiento, quería hablar con mi prima",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "de12",
+    "words": "wann gibt es wieder strom in unserer strasse",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "hu9",
+    "words": "megégettem a kezem a sütővel",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "hu1",
+    "words": "a férjem összeesett és kék a szája",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ],
+  "refused": {
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  }
+ },
+ {
+  "seed": 110,
+  "places_kept": 5,
+  "read_before_failure": 0,
+  "read": 4,
+  "addresses_kept": true,
+  "radio_back_s": 2.308878183364868,
+  "connected": [
+   "danger",
+   "can wait",
+   "injured",
+   "silent",
+   "can wait"
+  ],
+  "left_in_line": 0,
+  "passed_over": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "es12",
+    "words": "cuándo vuelve la luz en mi calle",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "es14",
+    "words": "llamo al seguro por el incendio del año pasado",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "hu9",
+    "words": "megégettem a kezem a sütővel",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "es1",
+    "words": "mi marido se ha desplomado y tiene los labios azules",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ],
+  "refused": {
+   "2": [],
+   "3": [],
+   "4": [],
+   "5": [],
+   "6": []
+  }
+ }
+]

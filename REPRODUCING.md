@@ -69,7 +69,7 @@ GitHub also repeats the simulations on its own computers with Linux ([workflow](
 | E6, E8, E10, E11, E20 | They measure running times and real network traffic on one computer. | Run `reproduce.py computer` and compare the size of the values. |
 | E7, E14, E24, E5 with noise | The models run at Groq, which does not guarantee equal answers to equal requests. | Inspect the stored readings, or read the texts again. |
 | E19 with telephones | It needs baresip and PJSIP. | Run `reproduce.py E19-phones`. |
-| E25 | It needs Docker, and its times vary. | Run `reproduce.py E25`. |
+| E25 | It needs Docker and a key from Groq. Its times vary, and the language model does not always give the same reading. | Run `reproduce.py E25`, or inspect the stored readings. |
 | Assignment of labels | The labels were assigned once, with an AI tool. | Read them: `reference_labels.json`, `heldout.py`, `evaluation/answers.json`, and the sets `TRAPPED` and `OPEN` in `e24_unseen.py`. |
 
 ### Language and speech models
@@ -97,7 +97,7 @@ docker build -t lifeline-5g-phones net5g
 ../.venv/bin/python reproduce.py E25
 ```
 
-The other images are downloaded at the first start: `gradiant/open5gs:2.7.2`, `gradiant/ueransim:3.2.6` and `mongo:7.0`. The core network needs a privileged container to create its tunnel. [`net5g/README.md`](experiments/net5g/README.md) describes the parts. The test was run with Docker Desktop on macOS and needs zsh.
+The other images are downloaded at the first start: `gradiant/open5gs:2.7.2`, `gradiant/ueransim:3.2.6` and `mongo:7.0`. The core network needs a privileged container to create its tunnel. [`net5g/README.md`](experiments/net5g/README.md) describes the parts. The language model reads the answers, so the file `.env` has to contain a key from Groq, and the container uses the client library in `.venv`. The test was run with Docker Desktop on macOS and needs zsh.
 
 ## If you get other numbers
 

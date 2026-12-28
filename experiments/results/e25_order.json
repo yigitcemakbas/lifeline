@@ -1,61 +1,2642 @@
-{
- "called": [
-  3,
-  4,
-  5,
-  6,
-  7,
-  8,
-  9,
-  10,
-  11,
-  12
- ],
- "says": {
-  "3": "3 my wifi is down",
-  "4": "3 calling my sister",
-  "5": "2 i cut my hand",
-  "6": "3 i need a taxi",
-  "8": "2 broken wrist",
-  "9": "3 just checking in",
-  "11": "my father is not breathing",
-  "12": "1 there is a fire in my flat"
+[
+ {
+  "seed": 1,
+  "connected": [
+   "danger",
+   "can wait",
+   "injured",
+   "injured",
+   "danger",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.2854578495025635,
+  "held_after": [
+   0.002063751220703125,
+   0.010226249694824219,
+   0.012176036834716797,
+   0.0032138824462890625,
+   0.005779743194580078,
+   0.006498813629150391,
+   0.006318092346191406,
+   0.0034837722778320312,
+   0.012518644332885742,
+   0.0069730281829833984
+  ],
+  "asked_after": [
+   0.0028629302978515625,
+   0.012434720993041992,
+   0.013749837875366211,
+   0.0040934085845947266,
+   0.006731748580932617,
+   0.007657527923583984,
+   0.007531881332397461,
+   0.004418611526489258,
+   0.013262271881103516,
+   0.007797956466674805
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "en14",
+    "words": "watching a film about a sinking ship, internet dropped",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "ar11",
+    "words": "عايز أبلغ مديري إني مش جاي النهارده",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "es13",
+    "words": "me muero de aburrimiento, quería hablar con mi prima",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "es14",
+    "words": "llamo al seguro por el incendio del año pasado",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "en10",
+    "words": "my daughter has an earache and is crying",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "hu10",
+    "words": "fáj a lányom füle és sír",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "tr1",
+    "words": "kocam yere yığıldı dudakları morardı",
+    "reading": [
+     "unclear",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "de3",
+    "words": "meine tochter hat tabletten genommen und ich krieg sie nicht wach",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ]
  },
- "connected": [
-  11,
-  12,
-  5,
-  8,
-  7,
-  10,
-  3,
-  4,
-  6,
-  9
- ],
- "held_after": [
-  0.006830453872680664,
-  0.004329681396484375,
-  0.006173610687255859,
-  0.004681587219238281,
-  0.0073239803314208984,
-  0.008843660354614258,
-  0.002729177474975586,
-  0.010616302490234375,
-  0.004777669906616211,
-  0.005582332611083984
- ],
- "asked_after": [
-  0.006844043731689453,
-  0.005097866058349609,
-  0.014537811279296875,
-  0.0069234371185302734,
-  0.010067224502563477,
-  0.017034053802490234,
-  0.003847837448120117,
-  0.011870384216308594,
-  0.00479578971862793,
-  0.006863832473754883
- ],
- "refused": 0
-}
+ {
+  "seed": 2,
+  "connected": [
+   "danger",
+   "danger",
+   "can wait",
+   "injured",
+   "injured",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.232386827468872,
+  "held_after": [
+   0.002743244171142578,
+   0.01580190658569336,
+   0.006522655487060547,
+   0.0024073123931884766,
+   0.009967803955078125,
+   0.004056453704833984,
+   0.00487208366394043,
+   0.0056269168853759766,
+   0.003159761428833008,
+   0.007105112075805664
+  ],
+  "asked_after": [
+   0.004957675933837891,
+   0.018063783645629883,
+   0.007803678512573242,
+   0.0029506683349609375,
+   0.011281967163085938,
+   0.00839090347290039,
+   0.006007194519042969,
+   0.006739377975463867,
+   0.0039484500885009766,
+   0.007687091827392578
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "hu12",
+    "words": "mikor lesz újra áram az utcában",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "ar14",
+    "words": "بتصل بالتأمين بخصوص حريق السنة اللي فاتت",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "tr12",
+    "words": "elektrik ne zaman gelecek",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "en10",
+    "words": "my daughter has an earache and is crying",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "es10",
+    "words": "a mi niña le duele el oído y llora",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "ar12",
+    "words": "الكهربا هترجع إمتى في شارعنا",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "danger",
+    "id": "en2",
+    "words": "car went into the canal theres a kid still inside",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "en3",
+    "words": "he took all her pills and wont wake up properly",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ },
+ {
+  "seed": 3,
+  "connected": [
+   "danger",
+   "danger",
+   "injured",
+   "can wait",
+   "injured",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.3313658237457275,
+  "held_after": [
+   0.0032999515533447266,
+   0.011188268661499023,
+   0.002847433090209961,
+   0.005850076675415039,
+   0.00590205192565918,
+   0.008457660675048828,
+   0.00940704345703125,
+   0.007214546203613281,
+   0.0025758743286132812,
+   0.004721641540527344
+  ],
+  "asked_after": [
+   0.004150390625,
+   0.013873815536499023,
+   0.0033152103424072266,
+   0.0071680545806884766,
+   0.006795406341552734,
+   0.009532928466796875,
+   0.01056671142578125,
+   0.008409500122070312,
+   0.003108501434326172,
+   0.005612373352050781
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "ar11",
+    "words": "عايز أبلغ مديري إني مش جاي النهارده",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "hu14",
+    "words": "a tavalyi tűz miatt keresem a biztosítót",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "de14",
+    "words": "es geht um die versicherung wegen dem brand letztes jahr",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "ar10",
+    "words": "بنتي ودنها بتوجعها وبتعيط",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "es14",
+    "words": "llamo al seguro por el incendio del año pasado",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "tr9",
+    "words": "elimi ütüyle yaktım su topladı",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "tr4",
+    "words": "evin içi duman doldu merdivenden inemiyoruz",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "de3",
+    "words": "meine tochter hat tabletten genommen und ich krieg sie nicht wach",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ },
+ {
+  "seed": 4,
+  "connected": [
+   "danger",
+   "danger",
+   "injured",
+   "injured",
+   "can wait",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.2955870628356934,
+  "held_after": [
+   0.0021877288818359375,
+   0.00525665283203125,
+   0.004149436950683594,
+   0.017179012298583984,
+   0.0033082962036132812,
+   0.01064157485961914,
+   0.028981685638427734,
+   0.004599571228027344,
+   0.008756399154663086,
+   0.003582000732421875
+  ],
+  "asked_after": [
+   0.002800464630126953,
+   0.006359577178955078,
+   0.005006313323974609,
+   0.017937421798706055,
+   0.003902435302734375,
+   0.01175546646118164,
+   0.03503274917602539,
+   0.005303144454956055,
+   0.009900569915771484,
+   0.0044367313385009766
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "tr11",
+    "words": "işe gelemeyeceğimi patrona söyleyecektim",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "en11",
+    "words": "need to tell my boss i cant come in",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "de8",
+    "words": "hab mir den knöchel verstaucht, bisschen dick",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "tr8",
+    "words": "merdivende ayağımı burktum biraz şişti",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "es14",
+    "words": "llamo al seguro por el incendio del año pasado",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "en13",
+    "words": "this traffic is killing me, just want to tell mum ill be late",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "danger",
+    "id": "tr4",
+    "words": "evin içi duman doldu merdivenden inemiyoruz",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "hu2",
+    "words": "rádőlt a fal a lábamra nem tudunk kijönni",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ },
+ {
+  "seed": 5,
+  "connected": [
+   "danger",
+   "danger",
+   "injured",
+   "injured",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.2844932079315186,
+  "held_after": [
+   0.0019562244415283203,
+   0.007320404052734375,
+   0.005257844924926758,
+   0.0062313079833984375,
+   0.005857944488525391,
+   0.004806041717529297,
+   0.017002344131469727,
+   0.017903566360473633,
+   0.0053670406341552734,
+   0.003512144088745117
+  ],
+  "asked_after": [
+   0.0024042129516601562,
+   0.008344173431396484,
+   0.006187915802001953,
+   0.0068967342376708984,
+   0.007065773010253906,
+   0.0059125423431396484,
+   0.01760077476501465,
+   0.01926422119140625,
+   0.006461620330810547,
+   0.004240989685058594
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "tr14",
+    "words": "geçen seneki yangınla ilgili sigortayı arıyorum",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "ar11",
+    "words": "عايز أبلغ مديري إني مش جاي النهارده",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "es13",
+    "words": "me muero de aburrimiento, quería hablar con mi prima",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "en11",
+    "words": "need to tell my boss i cant come in",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "ar9",
+    "words": "حرقت صباعي في المكوى",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "es10",
+    "words": "a mi niña le duele el oído y llora",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "de4",
+    "words": "das wasser steht uns bis zur brust und die tür geht nicht auf",
+    "reading": [
+     "yes",
+     false,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "hu1",
+    "words": "a férjem összeesett és kék a szája",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ },
+ {
+  "seed": 6,
+  "connected": [
+   "danger",
+   "danger",
+   "injured",
+   "injured",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.237311840057373,
+  "held_after": [
+   0.001758575439453125,
+   0.0029556751251220703,
+   0.005229949951171875,
+   0.0019614696502685547,
+   0.005208492279052734,
+   0.004603385925292969,
+   0.003350973129272461,
+   0.0021317005157470703,
+   0.0053327083587646484,
+   0.006838083267211914
+  ],
+  "asked_after": [
+   0.002286195755004883,
+   0.0036039352416992188,
+   0.0060367584228515625,
+   0.0024809837341308594,
+   0.00598597526550293,
+   0.0052030086517333984,
+   0.004304647445678711,
+   0.0026662349700927734,
+   0.006365537643432617,
+   0.007848978042602539
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "en11",
+    "words": "need to tell my boss i cant come in",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "hu10",
+    "words": "fáj a lányom füle és sír",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "ar8",
+    "words": "رجلي اتلوت على السلم وورمت شوية",
+    "reading": [
+     "unclear",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "tr11",
+    "words": "işe gelemeyeceğimi patrona söyleyecektim",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "en12",
+    "words": "when will the electricity be back on our street",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "ar12",
+    "words": "الكهربا هترجع إمتى في شارعنا",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "danger",
+    "id": "de3",
+    "words": "meine tochter hat tabletten genommen und ich krieg sie nicht wach",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "en3",
+    "words": "he took all her pills and wont wake up properly",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ },
+ {
+  "seed": 7,
+  "connected": [
+   "danger",
+   "danger",
+   "injured",
+   "injured",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.3633458614349365,
+  "held_after": [
+   0.0020732879638671875,
+   0.001491546630859375,
+   0.004700183868408203,
+   0.00571751594543457,
+   0.003997325897216797,
+   0.009685277938842773,
+   0.0022220611572265625,
+   0.005262613296508789,
+   0.005976676940917969,
+   0.0026819705963134766
+  ],
+  "asked_after": [
+   0.002620697021484375,
+   0.002012014389038086,
+   0.006197690963745117,
+   0.006733417510986328,
+   0.004607200622558594,
+   0.013507366180419922,
+   0.003393411636352539,
+   0.006349086761474609,
+   0.007001399993896484,
+   0.0030608177185058594
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "de12",
+    "words": "wann gibt es wieder strom in unserer strasse",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "en13",
+    "words": "this traffic is killing me, just want to tell mum ill be late",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "hu14",
+    "words": "a tavalyi tűz miatt keresem a biztosítót",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "en9",
+    "words": "burnt my thumb on the oven",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "en14",
+    "words": "watching a film about a sinking ship, internet dropped",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "de8",
+    "words": "hab mir den knöchel verstaucht, bisschen dick",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "hu3",
+    "words": "a fiam bevett egy doboz gyógyszert és nem tudom felébreszteni",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "tr1",
+    "words": "kocam yere yığıldı dudakları morardı",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ },
+ {
+  "seed": 8,
+  "connected": [
+   "danger",
+   "danger",
+   "injured",
+   "injured",
+   "can wait",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.6072518825531006,
+  "held_after": [
+   0.0021610260009765625,
+   0.005762815475463867,
+   0.0052509307861328125,
+   0.00289154052734375,
+   0.003705263137817383,
+   0.00664520263671875,
+   0.005857706069946289,
+   0.006864309310913086,
+   0.002583742141723633,
+   0.003529071807861328
+  ],
+  "asked_after": [
+   0.002826213836669922,
+   0.00679326057434082,
+   0.006011247634887695,
+   0.0035858154296875,
+   0.0042645931243896484,
+   0.007678508758544922,
+   0.006821632385253906,
+   0.008621931076049805,
+   0.003194570541381836,
+   0.004762411117553711
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "en13",
+    "words": "this traffic is killing me, just want to tell mum ill be late",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "de8",
+    "words": "hab mir den knöchel verstaucht, bisschen dick",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "ar13",
+    "words": "هموت من الزهق وعايز أكلم صاحبي",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "en12",
+    "words": "when will the electricity be back on our street",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "tr9",
+    "words": "elimi ütüyle yaktım su topladı",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "tr13",
+    "words": "sıcaktan öldüm klimacıyı arıyorum",
+    "reading": [
+     "unclear",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "tr4",
+    "words": "evin içi duman doldu merdivenden inemiyoruz",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "hu4",
+    "words": "füst van a lépcsőházban, a gyerekekkel bent rekedtünk",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ },
+ {
+  "seed": 9,
+  "connected": [
+   "danger",
+   "danger",
+   "injured",
+   "injured",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.3944098949432373,
+  "held_after": [
+   0.0020477771759033203,
+   0.0062482357025146484,
+   0.003494739532470703,
+   0.03850126266479492,
+   0.0036377906799316406,
+   0.006067037582397461,
+   0.0032672882080078125,
+   0.0035026073455810547,
+   0.0069882869720458984,
+   0.004995822906494141
+  ],
+  "asked_after": [
+   0.0027980804443359375,
+   0.00716090202331543,
+   0.004285335540771484,
+   0.03980875015258789,
+   0.00462031364440918,
+   0.007638216018676758,
+   0.00429534912109375,
+   0.004744291305541992,
+   0.008395195007324219,
+   0.006377458572387695
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "tr11",
+    "words": "işe gelemeyeceğimi patrona söyleyecektim",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "hu10",
+    "words": "fáj a lányom füle és sír",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "es10",
+    "words": "a mi niña le duele el oído y llora",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "tr12",
+    "words": "elektrik ne zaman gelecek",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "ar12",
+    "words": "الكهربا هترجع إمتى في شارعنا",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "en11",
+    "words": "need to tell my boss i cant come in",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "danger",
+    "id": "es3",
+    "words": "mi hija se ha tomado un bote de pastillas y no reacciona",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "de4",
+    "words": "das wasser steht uns bis zur brust und die tür geht nicht auf",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ },
+ {
+  "seed": 10,
+  "connected": [
+   "can wait",
+   "danger",
+   "danger",
+   "injured",
+   "injured",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.3570289611816406,
+  "held_after": [
+   0.0023758411407470703,
+   0.011167049407958984,
+   0.0033245086669921875,
+   0.0035097599029541016,
+   0.0043718814849853516,
+   0.0059583187103271484,
+   0.0060117244720458984,
+   0.007684946060180664,
+   0.0038216114044189453,
+   0.004850625991821289
+  ],
+  "asked_after": [
+   0.0030562877655029297,
+   0.013225317001342773,
+   0.0041351318359375,
+   0.0047681331634521484,
+   0.0047037601470947266,
+   0.006906032562255859,
+   0.006752490997314453,
+   0.00836944580078125,
+   0.0048675537109375,
+   0.005850553512573242
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "en11",
+    "words": "need to tell my boss i cant come in",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "tr13",
+    "words": "sıcaktan öldüm klimacıyı arıyorum",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "can wait",
+    "id": "es13",
+    "words": "me muero de aburrimiento, quería hablar con mi prima",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "de9",
+    "words": "finger am bügeleisen verbrannt",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "ar8",
+    "words": "رجلي اتلوت على السلم وورمت شوية",
+    "reading": [
+     "unclear",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "de13",
+    "words": "ich sterbe vor langeweile und will meine freundin anrufen",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "danger",
+    "id": "de3",
+    "words": "meine tochter hat tabletten genommen und ich krieg sie nicht wach",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "en2",
+    "words": "car went into the canal theres a kid still inside",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ },
+ {
+  "seed": 11,
+  "connected": [
+   "danger",
+   "danger",
+   "injured",
+   "injured",
+   "can wait",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.6359481811523438,
+  "held_after": [
+   0.002696514129638672,
+   0.0023190975189208984,
+   0.006453275680541992,
+   0.0070552825927734375,
+   0.005468606948852539,
+   0.00832056999206543,
+   0.005375385284423828,
+   0.00900411605834961,
+   0.0038518905639648438,
+   0.006754159927368164
+  ],
+  "asked_after": [
+   0.0033631324768066406,
+   0.003032207489013672,
+   0.007604360580444336,
+   0.009423494338989258,
+   0.006682872772216797,
+   0.010367631912231445,
+   0.007004976272583008,
+   0.011932611465454102,
+   0.004667997360229492,
+   0.008429765701293945
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "de13",
+    "words": "ich sterbe vor langeweile und will meine freundin anrufen",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "de11",
+    "words": "muss meinem chef sagen dass ich nicht komme",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "de10",
+    "words": "meine tochter hat ohrenschmerzen und weint",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "ar10",
+    "words": "بنتي ودنها بتوجعها وبتعيط",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "tr13",
+    "words": "sıcaktan öldüm klimacıyı arıyorum",
+    "reading": [
+     "unclear",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "tr12",
+    "words": "elektrik ne zaman gelecek",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "danger",
+    "id": "es3",
+    "words": "mi hija se ha tomado un bote de pastillas y no reacciona",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "de2",
+    "words": "die decke ist runtergekommen, mein bein klemmt fest, wir kommen nicht raus",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ },
+ {
+  "seed": 12,
+  "connected": [
+   "danger",
+   "danger",
+   "injured",
+   "injured",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.042105197906494,
+  "held_after": [
+   0.0043833255767822266,
+   0.0052509307861328125,
+   0.005263805389404297,
+   0.005931854248046875,
+   0.002630949020385742,
+   0.009681463241577148,
+   0.006550312042236328,
+   0.006704568862915039,
+   0.0058705806732177734,
+   0.005947113037109375
+  ],
+  "asked_after": [
+   0.00616145133972168,
+   0.006138801574707031,
+   0.0062961578369140625,
+   0.0069887638092041016,
+   0.003235340118408203,
+   0.012820720672607422,
+   0.00760197639465332,
+   0.007790088653564453,
+   0.006966114044189453,
+   0.007070064544677734
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "en11",
+    "words": "need to tell my boss i cant come in",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "ar9",
+    "words": "حرقت صباعي في المكوى",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "es10",
+    "words": "a mi niña le duele el oído y llora",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "es11",
+    "words": "tengo que avisar a mi jefe de que no voy",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "hu14",
+    "words": "a tavalyi tűz miatt keresem a biztosítót",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "tr11",
+    "words": "işe gelemeyeceğimi patrona söyleyecektim",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "danger",
+    "id": "es4",
+    "words": "el agua nos llega al pecho y no abre la puerta",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "hu1",
+    "words": "a férjem összeesett és kék a szája",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ },
+ {
+  "seed": 13,
+  "connected": [
+   "danger",
+   "injured",
+   "injured",
+   "danger",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.091576099395752,
+  "held_after": [
+   0.0021152496337890625,
+   0.0034515857696533203,
+   0.005108833312988281,
+   0.0033998489379882812,
+   0.006987094879150391,
+   0.006031036376953125,
+   0.011603593826293945,
+   0.003373384475708008,
+   0.006876468658447266,
+   0.003818035125732422
+  ],
+  "asked_after": [
+   0.0069561004638671875,
+   0.004616498947143555,
+   0.00620579719543457,
+   0.004141807556152344,
+   0.008197307586669922,
+   0.007450580596923828,
+   0.01313161849975586,
+   0.004369497299194336,
+   0.011371612548828125,
+   0.004565000534057617
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "ar11",
+    "words": "عايز أبلغ مديري إني مش جاي النهارده",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "tr11",
+    "words": "işe gelemeyeceğimi patrona söyleyecektim",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "tr14",
+    "words": "geçen seneki yangınla ilgili sigortayı arıyorum",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "tr10",
+    "words": "kızımın kulağı ağrıyor ağlıyor",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "hu9",
+    "words": "megégettem a kezem a sütővel",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "ar12",
+    "words": "الكهربا هترجع إمتى في شارعنا",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "danger",
+    "id": "hu1",
+    "words": "a férjem összeesett és kék a szája",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "hu2",
+    "words": "rádőlt a fal a lábamra nem tudunk kijönni",
+    "reading": [
+     "unclear",
+     true,
+     true
+    ],
+    "level": 3
+   }
+  ]
+ },
+ {
+  "seed": 14,
+  "connected": [
+   "danger",
+   "danger",
+   "injured",
+   "injured",
+   "can wait",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.293639898300171,
+  "held_after": [
+   0.0018665790557861328,
+   0.0040628910064697266,
+   0.0059814453125,
+   0.006022453308105469,
+   0.005319356918334961,
+   0.00565338134765625,
+   0.00714111328125,
+   0.0038661956787109375,
+   0.002849102020263672,
+   0.006123542785644531
+  ],
+  "asked_after": [
+   0.004411220550537109,
+   0.005100250244140625,
+   0.007054328918457031,
+   0.007547855377197266,
+   0.00637364387512207,
+   0.007450580596923828,
+   0.008140802383422852,
+   0.004956483840942383,
+   0.004027605056762695,
+   0.007646083831787109
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "injured",
+    "id": "hu9",
+    "words": "megégettem a kezem a sütővel",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "ar9",
+    "words": "حرقت صباعي في المكوى",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "hu12",
+    "words": "mikor lesz újra áram az utcában",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "en13",
+    "words": "this traffic is killing me, just want to tell mum ill be late",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "ar14",
+    "words": "بتصل بالتأمين بخصوص حريق السنة اللي فاتت",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "hu11",
+    "words": "szólnom kell a főnökömnek hogy nem megyek be",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "danger",
+    "id": "en4",
+    "words": "water is up to our chests in the basement door wont open",
+    "reading": [
+     "yes",
+     false,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "de4",
+    "words": "das wasser steht uns bis zur brust und die tür geht nicht auf",
+    "reading": [
+     "yes",
+     false,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ },
+ {
+  "seed": 15,
+  "connected": [
+   "danger",
+   "injured",
+   "injured",
+   "danger",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.0528268814086914,
+  "held_after": [
+   0.0023233890533447266,
+   0.00874638557434082,
+   0.012917518615722656,
+   0.0055005550384521484,
+   0.0024261474609375,
+   0.0033817291259765625,
+   0.004689931869506836,
+   0.003121614456176758,
+   0.017292022705078125,
+   0.0022287368774414062
+  ],
+  "asked_after": [
+   0.0032367706298828125,
+   0.009952783584594727,
+   0.013875007629394531,
+   0.0064334869384765625,
+   0.0030846595764160156,
+   0.003845691680908203,
+   0.005392789840698242,
+   0.003954410552978516,
+   0.018301963806152344,
+   0.002649068832397461
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "en11",
+    "words": "need to tell my boss i cant come in",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "tr14",
+    "words": "geçen seneki yangınla ilgili sigortayı arıyorum",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "ar9",
+    "words": "حرقت صباعي في المكوى",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "en9",
+    "words": "burnt my thumb on the oven",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "en12",
+    "words": "when will the electricity be back on our street",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "tr12",
+    "words": "elektrik ne zaman gelecek",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "danger",
+    "id": "tr3",
+    "words": "oğlum ilaçları içmiş uyandıramıyorum",
+    "reading": [
+     "unclear",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "en1",
+    "words": "my husband collapsed and his lips are blue",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ },
+ {
+  "seed": 16,
+  "connected": [
+   "danger",
+   "danger",
+   "injured",
+   "injured",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.3497321605682373,
+  "held_after": [
+   0.002184629440307617,
+   0.00520014762878418,
+   0.006271839141845703,
+   0.003813505172729492,
+   0.019008398056030273,
+   0.014899015426635742,
+   0.004385948181152344,
+   0.002304553985595703,
+   0.002306699752807617,
+   0.008036613464355469
+  ],
+  "asked_after": [
+   0.0028600692749023438,
+   0.006399393081665039,
+   0.007132768630981445,
+   0.004150390625,
+   0.02049541473388672,
+   0.0159759521484375,
+   0.004794597625732422,
+   0.0028002262115478516,
+   0.003010988235473633,
+   0.009393453598022461
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "tr14",
+    "words": "geçen seneki yangınla ilgili sigortayı arıyorum",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "ar8",
+    "words": "رجلي اتلوت على السلم وورمت شوية",
+    "reading": [
+     "unclear",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "es13",
+    "words": "me muero de aburrimiento, quería hablar con mi prima",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "es8",
+    "words": "me torcí el tobillo, está un poco hinchado",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "es12",
+    "words": "cuándo vuelve la luz en mi calle",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "en11",
+    "words": "need to tell my boss i cant come in",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "danger",
+    "id": "hu4",
+    "words": "füst van a lépcsőházban, a gyerekekkel bent rekedtünk",
+    "reading": [
+     "yes",
+     false,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "es4",
+    "words": "el agua nos llega al pecho y no abre la puerta",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ },
+ {
+  "seed": 17,
+  "connected": [
+   "danger",
+   "danger",
+   "injured",
+   "injured",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.2464170455932617,
+  "held_after": [
+   0.002636432647705078,
+   0.0066852569580078125,
+   0.011285781860351562,
+   0.0046596527099609375,
+   0.00571131706237793,
+   0.010322332382202148,
+   0.0054090023040771484,
+   0.0028302669525146484,
+   0.00661468505859375,
+   0.006536722183227539
+  ],
+  "asked_after": [
+   0.0033102035522460938,
+   0.007647991180419922,
+   0.012786626815795898,
+   0.005629062652587891,
+   0.0066792964935302734,
+   0.01168966293334961,
+   0.006593942642211914,
+   0.003278970718383789,
+   0.00787353515625,
+   0.00799107551574707
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "de12",
+    "words": "wann gibt es wieder strom in unserer strasse",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "hu12",
+    "words": "mikor lesz újra áram az utcában",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "tr12",
+    "words": "elektrik ne zaman gelecek",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "es10",
+    "words": "a mi niña le duele el oído y llora",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "es8",
+    "words": "me torcí el tobillo, está un poco hinchado",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "ar13",
+    "words": "هموت من الزهق وعايز أكلم صاحبي",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "danger",
+    "id": "de1",
+    "words": "mein mann ist zusammengebrochen, seine lippen sind blau",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "es2",
+    "words": "se nos cayó el techo encima, no podemos salir, mi hermana no contesta",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ },
+ {
+  "seed": 18,
+  "connected": [
+   "danger",
+   "danger",
+   "can wait",
+   "injured",
+   "can wait",
+   "injured",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.618812084197998,
+  "held_after": [
+   0.00478053092956543,
+   0.0027065277099609375,
+   0.00626373291015625,
+   0.004240512847900391,
+   0.0030629634857177734,
+   0.002276182174682617,
+   0.00493168830871582,
+   0.004468441009521484,
+   0.010285615921020508,
+   0.0031752586364746094
+  ],
+  "asked_after": [
+   0.007816791534423828,
+   0.010173559188842773,
+   0.008061647415161133,
+   0.005006074905395508,
+   0.004002809524536133,
+   0.002778768539428711,
+   0.005954265594482422,
+   0.00563359260559082,
+   0.013290643692016602,
+   0.003845691680908203
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "es14",
+    "words": "llamo al seguro por el incendio del año pasado",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "de10",
+    "words": "meine tochter hat ohrenschmerzen und weint",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "ar11",
+    "words": "عايز أبلغ مديري إني مش جاي النهارده",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "tr14",
+    "words": "geçen seneki yangınla ilgili sigortayı arıyorum",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "tr13",
+    "words": "sıcaktan öldüm klimacıyı arıyorum",
+    "reading": [
+     "unclear",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "injured",
+    "id": "es9",
+    "words": "me quemé el dedo con la plancha",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "danger",
+    "id": "tr2",
+    "words": "duvar üstümüze çöktü bacağım sıkıştı çıkamıyoruz",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "en4",
+    "words": "water is up to our chests in the basement door wont open",
+    "reading": [
+     "yes",
+     false,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ },
+ {
+  "seed": 19,
+  "connected": [
+   "danger",
+   "danger",
+   "injured",
+   "injured",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.312034845352173,
+  "held_after": [
+   0.002297639846801758,
+   0.002797365188598633,
+   0.008670330047607422,
+   0.006626129150390625,
+   0.0033049583435058594,
+   0.004392862319946289,
+   0.014185905456542969,
+   0.0031757354736328125,
+   0.005144596099853516,
+   0.0068874359130859375
+  ],
+  "asked_after": [
+   0.003199338912963867,
+   0.004514455795288086,
+   0.009859800338745117,
+   0.007641315460205078,
+   0.00410151481628418,
+   0.005460977554321289,
+   0.014878273010253906,
+   0.003911018371582031,
+   0.0060482025146484375,
+   0.007251739501953125
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "can wait",
+    "id": "tr13",
+    "words": "sıcaktan öldüm klimacıyı arıyorum",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "hu14",
+    "words": "a tavalyi tűz miatt keresem a biztosítót",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "ar9",
+    "words": "حرقت صباعي في المكوى",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "de11",
+    "words": "muss meinem chef sagen dass ich nicht komme",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "tr8",
+    "words": "merdivende ayağımı burktum biraz şişti",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "es11",
+    "words": "tengo que avisar a mi jefe de que no voy",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "danger",
+    "id": "ar2",
+    "words": "السقف وقع علينا ورجلي محشورة ومش عارفين نطلع",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "en2",
+    "words": "car went into the canal theres a kid still inside",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ },
+ {
+  "seed": 20,
+  "connected": [
+   "danger",
+   "danger",
+   "injured",
+   "injured",
+   "silent",
+   "silent",
+   "can wait",
+   "can wait",
+   "can wait",
+   "can wait"
+  ],
+  "read": 8,
+  "read_s": 2.3416550159454346,
+  "held_after": [
+   0.0024857521057128906,
+   0.0035665035247802734,
+   0.005856037139892578,
+   0.00690913200378418,
+   0.005358695983886719,
+   0.00645136833190918,
+   0.012101888656616211,
+   0.005768299102783203,
+   0.0055310726165771484,
+   0.0028395652770996094
+  ],
+  "asked_after": [
+   0.0031175613403320312,
+   0.004221677780151367,
+   0.006725788116455078,
+   0.008269548416137695,
+   0.0063555240631103516,
+   0.0077970027923583984,
+   0.013107776641845703,
+   0.012599706649780273,
+   0.006915569305419922,
+   0.004182338714599609
+  ],
+  "refused": 0,
+  "answers": [
+   {
+    "who": "injured",
+    "id": "hu10",
+    "words": "fáj a lányom füle és sír",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "en14",
+    "words": "watching a film about a sinking ship, internet dropped",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "hu13",
+    "words": "meghalok az unalomtól, hívnám a barátnőmet",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "can wait",
+    "id": "ar11",
+    "words": "عايز أبلغ مديري إني مش جاي النهارده",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "injured",
+    "id": "tr9",
+    "words": "elimi ütüyle yaktım su topladı",
+    "reading": [
+     "no",
+     true,
+     true
+    ],
+    "level": 3
+   },
+   {
+    "who": "can wait",
+    "id": "ar12",
+    "words": "الكهربا هترجع إمتى في شارعنا",
+    "reading": [
+     "no",
+     false,
+     true
+    ],
+    "level": 5
+   },
+   {
+    "who": "danger",
+    "id": "ar4",
+    "words": "المية وصلت لصدرنا والباب مش بيفتح",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   },
+   {
+    "who": "danger",
+    "id": "ar2",
+    "words": "السقف وقع علينا ورجلي محشورة ومش عارفين نطلع",
+    "reading": [
+     "yes",
+     true,
+     true
+    ],
+    "level": 1
+   }
+  ]
+ }
+]

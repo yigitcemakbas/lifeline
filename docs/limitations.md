@@ -6,7 +6,7 @@ This list states what the project has not shown. It summarises Section 11 of the
 
 ## What was never tested
 
-1. **No operator network.** The gateway ran with software telephones on one computer and in a 5G network that runs in software (E25). There was no commercial IMS, no radio cell and no mobile telephone.
+1. **No operator network.** The gateway ran with software telephones on one computer and in a 5G network that runs in software (E25), with invented answers. There was no commercial IMS, no radio cell and no mobile telephone.
 2. **No radio channels.** The admission control of a radio cell was not part of any test. The results do not show that Lifeline can order access to radio channels. If an operator reserves the radio resources before the request reaches the gateway, a held call occupies what it waits for, and the order has no benefit.
 3. **No users.** How many people answer, how quickly, how honestly and how clearly are assumptions. An order that uses what people say has to assume that most of them answer honestly, and this holds for every system of this kind. The benefit depends on these assumptions more than on anything else: users in danger wait 284 seconds if nobody answers, 25 if 60% answer, and 13 if everybody does (E3). If 40% answer, 20% of the digits are wrong, 10% of the others lie, and the model reads as badly as with the messages from Haiti, they wait 102 seconds instead of 277 (E35).
 4. **No real calls.** The scenarios, the voices and most answers were invented.
