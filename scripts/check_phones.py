@@ -194,7 +194,7 @@ async def main() -> int:
             if "What is wrong?" in eve.log:
                 raise SystemExit("FAILED: eve was asked although the text had said it")
             eve.do("hangup")
-            await until(lambda: ben.talking, 6, "ben connects: the dead phone is passed over")
+            await until(lambda: ben.talking, 9, "ben connects: the dead phone is passed over")
             ben.die()
             print("  --  ben's phone dies during the call")
             await until(lambda: dan.talking, 80, "dan gets the channel ben's phone never gave back")

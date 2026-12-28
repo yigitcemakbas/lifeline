@@ -55,11 +55,13 @@ T2 = 4.0
 GIVE_UP = 64 * T1  # no answer at all from the other side
 RING_S = 180.0  # longest a call may ring (timer C)
 STILL_WAITING_S = 60.0  # repeat 182 so the phone and any proxy keep the call open
-TURN_CHECK_S = 2.0  # how long a phone has to respond when its turn comes
+# How long a phone has to respond when its turn comes. An idle phone may listen only every
+# 2.56 s, so a shorter wait would pass over phones that are in order.
+TURN_CHECK_S = 5.0
 CHECK_S = 20.0  # how often a phone in a call is checked
 CHECK_WAIT_S = 10.0  # how long it has to respond
 CHECKS_MISSED = 3  # in a row, before a call is taken to be over
-SILENT_CHECK_S = 5.0  # how often a phone that was silent on its turn is tried again
+SILENT_CHECK_S = 7.0  # how often a phone that was silent on its turn is tried again
 UNREACHED = frozenset({0, 408, 504})  # nothing came back, or a proxy says so for the phone
 MAGIC = "z9hG4bK"
 OURS = MAGIC + "-ll-"

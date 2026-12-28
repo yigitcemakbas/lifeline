@@ -265,14 +265,35 @@ async def test_a_phone_that_died_in_line_costs_nobody_their_turn_and_keeps_its_p
             await asyncio.wait_for(p.asked.wait(), 3)
         urgent.lose_signal()
         first.hang_up()
-        await asyncio.wait_for(others[0].connected.wait(), 4)
+        await asyncio.wait_for(others[0].connected.wait(), 8)
         assert urgent.call_id not in net.invites, "no channel was spent on a silent phone"
         urgent.regain_signal()
-        await eventually(lambda: gw.line.order("cell-1")[0].silent_since is None, 8)
+        await eventually(lambda: gw.line.order("cell-1")[0].silent_since is None, 10)
         others[0].hang_up()
         await asyncio.wait_for(urgent.connected.wait(), 4)
         assert not others[1].connected.is_set(), "back in the place it had"
         assert max(net.peak, 1) == 1
+
+
+@sync
+async def test_a_phone_that_responds_late_on_its_turn_is_not_passed_over() -> None:
+    async with running(channels=1) as (gw, net, phone):
+        first = await phone("first")
+        first.call()
+        await asyncio.wait_for(first.connected.wait(), 3)
+        urgent = await phone("urgent", says="1 my dad is not breathing")
+        urgent.call()
+        await eventually(lambda: gw.reader.read == 1)
+        other = await phone("other")
+        other.call()
+        await asyncio.wait_for(other.asked.wait(), 3)
+        urgent.lose_signal()
+        first.hang_up()
+        await asyncio.sleep(3)  # longer than the longest paging cycle of an idle phone
+        assert not other.connected.is_set()
+        urgent.regain_signal()
+        await asyncio.wait_for(urgent.connected.wait(), 3)
+        assert not other.connected.is_set()
 
 
 @sync
