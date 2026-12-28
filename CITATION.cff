@@ -26,4 +26,5 @@ preferred-citation:
   year: 2026
   month: 12
   url: "https://github.com/yigitcemakbas/lifeline/blob/main/paper/Lifeline_short_paper.pdf"
+  license: CC-BY-4.0
   notes: "Not peer reviewed. An extended version is in the same repository."

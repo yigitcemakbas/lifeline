@@ -249,6 +249,6 @@ make reproduce          # about one hour on a laptop
 
 The file [CITATION.cff](CITATION.cff) contains the citation, which GitHub also offers under *Cite this repository*.
 
-A licence has not been chosen yet. The repository can be read and, under the terms of GitHub, forked, but any further use of the code or the papers requires the permission of the author. Some data have terms of their own, which [Data](docs/data.md#rights) states.
+Both papers in [`paper/`](paper) are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), so they may be shared and adapted if the author is credited. A licence for the code has not been chosen yet. The code can be read and, under the terms of GitHub, forked, but any further use of it requires the permission of the author. Some data have terms of their own, which [Data](docs/data.md#rights) states.
 
 Results that cannot be reproduced, errors in the proofs, and objections to an axiom are welcome as an [issue](https://github.com/yigitcemakbas/lifeline/issues). [CONTRIBUTING.md](CONTRIBUTING.md) describes how to report them and how to change the code.
