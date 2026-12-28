@@ -7,7 +7,7 @@ authors:
     given-names: "Yigit Cem"
 repository-code: "https://github.com/yigitcemakbas/lifeline"
 url: "https://github.com/yigitcemakbas/lifeline"
-date-released: "2026-12-27"
+date-released: "2026-12-28"
 keywords:
   - emergency communications
   - admission control
@@ -22,7 +22,7 @@ preferred-citation:
   authors:
     - family-names: Akbas
       given-names: "Yigit Cem"
-  date-released: "2026-12-27"
+  date-released: "2026-12-28"
   year: 2026
   month: 12
   url: "https://github.com/yigitcemakbas/lifeline/blob/main/paper/Lifeline_short_paper.pdf"
