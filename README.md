@@ -19,7 +19,7 @@ Both papers describe the same work and make the same main claims. They differ in
 
 | | Short paper | Extended paper |
 |---|---|---|
-| **Read** | [**PDF, 28 pages**](paper/Lifeline_short_paper.pdf) | [**PDF, 212 pages**](paper/Lifeline_paper.pdf) |
+| **Read** | [**PDF, 31 pages**](paper/Lifeline_short_paper.pdf) | [**PDF, 231 pages**](paper/Lifeline_paper.pdf) |
 | **Download** | [PDF](https://github.com/yigitcemakbas/lifeline/raw/main/paper/Lifeline_short_paper.pdf) (0.9 MB) | [PDF](https://github.com/yigitcemakbas/lifeline/raw/main/paper/Lifeline_paper.pdf) (8 MB) |
 | **Purpose** | The argument from the axioms to the main results, for readers who want to understand and assess the work | The complete documentation, for readers who want to examine, repeat, or extend a part of the work |
 | **Contains in addition** | – | The full literature review, all experiments with their parameters, further propositions, the design of the simulator, the technical documentation, and the commands of the experiments |
