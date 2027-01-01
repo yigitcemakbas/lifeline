@@ -30,4 +30,4 @@ make check
 - The program does not contain any rule for a particular type of disaster.
 - Published results are written by the scripts and are not edited by hand. A change that alters them has to update the results and the papers as well.
 
-A licence for the code has not been chosen yet. Until this has happened, please open an issue before you prepare a larger contribution.
+The code is licensed under the [Apache License 2.0](LICENSE), and contributions to it are accepted under the same licence. Please open an issue before you prepare a larger contribution.
