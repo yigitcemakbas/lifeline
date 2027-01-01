@@ -17,14 +17,17 @@ keywords:
   - priority queueing
   - large language models
 preferred-citation:
-  type: unpublished
+  type: article
+  status: preprint
   title: "Lifeline: Content-Based Admission Ordering for Congested Emergency Communications"
   authors:
     - family-names: Akbas
       given-names: "Yigit Cem"
-  date-released: "2026-12-28"
+  journal: "Research Square"
+  doi: "10.21203/rs.3.rs-12242603/v1"
+  date-published: "2026-12-30"
   year: 2026
   month: 12
-  url: "https://github.com/yigitcemakbas/lifeline/blob/main/paper/Lifeline_short_paper.pdf"
+  url: "https://doi.org/10.21203/rs.3.rs-12242603/v1"
   license: CC-BY-4.0
-  notes: "Not peer reviewed. An extended version is in the same repository."
+  notes: "Preprint, not peer reviewed. An extended version is in the same repository."

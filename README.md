@@ -21,6 +21,7 @@ Both papers describe the same work and make the same main claims. They differ in
 |---|---|---|
 | **Read** | [**PDF, 31 pages**](paper/Lifeline_short_paper.pdf) | [**PDF, 231 pages**](paper/Lifeline_paper.pdf) |
 | **Download** | [PDF](https://github.com/yigitcemakbas/lifeline/raw/main/paper/Lifeline_short_paper.pdf) (0.9 MB) | [PDF](https://github.com/yigitcemakbas/lifeline/raw/main/paper/Lifeline_paper.pdf) (8 MB) |
+| **Preprint** | Research Square, [doi:10.21203/rs.3.rs-12242603/v1](https://doi.org/10.21203/rs.3.rs-12242603/v1) | – |
 | **Purpose** | The argument from the axioms to the main results, for readers who want to understand and assess the work | The complete documentation, for readers who want to examine, repeat, or extend a part of the work |
 | **Contains in addition** | – | The full literature review, all experiments with their parameters, further propositions, the design of the simulator, the technical documentation, and the commands of the experiments |
 
@@ -246,6 +247,10 @@ make reproduce          # about one hour on a laptop
 | [`scripts/`](scripts) | Checks with real telephones and the live model, and the recording of scenarios |
 
 ## Citing, licence, and contributing
+
+Please cite the short paper as follows:
+
+> Akbas, Y. C. (2026). *Lifeline: Content-Based Admission Ordering for Congested Emergency Communications*. Preprint, Research Square. https://doi.org/10.21203/rs.3.rs-12242603/v1
 
 The file [CITATION.cff](CITATION.cff) contains the citation, which GitHub also offers under *Cite this repository*.
 
